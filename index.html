@@ -1,0 +1,667 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>도쿄·후지산 크리스마스 가족 여행</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Zilla+Slab:wght@500;600;700&family=Noto+Sans+KR:wght@400;500;700&display=swap">
+</head>
+<body>
+<style>
+  :root {
+    --snow: #F5F7FA;
+    --card: #FFFFFF;
+    --card-tint: #EDF2F9;
+    --ink: #14213D;
+    --ink-soft: #4A5873;
+    --ink-faint: #7F8BA2;
+    --blue: #2B5DA8;
+    --blue-deep: #1F4785;
+    --red: #C23B33;
+    --red-soft: #FBE9E7;
+    --green: #2E7D5B;
+    --green-soft: #E5F3EC;
+    --amber: #A86B12;
+    --amber-soft: #FBF1DE;
+    --line: #E1E5EC;
+    --line-tint: #D3DDEC;
+    --shadow: 0 1px 2px rgba(20,33,61,.04), 0 6px 20px rgba(20,33,61,.06);
+    --gold: #B8892F;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root:not([data-theme="light"]) {
+      color-scheme: dark;
+      --snow: #0C1322;
+      --card: #131C30;
+      --card-tint: #17223A;
+      --ink: #E9EEF7;
+      --ink-soft: #A9B5CB;
+      --ink-faint: #6F7D96;
+      --blue: #6F9BE0;
+      --blue-deep: #9BBCF0;
+      --red: #F0786E;
+      --red-soft: #3A1F22;
+      --green: #63C29A;
+      --green-soft: #15302A;
+      --amber: #E3AE55;
+      --amber-soft: #352A15;
+      --line: #23304A;
+      --line-tint: #2A3A5A;
+      --shadow: 0 1px 2px rgba(0,0,0,.2), 0 8px 24px rgba(0,0,0,.28);
+      --gold: #D9B65C;
+    }
+  }
+  :root[data-theme="dark"] {
+    color-scheme: dark;
+    --snow: #0C1322;
+    --card: #131C30;
+    --card-tint: #17223A;
+    --ink: #E9EEF7;
+    --ink-soft: #A9B5CB;
+    --ink-faint: #6F7D96;
+    --blue: #6F9BE0;
+    --blue-deep: #9BBCF0;
+    --red: #F0786E;
+    --red-soft: #3A1F22;
+    --green: #63C29A;
+    --green-soft: #15302A;
+    --amber: #E3AE55;
+    --amber-soft: #352A15;
+    --line: #23304A;
+    --line-tint: #2A3A5A;
+    --shadow: 0 1px 2px rgba(0,0,0,.2), 0 8px 24px rgba(0,0,0,.28);
+    --gold: #D9B65C;
+  }
+
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    background: var(--snow);
+    color: var(--ink);
+    font-family: "Noto Sans KR", system-ui, sans-serif;
+    line-height: 1.6;
+    -webkit-font-smoothing: antialiased;
+  }
+  .wrap { max-width: 860px; margin: 0 auto; padding: 0 20px 80px; }
+
+  /* ---- Header ---- */
+  header {
+    padding: 52px 0 30px;
+    border-bottom: 2px solid var(--line-tint);
+    margin-bottom: 8px;
+  }
+  .eyebrow {
+    font-size: 12px; letter-spacing: .22em; text-transform: uppercase;
+    color: var(--red); font-weight: 700; margin: 0 0 10px;
+  }
+  h1 {
+    font-family: "Zilla Slab", Georgia, serif;
+    font-weight: 700; font-size: clamp(32px, 6vw, 50px);
+    line-height: 1.08; margin: 0 0 8px; letter-spacing: -.01em;
+    text-wrap: balance;
+  }
+  .subtitle {
+    font-family: "Zilla Slab", serif; font-weight: 500;
+    font-size: clamp(16px, 2.4vw, 20px); color: var(--ink-soft); margin: 0;
+  }
+  .route {
+    display: flex; align-items: baseline; gap: 10px; flex-wrap: wrap;
+    margin-top: 18px; font-family: "Zilla Slab", serif;
+    font-size: 15px; color: var(--ink-soft);
+  }
+  .route b { color: var(--ink); font-weight: 600; }
+  .route .arrow { color: var(--blue); font-weight: 700; }
+
+  /* ---- Status legend ---- */
+  .legend { display: flex; gap: 8px; flex-wrap: wrap; margin-top: 16px; font-size: 12.5px; color: var(--ink-soft); align-items: center; }
+
+  .st {
+    display: inline-block; font-size: 11px; font-weight: 700; padding: 1px 8px;
+    border-radius: 10px; vertical-align: 1px; margin-left: 6px; white-space: nowrap;
+    font-family: "Noto Sans KR", sans-serif; letter-spacing: 0;
+  }
+  .legend .st { margin-left: 0; }
+  .st.ok { background: var(--green-soft); color: var(--green); border: 1px solid var(--green); }
+  .st.todo { background: var(--red-soft); color: var(--red); border: 1px solid var(--red); }
+  .st.check { background: var(--amber-soft); color: var(--amber); border: 1px solid var(--amber); }
+  .st.maybe { background: transparent; color: var(--ink-faint); border: 1px dashed var(--line-tint); }
+
+  /* ---- Summary strip ---- */
+  .facts {
+    display: grid; grid-template-columns: repeat(3, 1fr);
+    gap: 12px; margin: 26px 0 40px;
+  }
+  .fact {
+    background: var(--card); border: 1px solid var(--line);
+    border-radius: 12px; padding: 14px 16px; box-shadow: var(--shadow);
+  }
+  .fact .label {
+    font-size: 11px; letter-spacing: .12em; text-transform: uppercase;
+    color: var(--ink-faint); font-weight: 700; margin: 0 0 4px;
+  }
+  .fact .val { font-size: 14px; font-weight: 500; margin: 0; color: var(--ink); }
+  .fact .val small { color: var(--ink-soft); font-weight: 400; }
+
+  /* ---- Day block ---- */
+  .day { margin-bottom: 14px; }
+  .day-head {
+    display: flex; align-items: center; gap: 14px;
+    position: sticky; top: env(safe-area-inset-top, 0px); z-index: 5;
+    background: var(--snow); padding: 18px 0 12px;
+  }
+  .daynum {
+    flex: none;
+    font-family: "Zilla Slab", serif; font-weight: 700;
+    width: 46px; height: 46px; border-radius: 12px;
+    background: var(--blue); color: #fff;
+    display: grid; place-items: center; font-size: 18px;
+    box-shadow: var(--shadow);
+  }
+  .day.fuji .daynum { background: var(--red); }
+  .day-head h2 {
+    font-family: "Zilla Slab", serif; font-weight: 600;
+    font-size: 21px; margin: 0; line-height: 1.15;
+  }
+  .day-head .date { display: block; font-size: 13px; color: var(--ink-faint); font-weight: 500; font-family: "Noto Sans KR", sans-serif; }
+  .day-head .tag {
+    margin-left: auto; font-size: 12px; font-weight: 700;
+    color: var(--blue-deep); background: var(--card-tint);
+    border: 1px solid var(--line-tint); padding: 5px 11px; border-radius: 20px;
+    white-space: nowrap;
+  }
+
+  .card {
+    background: var(--card); border: 1px solid var(--line);
+    border-radius: 14px; box-shadow: var(--shadow);
+    overflow: hidden;
+  }
+
+  .row {
+    display: grid; grid-template-columns: 74px 1fr;
+    gap: 16px; padding: 15px 20px;
+    border-top: 1px solid var(--line);
+  }
+  .row:first-child { border-top: none; }
+  .time {
+    font-family: "Zilla Slab", serif; font-weight: 600;
+    font-size: 14px; color: var(--blue-deep);
+    font-variant-numeric: tabular-nums; padding-top: 1px;
+  }
+  .what { margin: 0; min-width: 0; }
+  .what .title { font-weight: 700; font-size: 15px; margin: 0 0 2px; }
+  .what .desc { font-size: 13.5px; color: var(--ink-soft); margin: 0; }
+  .row.spot .what .title::before { content: "📍"; margin-right: 6px; font-size: 13px; }
+  .row.move .what .title::before { content: "🚆"; margin-right: 6px; font-size: 13px; }
+  .row.fly .what .title::before { content: "✈️"; margin-right: 6px; font-size: 13px; }
+  .row.stay .what .title::before { content: "🛏️"; margin-right: 6px; font-size: 13px; }
+  .row.car .what .title::before { content: "🚗"; margin-right: 6px; font-size: 13px; }
+
+  .meta { display: flex; flex-direction: column; gap: 7px; margin-top: 9px; }
+  .badge {
+    display: inline-flex; align-items: flex-start; gap: 7px;
+    font-size: 13px; line-height: 1.45; padding: 7px 11px;
+    border-radius: 9px; width: fit-content; max-width: 100%;
+  }
+  .badge.info { background: var(--card-tint); border: 1px solid var(--line-tint); color: var(--ink); }
+  .badge.baby { background: var(--red-soft); border: 1px solid var(--red); color: var(--ink); }
+  .badge.warn { background: var(--amber-soft); border: 1px solid var(--amber); color: var(--ink); }
+  .badge.alt { background: transparent; border: 1px dashed var(--line-tint); color: var(--ink-soft); }
+  .badge.alt b { color: var(--ink); }
+  .badge .ic { flex: none; font-size: 13px; line-height: 1.4; }
+  .badge b { font-weight: 700; }
+  .badge .note { color: var(--ink-soft); }
+
+  /* ---- Tables ---- */
+  .section-title {
+    font-family: "Zilla Slab", serif; font-weight: 700;
+    font-size: 24px; margin: 54px 0 6px; display: flex; align-items: center; gap: 10px;
+  }
+  .section-sub { color: var(--ink-soft); font-size: 14px; margin: 0 0 20px; }
+  .table-scroll { overflow-x: auto; border-radius: 14px; box-shadow: var(--shadow); }
+  table { border-collapse: collapse; width: 100%; min-width: 560px; background: var(--card); }
+  th, td { text-align: left; padding: 13px 16px; font-size: 13.5px; border-top: 1px solid var(--line); vertical-align: top; }
+  thead th {
+    background: var(--blue); color: #fff; font-weight: 700; font-size: 12.5px;
+    letter-spacing: .03em; border: none;
+  }
+  tbody tr:first-child td { border-top: none; }
+  td .place { font-weight: 700; }
+  .pill {
+    display: inline-block; font-size: 11px; font-weight: 700; padding: 2px 8px;
+    border-radius: 12px; background: var(--card-tint); color: var(--blue-deep);
+    border: 1px solid var(--line-tint);
+  }
+  .pill.rec { background: var(--red-soft); color: var(--red); border-color: var(--red); }
+
+  /* ---- Checklist ---- */
+  .checklist { display: grid; gap: 10px; margin: 18px 0 0; padding: 0; list-style: none; }
+  .checklist li {
+    background: var(--card); border: 1px solid var(--line); border-left: 3px solid var(--blue);
+    border-radius: 10px; padding: 12px 16px 12px 44px; font-size: 14px; box-shadow: var(--shadow);
+    position: relative;
+  }
+  .checklist li::before {
+    content: ""; position: absolute; left: 15px; top: 13px;
+    width: 17px; height: 17px; border: 2px solid var(--blue);
+    border-radius: 5px; background: var(--card);
+  }
+  .checklist li b { font-weight: 700; }
+  .checklist li.warn { border-left-color: var(--red); }
+  .checklist li.warn::before { border-color: var(--red); }
+  .checklist li.done { border-left-color: var(--green); color: var(--ink-soft); }
+  .checklist li.done::before { border-color: var(--green); background: var(--green); content: "✓"; color: #fff; font-size: 12px; font-weight: 700; display: grid; place-items: center; line-height: 1; }
+  .checklist .k { color: var(--ink-soft); font-size: 13px; }
+  .checklist .when {
+    display: inline-block; font-size: 11px; font-weight: 700; margin-left: 6px;
+    padding: 1px 7px; border-radius: 10px; background: var(--card-tint);
+    color: var(--blue-deep); border: 1px solid var(--line-tint); vertical-align: 1px;
+  }
+  .checklist .when.now { background: var(--red-soft); color: var(--red); border-color: var(--red); }
+  .subcheck { margin: 8px 0 0; padding-left: 2px; list-style: none; display: grid; gap: 5px; }
+  .subcheck li {
+    all: unset; display: block; font-size: 13px; color: var(--ink-soft);
+    padding-left: 20px; position: relative;
+  }
+  .subcheck li::before { content: "☐"; position: absolute; left: 0; top: 0; color: var(--blue); font-size: 13px; }
+
+  .callout {
+    background: var(--red-soft); border: 1px solid var(--red);
+    border-radius: 12px; padding: 14px 18px; margin: 22px 0; font-size: 13.5px;
+  }
+  .callout b { color: var(--red); }
+  .callout.cool { background: var(--card-tint); border-color: var(--line-tint); }
+  .callout.cool b { color: var(--blue-deep); }
+
+  a { color: var(--blue-deep); }
+
+  footer {
+    margin-top: 56px; padding-top: 22px; border-top: 1px solid var(--line);
+    font-size: 12px; color: var(--ink-faint); line-height: 1.7;
+  }
+
+  @media (max-width: 560px) {
+    .facts { grid-template-columns: 1fr; }
+    .row { grid-template-columns: 58px 1fr; gap: 12px; padding: 14px 15px; }
+    .day-head .tag { display: none; }
+  }
+  @media print {
+    .day-head { position: static; }
+    body { background: #fff; }
+    .card, .fact, .checklist li { box-shadow: none; }
+  }
+</style>
+
+<div class="wrap">
+
+  <header>
+    <p class="eyebrow">크리스마스 가족 여행 · 신주쿠 1박 + 후지산 2박 + 니혼바시 1박</p>
+    <h1>도쿄·후지산, 아기와 함께</h1>
+    <p class="subtitle">어른 3명 + 10개월 아기 · 후지산에서 처남 합류 · 4박 5일</p>
+    <div class="route">
+      <span><b>ICN</b> 12/24 12:40</span>
+      <span class="arrow">→</span>
+      <span><b>NRT</b> 15:25</span>
+      <span style="color:var(--ink-faint);">···</span>
+      <span><b>NRT</b> 12/28 11:10</span>
+      <span class="arrow">→</span>
+      <span><b>ICN</b> 13:50</span>
+    </div>
+    <div class="legend">
+      <span class="st ok">예약 완료</span>
+      <span class="st check">확인 필요</span>
+      <span class="st todo">예약 필요</span>
+      <span class="st maybe">후보</span>
+    </div>
+  </header>
+
+  <div class="facts">
+    <div class="fact">
+      <p class="label">인원</p>
+      <p class="val">어른 3 + <small>아기 1 (무릎)</small><br><small>12/25~27 후지산은 처남 합류해 어른 4</small></p>
+    </div>
+    <div class="fact">
+      <p class="label">숙소</p>
+      <p class="val">힐튼 도쿄 · MIYA HOUSE 2박<br><small>12/27 니혼바시 (미예약)</small></p>
+    </div>
+    <div class="fact">
+      <p class="label">이동</p>
+      <p class="val">후지카이유·특급 열차<br><small>후지산에선 렌터카 · 마지막 날 N'EX</small></p>
+    </div>
+  </div>
+
+  <!-- DAY 1 -->
+  <div class="day">
+    <div class="day-head">
+      <div class="daynum">D1</div>
+      <div><h2>도착 · 신주쿠 크리스마스 이브<span class="date">12/24 (목) · 결혼기념일</span></h2></div>
+      <span class="tag">이동 후 호텔 휴식</span>
+    </div>
+    <div class="card">
+      <div class="row fly">
+        <div class="time">12:40</div>
+        <div class="what"><p class="title">인천 출발 · 에어서울 RS0275 <span class="st ok">예약 완료</span></p><p class="desc">어른 3 + 아기 1 · 나리타 터미널은 e티켓에서 확인</p>
+          <div class="meta"><span class="badge warn"><span class="ic">⚠️</span><span><b>유아 항공권·위탁수하물</b> 추가했는지 확인 <span class="note">— 저가 항공사라 따로 사야 할 수 있음</span></span></span></div>
+        </div>
+      </div>
+      <div class="row">
+        <div class="time">15:25</div>
+        <div class="what"><p class="title">나리타 도착</p><p class="desc">입국 · 짐 찾기</p>
+          <div class="meta"><span class="badge baby"><span class="ic">🍼</span><span><b>수유실·기저귀 교환</b> 터미널 내 베이비룸 <span class="note">— 시내 이동 전에 들르기</span></span></span></div>
+        </div>
+      </div>
+      <div class="row move">
+        <div class="time">16:30</div>
+        <div class="what"><p class="title">공항 → 힐튼 도쿄 (약 1시간 반) <span class="st maybe">후보</span></p><p class="desc">짐이 많으면 리무진버스, 빠른 쪽은 스카이라이너 + 오에도선(都庁前역)</p>
+          <div class="meta"><span class="badge info"><span class="ic">🚌</span><span><b>리무진버스</b> 호텔 바로 앞 하차 <span class="note">· 유모차·캐리어 있을 때 가장 편함 (2026년 시간표 확인)</span></span></span></div>
+        </div>
+      </div>
+      <div class="row stay">
+        <div class="time">18:00</div>
+        <div class="what"><p class="title">힐튼 도쿄 체크인 (西新宿) <span class="st ok">예약 완료</span></p><p class="desc">킹 주니어 스위트 이그제큐티브 · 신주쿠역 도보 10분 · 환불 불가 요금</p>
+          <div class="meta">
+            <span class="badge info"><span class="ic">✅</span><span>호텔 답변: <b>조식 포함 · 장모님 추가 침대 · 아기 침대</b> · 기념일 메모</span></span>
+            <span class="badge baby"><span class="ic">👶</span><span><b>이그제큐티브 라운지 아기 입장 OK</b> · 하이체어 있음</span></span>
+          </div>
+        </div>
+      </div>
+      <div class="row">
+        <div class="time">~19:30</div>
+        <div class="what"><p class="title">37층 라운지 칵테일 타임</p><p class="desc">17:30~19:30 · 도착이 늦으면 막바지만이라도</p></div>
+      </div>
+      <div class="row spot">
+        <div class="time">저녁</div>
+        <div class="what"><p class="title">이브 일루미네이션 · 기념일 저녁 <span class="st maybe">후보</span></p><p class="desc">아기 컨디션 보고 가볍게</p>
+          <div class="meta">
+            <span class="badge info"><span class="ic">✨</span><span><b>신주쿠 서던테라스</b> · 호텔에서 걸어갈 수 있음</span></span>
+            <span class="badge alt"><span class="ic">✨</span><span><b>롯폰기 케야키자카·미드타운</b> · 오에도선으로 바로 · <b>12/25까지</b>라 이날이 기회</span></span>
+            <span class="badge alt"><span class="ic">🍽️</span><span>기념일 저녁 식당은 아직 미정</span></span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- DAY 2 -->
+  <div class="day fuji">
+    <div class="day-head">
+      <div class="daynum">D2</div>
+      <div><h2>후지카이유 타고 가와구치코<span class="date">12/25 (금) · 크리스마스</span></h2></div>
+      <span class="tag">가족 먼저 · 처남 오후 합류</span>
+    </div>
+    <div class="card">
+      <div class="row">
+        <div class="time">오전</div>
+        <div class="what"><p class="title">힐튼 조식 · 체크아웃</p></div>
+      </div>
+      <div class="row">
+        <div class="time">11:00</div>
+        <div class="what"><p class="title">신주쿠역에서 JR 표 수령</p><p class="desc">지정석 발매기 → "티켓 수령" → "JR-EAST 열차 예약" → QR 스캔</p>
+          <div class="meta"><span class="badge warn"><span class="ic">⚠️</span><span><b>12/27 복귀표(가와구치코→신주쿠)도 여기서 같이</b> <span class="note">— 가와구치코역은 후지큐 역이라 JR 표를 뽑을 수 없음 · QR 두 개(승차권·특급권) 모두 스캔</span></span></span></div>
+        </div>
+      </div>
+      <div class="row move">
+        <div class="time">11:34</div>
+        <div class="what"><p class="title">특급 후지카이유 93호 → 가와구치코 13:31 <span class="st check">예약 확인</span></p><p class="desc">신주쿠 직통 · 이날 마지막 직통편 · 가족 3명 (아기는 무료)</p></div>
+      </div>
+      <div class="row car">
+        <div class="time">13:45</div>
+        <div class="what"><p class="title">렌터카 수령 · 가와구치코역 근처 <span class="st todo">예약 필요</span></p><p class="desc">7~8인승 · 겨울용 타이어 · 아기 카시트(일본 6세 미만 의무)</p>
+          <div class="meta"><span class="badge info"><span class="ic">💡</span><span><b>12/27 아침 8시에 반납할 수 있는 곳</b>으로 고르기 <span class="note">— 아래 "렌터카 고르기" 참고</span></span></span></div>
+        </div>
+      </div>
+      <div class="row">
+        <div class="time">14:00</div>
+        <div class="what"><p class="title">점심 · 장보기 <span class="st maybe">후보</span></p><p class="desc">호토(야마나시식 두꺼운 칼국수) · 2박 먹거리·아침거리 장보기</p></div>
+      </div>
+      <div class="row spot">
+        <div class="time">15:00</div>
+        <div class="what"><p class="title">오이시 공원 <span class="st maybe">후보</span></p><p class="desc">평지라 유모차 OK · 호수 너머 후지산</p></div>
+      </div>
+      <div class="row">
+        <div class="time">15:51</div>
+        <div class="what"><p class="title">가와구치코역에서 처남 픽업</p><p class="desc">나리타 10:00 도착 → 신주쿠 13:30 かいじ27号 → 오쓰키 14:57 후지산뷰특급 13호</p></div>
+      </div>
+      <div class="row stay">
+        <div class="time">16:00</div>
+        <div class="what"><p class="title">MIYA HOUSE KODACHI B棟 체크인 <span class="st check">예약 확인</span></p><p class="desc">에어비앤비 독채 · 역에서 차로 8분 · 열쇠함 셀프 체크인 · 무료 주차 2대</p>
+          <div class="meta">
+            <span class="badge info"><span class="ic">🗻</span><span><b>옥상 테라스</b>에서 노을 후지산 · 사우나 · 자쿠지</span></span>
+            <span class="badge baby"><span class="ic">👶</span><span><b>호스트에게 요청</b> 다다미방 이불 · 계단 안전문 · 사우나 문 잠금 <span class="note">(사우나 최고 110℃ — 아기 접근 주의)</span></span></span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- DAY 3 -->
+  <div class="day fuji">
+    <div class="day-head">
+      <div class="daynum">D3</div>
+      <div><h2>후지산 데이 (렌터카)<span class="date">12/26 (토)</span></h2></div>
+      <span class="tag">아침이 가장 맑음 ⭐</span>
+    </div>
+    <div class="card">
+      <div class="row spot">
+        <div class="time">일출</div>
+        <div class="what"><p class="title">숙소 옥상에서 아침 후지산</p><p class="desc">겨울엔 아침 공기가 가장 맑아 후지산이 선명</p></div>
+      </div>
+      <div class="row spot">
+        <div class="time">오전</div>
+        <div class="what"><p class="title">오시노핫카이 <span class="st maybe">후보</span></p><p class="desc">맑은 샘 연못 마을 · 숙소에서 차로 이동</p></div>
+      </div>
+      <div class="row spot">
+        <div class="time">오후</div>
+        <div class="what"><p class="title">아라쿠라야마 츄레이토 탑 <span class="st maybe">후보</span></p><p class="desc">오층탑 + 후지산 대표 풍경</p>
+          <div class="meta"><span class="badge baby"><span class="ic">👶</span><span><b>계단 약 400개</b> → 유모차 말고 <b>아기띠 필수</b></span></span></div>
+        </div>
+      </div>
+      <div class="row">
+        <div class="time">저녁</div>
+        <div class="what"><p class="title">숙소에서 요리 또는 외식</p><p class="desc">짐 정리해 두기 — 다음 날 아침 일찍 나감</p>
+          <div class="meta"><span class="badge warn"><span class="ic">🧊</span><span><b>12월 말 가와구치코</b>는 아침·밤에 길이 얼 수 있음 <span class="note">— 운전 천천히</span></span></span></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- DAY 4 -->
+  <div class="day">
+    <div class="day-head">
+      <div class="daynum">D4</div>
+      <div><h2>아침 열차로 도쿄 · 일루미네이션<span class="date">12/27 (일)</span></h2></div>
+      <span class="tag">아침 일찍 출발</span>
+    </div>
+    <div class="card">
+      <div class="row">
+        <div class="time">07:30</div>
+        <div class="what"><p class="title">MIYA HOUSE 체크아웃</p><p class="desc">체크아웃은 10시지만 열차 때문에 일찍 나섬</p></div>
+      </div>
+      <div class="row car">
+        <div class="time">08:00</div>
+        <div class="what"><p class="title">렌터카 반납 → 걸어서 역으로</p><p class="desc">8시에 여는 곳이어야 가능</p>
+          <div class="meta"><span class="badge warn"><span class="ic">⚠️</span><span><b>9시에 여는 가게(J넷 등)는 반납 불가</b> <span class="note">→ 그 경우 26일 저녁 반납 + 27일 아침 택시(4명+아기+짐이라 점보택시)</span></span></span></div>
+        </div>
+      </div>
+      <div class="row move">
+        <div class="time">09:00</div>
+        <div class="what"><p class="title">가와구치코 → 오쓰키 (후지큐 일반열차) <span class="st ok">예약 완료</span></p><p class="desc">좌석 지정 없음 · 일요일 아침이라 일찍 줄 서기</p>
+          <div class="meta"><span class="badge info"><span class="ic">🎫</span><span>가와구치코역은 자동 개찰구 없음 → <b>승차권을 역무원에게</b> 보여주기</span></span></div>
+        </div>
+      </div>
+      <div class="row move">
+        <div class="time">10:24</div>
+        <div class="what"><p class="title">오쓰키 → 신주쿠 11:26 · 특급 그린석 <span class="st ok">예약 완료</span></p><p class="desc">어른 4명 · 오쓰키 환승 개찰구엔 <b>승차권만</b> 넣기 (특급권은 넣지 않음)</p></div>
+      </div>
+      <div class="row move">
+        <div class="time">11:40</div>
+        <div class="what"><p class="title">신주쿠 → 도쿄역 (주오선 15분) → 호텔에 짐 맡기기</p></div>
+      </div>
+      <div class="row stay">
+        <div class="time">오후</div>
+        <div class="what"><p class="title">미쓰이 가든 호텔 니혼바시 프리미어 <span class="st todo">예약 필요</span></p><p class="desc">슈페리어 트리플 · 新日本橋역 지하 연결 · 도쿄역 한 정거장 · 대욕장</p>
+          <div class="meta"><span class="badge info"><span class="ic">💡</span><span>12/10 기준 라쿠텐 세일가(식사 없음)가 가장 쌌음 <span class="note">— 결제 전 취소 규정 확인</span></span></span></div>
+        </div>
+      </div>
+      <div class="row spot">
+        <div class="time">17:30</div>
+        <div class="what"><p class="title">일루미네이션 산책</p><p class="desc">12/27에도 켜져 있는 곳만 · 아래 표 참고</p>
+          <div class="meta"><span class="badge info"><span class="ic">✨</span><span><b>마루노우치 나카도리</b> · 평지라 유모차 OK · 호텔에서 택시 5분 / 도보 15분</span></span></div>
+        </div>
+      </div>
+      <div class="row">
+        <div class="time">저녁</div>
+        <div class="what"><p class="title">마루노우치 · KITTE 근처 저녁 <span class="st maybe">후보</span></p></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- DAY 5 -->
+  <div class="day">
+    <div class="day-head">
+      <div class="daynum">D5</div>
+      <div><h2>출국<span class="date">12/28 (월)</span></h2></div>
+      <span class="tag">공항 2시간 반 전 도착</span>
+    </div>
+    <div class="card">
+      <div class="row">
+        <div class="time">07:10</div>
+        <div class="what"><p class="title">호텔 출발 → 도쿄역</p><p class="desc">新日本橋 07:27 열차는 환승 2분이라 빠듯 → 한 대 앞 열차나 택시(5분)</p></div>
+      </div>
+      <div class="row move">
+        <div class="time">07:31</div>
+        <div class="what"><p class="title">도쿄역 N'EX 5호 → 나리타 08:32~08:44 <span class="st todo">예약 필요</span></p><p class="desc">제2터미널(空港第2ビル)에 먼저 서고 제1터미널(成田空港)이 종점</p></div>
+      </div>
+      <div class="row fly">
+        <div class="time">11:10</div>
+        <div class="what"><p class="title">나리타 출발 · 진에어 LJ0212 → 13:50 인천 <span class="st ok">예약 완료</span></p>
+          <div class="meta"><span class="badge baby"><span class="ic">🍼</span><span>출국 심사 후 마지막 수유·기저귀</span></span></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Rental car -->
+  <h2 class="section-title">🚗 렌터카 고르기</h2>
+  <p class="section-sub">12/27 09:00 열차를 타려면 <b>8시에 반납</b>할 수 있어야 택시 없이 끝남 · 가격은 12/9 스카이티켓 조회 기준(48시간)</p>
+  <div class="table-scroll">
+    <table>
+      <thead>
+        <tr><th>가게</th><th>영업</th><th>역까지</th><th>차 · 가격</th><th>12/27 아침</th></tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><span class="place">토요타렌터카 富士河口湖店</span> <span class="pill rec">추천</span></td>
+          <td>8~20시</td>
+          <td>도보 7분</td>
+          <td>노아 7인승 · 38,500엔</td>
+          <td>✅ 8시 반납 → 걸어서 9시 열차</td>
+        </tr>
+        <tr>
+          <td><span class="place">닛폰렌터카 富士山河口湖営業所</span></td>
+          <td>8~19시 (날마다 다름)</td>
+          <td>10/27 이전 — 확인</td>
+          <td>확인 필요</td>
+          <td>✅ 8시 영업이면 가능</td>
+        </tr>
+        <tr>
+          <td><span class="place">J넷렌터카 河口湖駅前店</span></td>
+          <td>9~19시</td>
+          <td>도보 5분</td>
+          <td>노아 8인승 · 37,500엔 (면책 포함)</td>
+          <td>❌ 26일 19시 전 반납 + 27일 택시</td>
+        </tr>
+        <tr>
+          <td><span class="place">버짓 河口湖駅前店</span></td>
+          <td>9~18시</td>
+          <td>역 앞</td>
+          <td>겨울 타이어 기본</td>
+          <td>❌ 26일 반납</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+  <div class="callout cool">
+    <b>💡 빌릴 때 같이 신청</b> — 아기 카시트(1세 미만용) · 겨울용 타이어(스터드리스) · 면책보상 · ETC 카드. 운전자는 <b>한국 면허증 + 국제운전면허증 + 여권</b> 모두 지참.
+  </div>
+
+  <!-- Illumination -->
+  <h2 class="section-title">✨ 12/27에도 켜져 있는 일루미네이션</h2>
+  <p class="section-sub">롯폰기·미드타운·스카이트리는 12/25에 끝남 → 12/27은 도쿄역 근처로</p>
+  <div class="table-scroll">
+    <table>
+      <thead>
+        <tr><th>장소</th><th>기간</th><th>점등</th><th>메모</th></tr>
+      </thead>
+      <tbody>
+        <tr><td><span class="place">마루노우치 나카도리</span> <span class="pill rec">추천</span></td><td>~2027/2/14</td><td>12월 16~24시</td><td>평지 · 유모차 OK · 호텔에서 가장 가까움</td></tr>
+        <tr><td><span class="place">야에스 미드타운 WINTER LIGHTS</span></td><td>~2027/2/14</td><td>16~23시</td><td>도쿄역 야에스 출구 바로</td></tr>
+        <tr><td><span class="place">히비야 매직타임</span></td><td>~2027/2/28</td><td>16~23시</td><td>마루노우치에서 이어 걷기 좋음</td></tr>
+        <tr><td><span class="place">오모테산도 디올</span></td><td>12/27 마지막 날</td><td>—</td><td>도쿄역에서 멂</td></tr>
+        <tr><td><span class="place">에비스 바카라 샹들리에</span></td><td>~2027/1/11</td><td>—</td><td>도쿄역에서 멂</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <!-- To-Do -->
+  <h2 class="section-title">✅ 예약 To-Do</h2>
+  <p class="section-sub">출발 전 처리할 것 — 급한 것부터</p>
+  <ul class="checklist">
+    <li class="warn"><b>렌터카 예약</b> <span class="when now">12/18 전</span><br>8시 반납 가능한 곳(토요타 富士河口湖店 추천) · 7~8인승 · 카시트 · 겨울 타이어.
+      <span class="k">7인승 이상은 12/9에도 남은 차가 적었음.</span></li>
+
+    <li class="warn"><b>12/27 숙소 · 미쓰이 가든 호텔 니혼바시 프리미어</b> <span class="when now">서둘러</span><br>슈페리어 트리플, 어른 3 + 유아 1. <span class="k">결제 전 취소 규정 확인 · 처남도 같이 묵을지 정하기</span></li>
+
+    <li class="warn"><b>유아 항공권 · 위탁수하물</b> <span class="when now">확인</span>
+      <ul class="subcheck">
+        <li>에어서울(가는 편) · 진에어(오는 편) <b>각각</b> 유아 운임 추가했는지</li>
+        <li>위탁수하물 미리 구매 (공항에서 사면 더 비쌈) · 유모차·카시트 무료 위탁 규정</li>
+        <li>나리타 터미널 확인 (가는 편·오는 편)</li>
+      </ul>
+    </li>
+
+    <li><b>12/25 후지카이유 93호 3장</b> <span class="when">확인</span><br>예약했는지 확인 · 처남은 かいじ27号 + 후지산뷰특급 13호(자유석).</li>
+
+    <li class="done"><b>12/27 가와구치코 09:00 → 신주쿠 11:26</b> <span class="when">완료</span><br>어른 4명 · 오쓰키~신주쿠 그린석. <span class="k">표는 12/25 신주쿠역에서 수령</span></li>
+
+    <li><b>12/28 N'EX 5호</b> <span class="when">출발 전</span><br>도쿄역 07:31 → 나리타. 어른 3명.</li>
+
+    <li><b>MIYA HOUSE</b> <span class="when">체크인 전</span>
+      <ul class="subcheck">
+        <li>예약 확정됐는지 에어비앤비에서 확인</li>
+        <li>호스트에게: 다다미방 이불 · 계단 안전문 · 사우나 문 잠금</li>
+        <li>12/18 전 취소 시 부분 환불 — 일정 바뀌면 그 전에</li>
+      </ul>
+    </li>
+
+    <li><b>국제운전면허증</b> <span class="when">출발 전</span><br>운전할 사람 모두 · 면허시험장·경찰서 당일 발급.</li>
+
+    <li><b>정하지 않은 것</b> <span class="when">여유 있을 때</span>
+      <ul class="subcheck">
+        <li>12/24 공항 → 힐튼 교통 (리무진버스 / 스카이라이너)</li>
+        <li>12/24 기념일 저녁 식당</li>
+        <li>12/26 관광 코스 · 12/27 오후 도쿄 일정</li>
+      </ul>
+    </li>
+  </ul>
+
+  <div class="callout cool">
+    <b>🌡️ 12월 말 후지산 주변</b> — 아침 영하권. 아기 방한복·모자·담요 필수. 맑은 날은 아침에 후지산이 가장 잘 보이고 오후엔 구름이 끼기 쉬움.
+  </div>
+
+  <footer>
+    참고 자료 ·
+    <a href="https://www.japan-bullettrain.com/zh-tw/guide/boarding/otsuki_transfer">오쓰키 환승·표 수령 안내</a> ·
+    <a href="https://matcha-jp.com/jp/19798">후지카이유 예약·시간표</a> ·
+    <a href="https://skyticket.jp/rentacar/koushinetsu/yamanashi/kawaguchiko_station/">가와구치코역 렌터카 비교</a> ·
+    <a href="https://www.airbnb.co.kr/rooms/1314788743718000614">MIYA HOUSE</a> ·
+    <a href="https://www.eki-net.com/">えきねっと</a>
+    <br>시간·영업시간·가격은 예약 및 방문 전 각 시설에 최종 확인하세요. · 작성 2026-12-13
+  </footer>
+
+</div>
+
+</body>
+</html>
