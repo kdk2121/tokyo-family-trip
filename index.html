@@ -32,7 +32,7 @@
     --gold: #B8892F;
   }
   @media (prefers-color-scheme: dark) {
-    :root:not([data-theme="light"]) {
+    :root:not([data-theme="light"]):not([data-theme="xmas"]) {
       color-scheme: dark;
       --snow: #0C1322;
       --card: #131C30;
@@ -75,6 +75,26 @@
     --shadow: 0 1px 2px rgba(0,0,0,.2), 0 8px 24px rgba(0,0,0,.28);
     --gold: #D9B65C;
   }
+
+  :root[data-theme="xmas"] {
+    color-scheme: light;
+    --snow: #FBF6EE;
+    --card: #FFFFFF;
+    --card-tint: #EEF5EF;
+    --ink: #1E2A22;
+    --ink-soft: #4E5E53;
+    --ink-faint: #85928A;
+    --blue: #1F6B45;
+    --blue-deep: #17533A;
+    --red: #B8322A;
+    --red-soft: #FBE8E5;
+    --line: #EAE1D2;
+    --line-tint: #D3E4D8;
+    --gold: #B8892F;
+  }
+  :root[data-theme="xmas"] .eyebrow::before { content: "🎄 "; }
+  :root[data-theme="xmas"] .daynum { background: var(--red); }
+  :root[data-theme="xmas"] .day.fuji .daynum { background: var(--blue); }
 
   * { box-sizing: border-box; }
   body {
@@ -276,6 +296,37 @@
   .callout.cool b { color: var(--blue-deep); }
 
   a { color: var(--blue-deep); }
+
+  /* ---- Theme switcher ---- */
+  .themes { display: inline-flex; gap: 4px; margin-top: 14px; padding: 3px; border-radius: 12px; background: var(--card); border: 1px solid var(--line); box-shadow: var(--shadow); flex-wrap: wrap; }
+  .themes button {
+    font: inherit; font-size: 12.5px; font-weight: 700; color: var(--ink-soft);
+    background: transparent; border: 0; border-radius: 9px; padding: 5px 11px; cursor: pointer;
+  }
+  .themes button[aria-pressed="true"] { background: var(--blue); color: #fff; }
+
+  /* ---- Weather ---- */
+  .wxgrid { display: grid; grid-template-columns: repeat(5, 1fr); gap: 10px; }
+  .wxday { background: var(--card); border: 1px solid var(--line); border-radius: 12px; padding: 12px 10px; text-align: center; box-shadow: var(--shadow); }
+  .wxday .d { font-size: 12px; font-weight: 700; color: var(--ink-faint); margin: 0; }
+  .wxday .loc { font-size: 11.5px; color: var(--ink-soft); margin: 0 0 4px; }
+  .wxday .ic { font-size: 26px; line-height: 1.2; margin: 2px 0; }
+  .wxday .t { font-family: "Zilla Slab", serif; font-weight: 700; font-size: 17px; margin: 0; font-variant-numeric: tabular-nums; }
+  .wxday .t .lo { color: var(--blue-deep); }
+  .wxday .t .hi { color: var(--red); }
+  .wxday .p { font-size: 11.5px; color: var(--ink-soft); margin: 2px 0 0; }
+  .wxday .src { display: inline-block; font-size: 10.5px; font-weight: 700; margin-top: 6px; padding: 1px 7px; border-radius: 9px; background: var(--card-tint); color: var(--blue-deep); }
+  .wxday .src.norm { background: transparent; border: 1px dashed var(--line-tint); color: var(--ink-faint); }
+  .wxnote { font-size: 12.5px; color: var(--ink-faint); margin: 10px 0 0; }
+  .wx { display: inline-block; margin-left: 6px; font-weight: 700; color: var(--ink-soft); }
+  @media (max-width: 560px) { .wxgrid { grid-template-columns: repeat(2, 1fr); } .wxday:last-child { grid-column: span 2; } }
+
+  /* ---- Snow (xmas theme) ---- */
+  .snowfx { position: fixed; inset: 0; pointer-events: none; z-index: 20; overflow: hidden; }
+  .snowfx i { position: absolute; top: -12px; color: #fff; text-shadow: 0 0 3px rgba(31,107,69,.35); animation: fall linear infinite; }
+  @keyframes fall { to { transform: translate3d(var(--dx, 20px), 105vh, 0); } }
+  @media (prefers-reduced-motion: reduce) { .snowfx { display: none; } }
+  @media print { .snowfx, .themes { display: none; } }
   .map {
     display: inline-flex; align-items: center; gap: 3px;
     font-size: 11.5px; font-weight: 700; padding: 1px 8px; border-radius: 10px;
@@ -334,6 +385,12 @@
       <span class="st todo">예약 필요</span>
       <span class="st maybe">후보</span>
     </div>
+    <div class="themes" role="group" aria-label="화면 테마">
+      <button type="button" data-set="auto">자동</button>
+      <button type="button" data-set="light">❄️ 겨울</button>
+      <button type="button" data-set="dark">🌙 다크</button>
+      <button type="button" data-set="xmas">🎄 크리스마스</button>
+    </div>
   </header>
 
   <div class="facts">
@@ -351,11 +408,16 @@
     </div>
   </div>
 
+  <h2 class="section-title" style="margin-top:0">🌤️ 날씨</h2>
+  <p class="section-sub">구글처럼 매번 새로 불러와요 · 예보가 아직 없는 날은 12월 말 평년값</p>
+  <div class="wxgrid" id="wxgrid"></div>
+  <p class="wxnote" id="wxnote">날씨를 불러오는 중…</p>
+
   <!-- DAY 1 -->
   <div class="day">
     <div class="day-head">
       <div class="daynum">D1</div>
-      <div><h2>도착 · 신주쿠 크리스마스 이브<span class="date">12/24 (목) · 결혼기념일 <a class="map route" href="https://www.google.com/maps/dir/?api=1&amp;origin=%E6%88%90%E7%94%B0%E5%9B%BD%E9%9A%9B%E7%A9%BA%E6%B8%AF&amp;destination=%E3%83%92%E3%83%AB%E3%83%88%E3%83%B3%E6%9D%B1%E4%BA%AC&amp;travelmode=transit" target="_blank" rel="noopener">공항→호텔 경로</a></span></h2></div>
+      <div><h2>도착 · 신주쿠 크리스마스 이브<span class="date">12/24 (목) · 결혼기념일<span class="wx" data-date="2026-12-24" data-loc="tokyo"></span> <a class="map route" href="https://www.google.com/maps/dir/?api=1&amp;origin=%E6%88%90%E7%94%B0%E5%9B%BD%E9%9A%9B%E7%A9%BA%E6%B8%AF&amp;destination=%E3%83%92%E3%83%AB%E3%83%88%E3%83%B3%E6%9D%B1%E4%BA%AC&amp;travelmode=transit" target="_blank" rel="noopener">공항→호텔 경로</a></span></h2></div>
       <span class="tag">이동 후 호텔 휴식</span>
     </div>
     <div class="card">
@@ -407,7 +469,7 @@
   <div class="day fuji">
     <div class="day-head">
       <div class="daynum">D2</div>
-      <div><h2>후지카이유 타고 가와구치코<span class="date">12/25 (금) · 크리스마스 <a class="map route" href="https://www.google.com/maps/dir/?api=1&amp;origin=%E6%96%B0%E5%AE%BF%E9%A7%85&amp;destination=%E6%B2%B3%E5%8F%A3%E6%B9%96%E9%A7%85&amp;travelmode=transit" target="_blank" rel="noopener">신주쿠→가와구치코</a></span></h2></div>
+      <div><h2>후지카이유 타고 가와구치코<span class="date">12/25 (금) · 크리스마스<span class="wx" data-date="2026-12-25" data-loc="kawaguchiko"></span> <a class="map route" href="https://www.google.com/maps/dir/?api=1&amp;origin=%E6%96%B0%E5%AE%BF%E9%A7%85&amp;destination=%E6%B2%B3%E5%8F%A3%E6%B9%96%E9%A7%85&amp;travelmode=transit" target="_blank" rel="noopener">신주쿠→가와구치코</a></span></h2></div>
       <span class="tag">가족 먼저 · 처남 오후 합류</span>
     </div>
     <div class="card">
@@ -459,7 +521,7 @@
   <div class="day fuji">
     <div class="day-head">
       <div class="daynum">D3</div>
-      <div><h2>후지산 데이 (렌터카)<span class="date">12/26 (토) <a class="map route" href="https://www.google.com/maps/dir/?api=1&amp;origin=%E5%B1%B1%E6%A2%A8%E7%9C%8C%E5%8D%97%E9%83%BD%E7%95%99%E9%83%A1%E5%AF%8C%E5%A3%AB%E6%B2%B3%E5%8F%A3%E6%B9%96%E7%94%BA%E5%B0%8F%E7%AB%8B1687-2&amp;destination=%E5%B1%B1%E6%A2%A8%E7%9C%8C%E5%8D%97%E9%83%BD%E7%95%99%E9%83%A1%E5%AF%8C%E5%A3%AB%E6%B2%B3%E5%8F%A3%E6%B9%96%E7%94%BA%E5%B0%8F%E7%AB%8B1687-2&amp;travelmode=driving&amp;waypoints=%E5%BF%8D%E9%87%8E%E5%85%AB%E6%B5%B7%7C%E6%96%B0%E5%80%89%E5%B1%B1%E6%B5%85%E9%96%93%E5%85%AC%E5%9C%92" target="_blank" rel="noopener">하루 드라이브 경로</a></span></h2></div>
+      <div><h2>후지산 데이 (렌터카)<span class="date">12/26 (토)<span class="wx" data-date="2026-12-26" data-loc="kawaguchiko"></span> <a class="map route" href="https://www.google.com/maps/dir/?api=1&amp;origin=%E5%B1%B1%E6%A2%A8%E7%9C%8C%E5%8D%97%E9%83%BD%E7%95%99%E9%83%A1%E5%AF%8C%E5%A3%AB%E6%B2%B3%E5%8F%A3%E6%B9%96%E7%94%BA%E5%B0%8F%E7%AB%8B1687-2&amp;destination=%E5%B1%B1%E6%A2%A8%E7%9C%8C%E5%8D%97%E9%83%BD%E7%95%99%E9%83%A1%E5%AF%8C%E5%A3%AB%E6%B2%B3%E5%8F%A3%E6%B9%96%E7%94%BA%E5%B0%8F%E7%AB%8B1687-2&amp;travelmode=driving&amp;waypoints=%E5%BF%8D%E9%87%8E%E5%85%AB%E6%B5%B7%7C%E6%96%B0%E5%80%89%E5%B1%B1%E6%B5%85%E9%96%93%E5%85%AC%E5%9C%92%7C%E5%AF%8C%E5%A3%AB%E7%9C%BA%E6%9C%9B%E3%81%AE%E6%B9%AF%E3%82%86%E3%82%89%E3%82%8A" target="_blank" rel="noopener">하루 드라이브 경로</a></span></h2></div>
       <span class="tag">아침이 가장 맑음 ⭐</span>
     </div>
     <div class="card">
@@ -477,9 +539,20 @@
           <div class="meta"><span class="badge baby"><span class="ic">👶</span><span><b>계단 약 400개</b> → 유모차 말고 <b>아기띠 필수</b></span></span></div>
         </div>
       </div>
+      <div class="row spot">
+        <div class="time">16:00</div>
+        <div class="what"><p class="title">후지 조망의 탕 유라리 (온천) <span class="st check">꼭 가기</span> <a class="map" href="https://www.google.com/maps/search/?api=1&amp;query=%E5%AF%8C%E5%A3%AB%E7%9C%BA%E6%9C%9B%E3%81%AE%E6%B9%AF%E3%82%86%E3%82%89%E3%82%8A" target="_blank" rel="noopener">지도</a></p><p class="desc">노천탕에서 후지산 정면 · 해 지는 시간(16:30쯤)에 맞춰 가기 · 숙소에서 차로 약 20분 · 무료 주차 130대</p>
+          <div class="meta">
+            <span class="badge info"><span class="ic">♨️</span><span><b>10~22시</b> (마지막 입장 21시) · 12/26은 주말·연말 요금 <b>어른 1,700엔</b> <span class="note">(19시 이후 1,500엔 · 수건 포함 · 4세 미만 요금은 표에 없음)</span></span></span>
+            <span class="badge baby"><span class="ic">👶</span><span><b>기저귀 찬 아기는 탕에 못 들어감</b> → 시설의 <b>아기 욕조</b> 이용 · 어른은 교대로 입욕 <span class="note">· 아기 침대 있음</span></span></span>
+            <span class="badge alt"><span class="ic">🔒</span><span>가족탕(貸切風呂)은 <b>富士緑の休暇村 숙박객 전용</b>이라 이용 불가 · 단체실 <b>迎賓風呂</b>(20첩·3시간 20,000엔)은 당일 이용 여부 전화 확인 <span class="note">0555-85-3126</span></span></span>
+            <span class="badge alt"><span class="ic">🍽️</span><span>안의 식당 <b>お食事処ふじざくら</b> — 창밖으로 후지산 · 온천 후 바로 저녁 가능</span></span>
+          </div>
+        </div>
+      </div>
       <div class="row">
         <div class="time">저녁</div>
-        <div class="what"><p class="title">숙소에서 요리 또는 외식</p><p class="desc">짐 정리해 두기 — 다음 날 아침 일찍 나감</p>
+        <div class="what"><p class="title">유라리에서 저녁 또는 숙소에서 요리</p><p class="desc">짐 정리해 두기 — 다음 날 아침 일찍 나감</p>
           <div class="meta"><span class="badge warn"><span class="ic">🧊</span><span><b>12월 말 가와구치코</b>는 아침·밤에 길이 얼 수 있음 <span class="note">— 운전 천천히</span></span></span></div>
         </div>
       </div>
@@ -490,7 +563,7 @@
   <div class="day">
     <div class="day-head">
       <div class="daynum">D4</div>
-      <div><h2>아침 열차로 도쿄 · 일루미네이션<span class="date">12/27 (일) <a class="map route" href="https://www.google.com/maps/dir/?api=1&amp;origin=%E6%B2%B3%E5%8F%A3%E6%B9%96%E9%A7%85&amp;destination=%E6%9D%B1%E4%BA%AC%E9%A7%85&amp;travelmode=transit&amp;waypoints=%E5%A4%A7%E6%9C%88%E9%A7%85%7C%E6%96%B0%E5%AE%BF%E9%A7%85" target="_blank" rel="noopener">가와구치코→도쿄역</a></span></h2></div>
+      <div><h2>아침 열차로 도쿄 · 일루미네이션<span class="date">12/27 (일)<span class="wx" data-date="2026-12-27" data-loc="tokyo"></span> <a class="map route" href="https://www.google.com/maps/dir/?api=1&amp;origin=%E6%B2%B3%E5%8F%A3%E6%B9%96%E9%A7%85&amp;destination=%E6%9D%B1%E4%BA%AC%E9%A7%85&amp;travelmode=transit&amp;waypoints=%E5%A4%A7%E6%9C%88%E9%A7%85%7C%E6%96%B0%E5%AE%BF%E9%A7%85" target="_blank" rel="noopener">가와구치코→도쿄역</a></span></h2></div>
       <span class="tag">아침 일찍 출발</span>
     </div>
     <div class="card">
@@ -541,7 +614,7 @@
   <div class="day">
     <div class="day-head">
       <div class="daynum">D5</div>
-      <div><h2>출국<span class="date">12/28 (월) <a class="map route" href="https://www.google.com/maps/dir/?api=1&amp;origin=%E4%B8%89%E4%BA%95%E3%82%AC%E3%83%BC%E3%83%87%E3%83%B3%E3%83%9B%E3%83%86%E3%83%AB%E6%97%A5%E6%9C%AC%E6%A9%8B%E3%83%97%E3%83%AC%E3%83%9F%E3%82%A2&amp;destination=%E6%88%90%E7%94%B0%E7%A9%BA%E6%B8%AF&amp;travelmode=transit&amp;waypoints=%E6%9D%B1%E4%BA%AC%E9%A7%85" target="_blank" rel="noopener">호텔→나리타</a></span></h2></div>
+      <div><h2>출국<span class="date">12/28 (월)<span class="wx" data-date="2026-12-28" data-loc="tokyo"></span> <a class="map route" href="https://www.google.com/maps/dir/?api=1&amp;origin=%E4%B8%89%E4%BA%95%E3%82%AC%E3%83%BC%E3%83%87%E3%83%B3%E3%83%9B%E3%83%86%E3%83%AB%E6%97%A5%E6%9C%AC%E6%A9%8B%E3%83%97%E3%83%AC%E3%83%9F%E3%82%A2&amp;destination=%E6%88%90%E7%94%B0%E7%A9%BA%E6%B8%AF&amp;travelmode=transit&amp;waypoints=%E6%9D%B1%E4%BA%AC%E9%A7%85" target="_blank" rel="noopener">호텔→나리타</a></span></h2></div>
       <span class="tag">공항 2시간 반 전 도착</span>
     </div>
     <div class="card">
@@ -589,6 +662,7 @@
         <li><span>오이시 공원</span> <a class="map" href="https://www.google.com/maps/search/?api=1&amp;query=%E5%A4%A7%E7%9F%B3%E5%85%AC%E5%9C%92%20%E5%AF%8C%E5%A3%AB%E6%B2%B3%E5%8F%A3%E6%B9%96%E7%94%BA" target="_blank" rel="noopener">지도</a></li>
         <li><span>오시노핫카이</span> <a class="map" href="https://www.google.com/maps/search/?api=1&amp;query=%E5%BF%8D%E9%87%8E%E5%85%AB%E6%B5%B7" target="_blank" rel="noopener">지도</a></li>
         <li><span>아라쿠라야마 츄레이토 탑</span> <a class="map" href="https://www.google.com/maps/search/?api=1&amp;query=%E6%96%B0%E5%80%89%E5%B1%B1%E6%B5%85%E9%96%93%E5%85%AC%E5%9C%92%20%E5%BF%A0%E9%9C%8A%E5%A1%94" target="_blank" rel="noopener">지도</a></li>
+        <li><span>후지 조망의 탕 유라리 ♨️</span> <a class="map" href="https://www.google.com/maps/search/?api=1&amp;query=%E5%AF%8C%E5%A3%AB%E7%9C%BA%E6%9C%9B%E3%81%AE%E6%B9%AF%E3%82%86%E3%82%89%E3%82%8A" target="_blank" rel="noopener">지도</a></li>
         <li><span>오쓰키역 (환승)</span> <a class="map" href="https://www.google.com/maps/search/?api=1&amp;query=%E5%A4%A7%E6%9C%88%E9%A7%85" target="_blank" rel="noopener">지도</a></li>
       </ul>
     </div>
@@ -712,11 +786,128 @@
     <a href="https://matcha-jp.com/jp/19798">후지카이유 예약·시간표</a> ·
     <a href="https://skyticket.jp/rentacar/koushinetsu/yamanashi/kawaguchiko_station/">가와구치코역 렌터카 비교</a> ·
     <a href="https://www.airbnb.co.kr/rooms/1314788743718000614">MIYA HOUSE</a> ·
-    <a href="https://www.eki-net.com/">えきねっと</a>
-    <br>시간·영업시간·가격은 예약 및 방문 전 각 시설에 최종 확인하세요. · 작성 2026-12-13 · 지도 추가
+    <a href="https://www.eki-net.com/">えきねっと</a> ·
+    <a href="https://www.fuji-yurari.jp/">유라리 공식</a> ·
+    <a href="https://open-meteo.com/">날씨: Open-Meteo</a>
+    <br>시간·영업시간·가격은 예약 및 방문 전 각 시설에 최종 확인하세요. · 작성 2026-12-13 · 지도·날씨·유라리 추가
   </footer>
 
 </div>
 
+<script>
+(function () {
+  // ---- Theme ----
+  var root = document.documentElement;
+  var KEY = 'tokyo-trip-theme';
+  var snowEl = null;
+  function snow(on) {
+    if (on && !snowEl) {
+      snowEl = document.createElement('div');
+      snowEl.className = 'snowfx';
+      snowEl.setAttribute('aria-hidden', 'true');
+      for (var i = 0; i < 28; i++) {
+        var f = document.createElement('i');
+        f.textContent = i % 3 ? '•' : '❄';
+        f.style.left = (Math.random() * 100) + 'vw';
+        f.style.fontSize = (6 + Math.random() * 10) + 'px';
+        f.style.opacity = (0.5 + Math.random() * 0.5).toFixed(2);
+        f.style.animationDuration = (8 + Math.random() * 10) + 's';
+        f.style.animationDelay = (-Math.random() * 18) + 's';
+        f.style.setProperty('--dx', (Math.random() * 60 - 30) + 'px');
+        snowEl.appendChild(f);
+      }
+      document.body.appendChild(snowEl);
+    } else if (!on && snowEl) { snowEl.remove(); snowEl = null; }
+  }
+  function apply(t) {
+    if (t === 'auto') root.removeAttribute('data-theme'); else root.setAttribute('data-theme', t);
+    snow(t === 'xmas');
+    var bs = document.querySelectorAll('.themes button');
+    for (var i = 0; i < bs.length; i++) bs[i].setAttribute('aria-pressed', String(bs[i].getAttribute('data-set') === t));
+  }
+  var saved = 'auto';
+  try { saved = localStorage.getItem(KEY) || 'auto'; } catch (e) {}
+  apply(saved);
+  document.querySelector('.themes').addEventListener('click', function (e) {
+    var b = e.target.closest('button'); if (!b) return;
+    var t = b.getAttribute('data-set');
+    apply(t);
+    try { localStorage.setItem(KEY, t); } catch (e2) {}
+  });
+
+  // ---- Weather (Open-Meteo, 키 없이 무료) ----
+  var LOC = {
+    tokyo: { name: '도쿄', lat: 35.6812, lon: 139.7671, norm: [10, 2] },
+    kawaguchiko: { name: '가와구치코', lat: 35.4986, lon: 138.7686, norm: [7, -4] }
+  };
+  var PLAN = [
+    { date: '2026-12-24', label: '12/24 목', loc: 'tokyo' },
+    { date: '2026-12-25', label: '12/25 금', loc: 'kawaguchiko' },
+    { date: '2026-12-26', label: '12/26 토', loc: 'kawaguchiko' },
+    { date: '2026-12-27', label: '12/27 일', loc: 'tokyo' },
+    { date: '2026-12-28', label: '12/28 월', loc: 'tokyo' }
+  ];
+  function wmo(c) {
+    if (c === 0) return ['☀️', '맑음'];
+    if (c <= 2) return ['🌤️', '대체로 맑음'];
+    if (c === 3) return ['☁️', '흐림'];
+    if (c === 45 || c === 48) return ['🌫️', '안개'];
+    if (c >= 51 && c <= 57) return ['🌦️', '이슬비'];
+    if ((c >= 61 && c <= 67) || (c >= 80 && c <= 82)) return ['🌧️', '비'];
+    if ((c >= 71 && c <= 77) || c === 85 || c === 86) return ['🌨️', '눈'];
+    if (c >= 95) return ['⛈️', '뇌우'];
+    return ['🌡️', ''];
+  }
+  function fetchLoc(key) {
+    var l = LOC[key];
+    var url = 'https://api.open-meteo.com/v1/forecast?latitude=' + l.lat + '&longitude=' + l.lon +
+      '&daily=weather_code,temperature_2m_max,temperature_2m_min,precipitation_probability_max,snowfall_sum' +
+      '&timezone=Asia%2FTokyo&forecast_days=16';
+    return fetch(url).then(function (r) { if (!r.ok) throw new Error(r.status); return r.json(); })
+      .then(function (j) {
+        var m = {};
+        (j.daily.time || []).forEach(function (d, i) {
+          m[d] = { code: j.daily.weather_code[i], hi: j.daily.temperature_2m_max[i], lo: j.daily.temperature_2m_min[i],
+                   pop: j.daily.precipitation_probability_max[i], snow: j.daily.snowfall_sum[i] };
+        });
+        return m;
+      }).catch(function () { return {}; });
+  }
+  Promise.all([fetchLoc('tokyo'), fetchLoc('kawaguchiko')]).then(function (res) {
+    var data = { tokyo: res[0], kawaguchiko: res[1] };
+    var grid = document.getElementById('wxgrid');
+    var got = 0;
+    grid.innerHTML = '';
+    PLAN.forEach(function (p) {
+      var l = LOC[p.loc], w = data[p.loc][p.date];
+      var el = document.createElement('div');
+      el.className = 'wxday';
+      var html = '<p class="d">' + p.label + '</p><p class="loc">' + l.name + '</p>';
+      var chip;
+      if (w && w.hi != null) {
+        got++;
+        var ic = wmo(w.code);
+        html += '<div class="ic" title="' + ic[1] + '">' + ic[0] + '</div>' +
+          '<p class="t"><span class="hi">' + Math.round(w.hi) + '°</span> / <span class="lo">' + Math.round(w.lo) + '°</span></p>' +
+          '<p class="p">' + ic[1] + (w.pop != null ? ' · 비/눈 ' + w.pop + '%' : '') + (w.snow > 0 ? ' · 적설 ' + w.snow + 'cm' : '') + '</p>' +
+          '<span class="src">예보</span>';
+        chip = ic[0] + ' ' + Math.round(w.hi) + '°/' + Math.round(w.lo) + '°';
+      } else {
+        html += '<div class="ic">🧣</div><p class="t"><span class="hi">' + l.norm[0] + '°</span> / <span class="lo">' + l.norm[1] + '°</span></p>' +
+          '<p class="p">12월 말 평년 (대략)</p><span class="src norm">평년값</span>';
+        chip = '평년 ' + l.norm[0] + '°/' + l.norm[1] + '°';
+      }
+      el.innerHTML = html;
+      grid.appendChild(el);
+      var c = document.querySelector('.wx[data-date="' + p.date + '"]');
+      if (c) c.textContent = ' · ' + chip;
+    });
+    var now = new Date();
+    document.getElementById('wxnote').textContent = got
+      ? '예보 ' + got + '일치 · ' + now.toLocaleString('ko-KR', { month: 'numeric', day: 'numeric', hour: '2-digit', minute: '2-digit' }) + ' 기준 (Open-Meteo) · 1주일 넘게 남은 예보는 자주 바뀌니 출발 2~3일 전에 다시 보기. 12/27 아침은 가와구치코라 도쿄보다 훨씬 추움.'
+      : '아직 예보가 없어 평년값을 보여줘요 · 출발 약 2주 전부터 예보가 자동으로 채워집니다.';
+  });
+})();
+</script>
 </body>
 </html>
