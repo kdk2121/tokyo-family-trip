@@ -345,6 +345,12 @@
   .mapbox li { display: flex; justify-content: space-between; gap: 8px; align-items: center; }
   .embed { margin-top: 12px; border-radius: 14px; overflow: hidden; border: 1px solid var(--line); box-shadow: var(--shadow); aspect-ratio: 16 / 9; max-width: 100%; }
   .embed iframe { width: 100%; height: 100%; border: 0; display: block; }
+  .mapbox li small { display: block; color: var(--ink-soft); font-size: 13px; line-height: 1.45; margin-top: 1px; }
+  .mapbox li .map { flex: none; }
+  .mapbox.sos { border-color: var(--red); background: var(--red-soft); }
+  .boxnote { margin: 10px 0 0; font-size: 13px; color: var(--ink-soft); line-height: 1.5; }
+  .tel { color: var(--blue-deep); font-weight: 700; text-decoration: none; white-space: nowrap; }
+  .sosrow { margin-top: 12px; }
   @media (max-width: 560px) { .mapgrid { grid-template-columns: 1fr; } .embed { aspect-ratio: 4 / 3; } }
 
   footer {
@@ -495,7 +501,7 @@
       </div>
       <div class="row">
         <div class="time">14:00</div>
-        <div class="what"><p class="title">점심 · 장보기 <span class="st maybe">후보</span> <a class="map" href="https://www.google.com/maps/search/?api=1&amp;query=%E3%81%BB%E3%81%86%E3%81%A8%E3%81%86%20%E6%B2%B3%E5%8F%A3%E6%B9%96" target="_blank" rel="noopener">호토 식당</a> <a class="map" href="https://www.google.com/maps/search/?api=1&amp;query=%E3%82%B9%E3%83%BC%E3%83%91%E3%83%BC%20%E6%B2%B3%E5%8F%A3%E6%B9%96" target="_blank" rel="noopener">마트</a></p><p class="desc">호토(야마나시식 두꺼운 칼국수) · 2박 먹거리·아침거리 장보기</p></div>
+        <div class="what"><p class="title">점심 · 장보기 <span class="st maybe">후보</span> <a class="map" href="https://www.google.com/maps/search/?api=1&amp;query=%E3%81%BB%E3%81%86%E3%81%A8%E3%81%86%20%E6%B2%B3%E5%8F%A3%E6%B9%96" target="_blank" rel="noopener">호토 식당</a> <a class="map" href="https://www.google.com/maps/search/?api=1&amp;query=%E3%83%9E%E3%83%83%E3%82%AF%E3%82%B9%E3%83%90%E3%83%AA%E3%83%A5%20%E5%AF%8C%E5%A3%AB%E6%B2%B3%E5%8F%A3%E6%B9%96%E5%BA%97" target="_blank" rel="noopener">맥스밸류</a></p><p class="desc">호토(야마나시식 두꺼운 칼국수) · 2박 먹거리·아침거리는 <b>맥스밸류</b>(7:00~23:30, 숙소에서 차 8분) · 바로 옆 산드럭에서 기저귀·분유 <span class="note">— 아래 "후지집 주변" 참고</span></p></div>
       </div>
       <div class="row spot">
         <div class="time">15:00</div>
@@ -670,6 +676,48 @@
   <div class="embed">
     <iframe title="MIYA HOUSE 주변 지도" loading="lazy" referrerpolicy="no-referrer-when-downgrade"
       src="https://maps.google.com/maps?q=%E5%B1%B1%E6%A2%A8%E7%9C%8C%E5%8D%97%E9%83%BD%E7%95%99%E9%83%A1%E5%AF%8C%E5%A3%AB%E6%B2%B3%E5%8F%A3%E6%B9%96%E7%94%BA%E5%B0%8F%E7%AB%8B1687-2&amp;z=13&amp;output=embed"></iframe>
+  </div>
+
+  <!-- Near the Fuji house -->
+  <h2 class="section-title">🛒 후지집 주변</h2>
+  <p class="section-sub">MIYA HOUSE에서 차로 걸리는 시간 · 눈 없을 때 기준 · 영업시간은 12/14에 확인했고 바뀔 수 있어요</p>
+  <div class="mapgrid near">
+    <div class="mapbox">
+      <h3>장보기</h3>
+      <ul>
+        <li><span>맥스밸류 富士河口湖店<small>차 8분 · 7:00~23:30 · 2박 장보기는 여기</small></span> <a class="map" href="https://www.google.com/maps/search/?api=1&amp;query=%E3%83%9E%E3%83%83%E3%82%AF%E3%82%B9%E3%83%90%E3%83%AA%E3%83%A5%20%E5%AF%8C%E5%A3%AB%E6%B2%B3%E5%8F%A3%E6%B9%96%E5%BA%97" target="_blank" rel="noopener">지도</a></li>
+        <li><span>오기노 河口湖店<small>차 3분 · 9:00~21:00 · 제일 가까운 마트</small></span> <a class="map" href="https://www.google.com/maps/search/?api=1&amp;query=%E3%82%AA%E3%82%AE%E3%83%8E%20%E6%B2%B3%E5%8F%A3%E6%B9%96%E5%BA%97" target="_blank" rel="noopener">지도</a></li>
+        <li><span>산로드<small>차 3분 · 밤 12시까지 (지도 정보라 확인 필요)</small></span> <a class="map" href="https://www.google.com/maps/search/?api=1&amp;query=35.50156%2C138.75912" target="_blank" rel="noopener">지도</a></li>
+      </ul>
+    </div>
+    <div class="mapbox">
+      <h3>편의점</h3>
+      <ul>
+        <li><span>패밀리마트<small>차 3분 · 걸어서 8분쯤 · 제일 가까움</small></span> <a class="map" href="https://www.google.com/maps/search/?api=1&amp;query=35.50379%2C138.75746" target="_blank" rel="noopener">지도</a></li>
+        <li><span>세븐일레븐<small>차 3분</small></span> <a class="map" href="https://www.google.com/maps/search/?api=1&amp;query=35.50589%2C138.74528" target="_blank" rel="noopener">지도</a></li>
+        <li><span>로손<small>차 4분 · 24시간</small></span> <a class="map" href="https://www.google.com/maps/search/?api=1&amp;query=35.50652%2C138.76055" target="_blank" rel="noopener">지도</a></li>
+      </ul>
+    </div>
+    <div class="mapbox">
+      <h3>약국 · 아기용품</h3>
+      <ul>
+        <li><span>산드럭 河口湖フォレストモール店<small>맥스밸류 바로 옆 · 9:30~20:30</small></span> <a class="map" href="https://www.google.com/maps/search/?api=1&amp;query=%E3%82%B5%E3%83%B3%E3%83%89%E3%83%A9%E3%83%83%E3%82%B0%20%E6%B2%B3%E5%8F%A3%E6%B9%96%E3%83%95%E3%82%A9%E3%83%AC%E3%82%B9%E3%83%88%E3%83%A2%E3%83%BC%E3%83%AB%E5%BA%97" target="_blank" rel="noopener">지도</a></li>
+        <li><span>마츠모토키요시 富士河口湖店<small>차 5분 · 9:00~20:00 · 연중무휴</small></span> <a class="map" href="https://www.google.com/maps/search/?api=1&amp;query=%E3%83%9E%E3%83%84%E3%83%A2%E3%83%88%E3%82%AD%E3%83%A8%E3%82%B7%20%E5%AF%8C%E5%A3%AB%E6%B2%B3%E5%8F%A3%E6%B9%96%E5%BA%97" target="_blank" rel="noopener">지도</a></li>
+      </ul>
+      <p class="boxnote">일본 드럭스토어에 다 있어요: 기저귀(メリーズ·パンパース), 분유(明治ほほえみ 큐브), 이유식 파우치(和光堂), 엉덩이 물티슈(おしりふき)</p>
+    </div>
+    <div class="mapbox sos">
+      <h3>아기가 아플 때</h3>
+      <ul>
+        <li><span>富士・東部 소아 초기구급센터<small>富士吉田 · 차 10분 · <a class="tel" href="tel:0555249977">0555-24-9977</a><br>12/25(금) 20~24시 · 12/26(토) 15~24시 · 12/27(일) 9~24시 · 접수는 23:30까지</small></span> <a class="map" href="https://www.google.com/maps/search/?api=1&amp;query=%E5%AF%8C%E5%A3%AB%E5%90%89%E7%94%B0%E5%B8%82%E7%B7%91%E3%82%B1%E4%B8%982-7-21" target="_blank" rel="noopener">지도</a></li>
+        <li><span>야마나시 적십자병원<small>船津 · 차 10분 · <a class="tel" href="tel:0555722222">0555-72-2222</a><br>큰 병원 · 외래는 평일 오전만이라 밤·주말엔 전화 먼저</small></span> <a class="map" href="https://www.google.com/maps/search/?api=1&amp;query=%E5%B1%B1%E6%A2%A8%E8%B5%A4%E5%8D%81%E5%AD%97%E7%97%85%E9%99%A2" target="_blank" rel="noopener">지도</a></li>
+      </ul>
+    </div>
+  </div>
+  <div class="meta sosrow">
+    <span class="badge baby"><span class="ic">🚑</span><span><b>119</b> 구급차 · 무료</span></span>
+    <span class="badge warn"><span class="ic">📞</span><span><b>소아 응급 전화상담 #8000</b> · 한국 폰(로밍)이면 <a class="tel" href="tel:0552263369">055-226-3369</a> <span class="note">— 금 19시 / 토 15시 / 일 9시부터 다음날 7시까지 · 일본어</span></span></span>
+    <span class="badge info"><span class="ic">🌐</span><span><b>Japan Visitor Hotline</b> <a class="tel" href="tel:05038162787">050-3816-2787</a> <span class="note">— 24시간 한국어 · 병원 안내·통역</span></span></span>
   </div>
 
   <!-- Rental car -->
