@@ -409,6 +409,13 @@
   .plans .nday:target { outline: 3px solid var(--gold); outline-offset: 2px; }
   @media (max-width: 600px) { .plans { grid-template-columns: 1fr; } }
 
+  .ph { position: relative; margin: 8px 0 6px; border-radius: 12px; overflow: hidden; aspect-ratio: 3 / 2; background: var(--card-tint); }
+  .ph img { display: block; width: 100%; height: 100%; object-fit: cover; }
+  .ph figcaption { position: absolute; left: 0; right: 0; bottom: 0; display: flex; justify-content: space-between; align-items: flex-end; gap: 10px; padding: 22px 10px 6px; background: linear-gradient(rgba(0,0,0,0), rgba(0,0,0,.6)); color: #fff; font-size: 12.5px; line-height: 1.3; }
+  .ph figcaption b { font-weight: 700; text-shadow: 0 1px 2px rgba(0,0,0,.5); }
+  .ph figcaption b { flex: 1 1 auto; min-width: 0; }
+  .ph figcaption small { flex: 0 0 auto; font-size: 10px; opacity: .88; white-space: nowrap; }
+  .ph figcaption a { color: #fff; text-decoration: none; }
   .livecam { margin: 0 0 14px; }
   .lc-frame { position: relative; aspect-ratio: 16 / 9; border-radius: 12px; overflow: hidden; background: #0b1a2a; box-shadow: var(--shadow); }
   .lc-frame iframe { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; }
@@ -526,7 +533,7 @@
 
   <nav class="toc" aria-label="바로가기"><a href="#wx">🌤️ 날씨</a><a href="#wxplan">🌦️ 날씨별 변경안</a><a href="#tripmap">🗺️ 여행 지도</a><a href="#days">📅 일정</a><a href="#nursing">🍼 수유실</a><a href="#near">🛒 후지집 주변</a><a href="#food">🍽️ 먹을 곳</a><a href="#deals">🎁 할인·꿀팁</a><a href="#car">🚗 렌터카</a><a href="#lights">✨ 일루미네이션</a><a href="#todo">✅ To-Do</a></nav>
 
-  <div class="callout cool calbox" id="cal"><b>📅 내 캘린더에 넣기</b> — 출발 전 할 일 8개 + 여행 중 일정 22개 (알림 포함)<br>
+  <div class="callout cool calbox" id="cal"><b>📅 내 캘린더에 넣기</b> — 출발 전 할 일 8개 + 여행 중 일정 23개 (알림 포함)<br>
     <a class="map cal" href="trip.ics">한 번에 가져오기</a><a class="map cal" href="webcal://kdk2121.github.io/tokyo-family-trip/trip.ics">구독하기</a><br>
     <small><b>아이폰</b> "한 번에 가져오기" → <b>모두 추가</b> · <b>구글 캘린더</b> PC에서 파일 받아 <b>설정 → 가져오기</b> · "구독하기"는 일정표가 바뀌면 캘린더도 따라 바뀌지만 알림은 빠질 수 있음</small></div>
 
@@ -551,7 +558,7 @@
       <h3><span class="dn">A</span>☀️ 맑음 · 후지산 보임 (기본안)</h3>
       <ul>
         <li><b>후지산은 오전에 가장 잘 보임</b> → 보이는 곳은 오전에 몰기 (12/26 일정 그대로)</li>
-        <li>08:00 출발 → <b>오시노핫카이</b> → <b>츄레이토 탑</b> → <b>로프웨이</b> → 점심 → 숙소에서 아기 낮잠 → 16:00 <b>유라리</b> 노을</li>
+        <li>08:00 출발 → <b>오시노핫카이</b> → <b>츄레이토 탑</b> → <b>로프웨이</b> → 점심 → 13:30부터 <b>유라리 교대</b> (여자 조 → 15:45 남자 조 · 노을)</li>
         <li>12/25 오후도 맑으면 오이시 공원에서 호수 너머 후지산</li>
       </ul>
     </div>
@@ -562,7 +569,7 @@
         <li>12/26 <b>오시노핫카이는 그대로</b> (샘물·초가 마을이라 흐려도 볼만) + 차로 5분 <b>森の中の水族館</b> (실내 · 수유실 · 어른 420엔 · 토요일 영업)</li>
         <li><b>츄레이토·로프웨이는 후지산이 보일 때만</b> → 위 라이브 카메라로 보고 오후로 미루기 (로프웨이 마지막 상행 16:20)</li>
         <li>실내 대안: <b>富士山世界遺産センター</b> <a class="map" href="https://www.google.com/maps/search/?api=1&amp;query=%E5%B1%B1%E6%A2%A8%E7%9C%8C%E7%AB%8B%E5%AF%8C%E5%A3%AB%E5%B1%B1%E4%B8%96%E7%95%8C%E9%81%BA%E7%94%A3%E3%82%BB%E3%83%B3%E3%82%BF%E3%83%BC" target="_blank" rel="noopener">지도</a> — 무료 · 12~2월 9:00~16:30 · 숙소에서 차 10분</li>
-        <li>유라리는 그대로 — 구름이 걷히면 노을 후지산, 아니어도 온천은 OK</li>
+        <li>유라리 교대는 그대로 — 구름이 걷히면 노을 후지산, 아니어도 온천은 OK</li>
       </ul>
     </div>
     <div class="nday" id="plan-c" style="--c:#7A4FA0">
@@ -570,7 +577,7 @@
       <ul>
         <li>12월 말 가와구치코는 비·눈이 적은 편 <span class="note">(로프웨이 공식: 겨울은 강수량이 적어 후지산 볼 확률이 높음)</span></li>
         <li><b>츄레이토 계단(약 400개)·로프웨이 역 계단(64단)은 미끄러우니 빼기</b></li>
-        <li>森の中の水族館 → 富士山世界遺産センター → <b>유라리를 일찍</b>(10시 개장) 가서 안에서 점심</li>
+        <li>森の中の水族館 → 富士山世界遺産センター → <b>유라리 교대를 앞당기기</b> (10시부터 영업 · 점심 먹고 바로 1조 출발)</li>
         <li>장보기·기저귀는 포레스트몰 (맥스밸류·산드럭·베이비룸)</li>
         <li>눈 오면 겨울 타이어여도 천천히 · 다리 위·그늘 길 결빙 주의 · 밤 운전 줄이기</li>
       </ul>
@@ -672,6 +679,7 @@
       <div class="row spot">
         <div class="time">저녁</div>
         <div class="what"><p class="title">이브 일루미네이션 · 기념일 저녁 <span class="st maybe">후보</span></p><p class="desc">아기 컨디션 보고 가볍게</p>
+          <figure class="ph"><img src="https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b8/%E3%83%9F%E3%83%8A%E3%83%9F%E3%83%AB%E3%83%9F_%2815783698131%29.jpg/960px-%E3%83%9F%E3%83%8A%E3%83%9F%E3%83%AB%E3%83%9F_%2815783698131%29.jpg?utm_source=commons.wikimedia.org&amp;utm_campaign=imageinfo&amp;utm_content=thumbnail" srcset="https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b8/%E3%83%9F%E3%83%8A%E3%83%9F%E3%83%AB%E3%83%9F_%2815783698131%29.jpg/500px-%E3%83%9F%E3%83%8A%E3%83%9F%E3%83%AB%E3%83%9F_%2815783698131%29.jpg?utm_source=commons.wikimedia.org&amp;utm_campaign=imageinfo&amp;utm_content=thumbnail 500w, https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b8/%E3%83%9F%E3%83%8A%E3%83%9F%E3%83%AB%E3%83%9F_%2815783698131%29.jpg/960px-%E3%83%9F%E3%83%8A%E3%83%9F%E3%83%AB%E3%83%9F_%2815783698131%29.jpg?utm_source=commons.wikimedia.org&amp;utm_campaign=imageinfo&amp;utm_content=thumbnail 960w" sizes="(max-width: 640px) 80vw, 560px" width="960" height="720" loading="lazy" decoding="async" alt="신주쿠 서던테라스 일루미네이션 · 예전 사진"><figcaption><b>신주쿠 서던테라스 일루미네이션 · 예전 사진</b><small>📷 <a href="https://commons.wikimedia.org/wiki/File:%E3%83%9F%E3%83%8A%E3%83%9F%E3%83%AB%E3%83%9F_(15783698131).jpg" target="_blank" rel="noopener">Dick Thomas Johnson</a> · <a href="https://creativecommons.org/licenses/by/2.0" target="_blank" rel="noopener license">CC BY 2.0</a></small></figcaption></figure>
           <div class="meta">
             <span class="badge info"><span class="ic">✨</span><span><b>신주쿠 서던테라스</b> <a class="map" href="https://www.google.com/maps/search/?api=1&amp;query=%E6%96%B0%E5%AE%BF%E3%82%B5%E3%82%B6%E3%83%B3%E3%83%86%E3%83%A9%E3%82%B9" target="_blank" rel="noopener">지도</a> · 호텔에서 걸어갈 수 있음</span></span>
             <span class="badge alt"><span class="ic">✨</span><span><b>롯폰기 케야키자카·미드타운</b> <a class="map" href="https://www.google.com/maps/search/?api=1&amp;query=%E5%85%AD%E6%9C%AC%E6%9C%A8%E3%81%91%E3%82%84%E3%81%8D%E5%9D%82%E9%80%9A%E3%82%8A" target="_blank" rel="noopener">지도</a> · 오에도선으로 바로 · <b>12/25까지</b>라 이날이 기회</span></span>
@@ -697,6 +705,7 @@
       <div class="row spot">
         <div class="time">07:45</div>
         <div class="what"><p class="title">유나엄마 · 어머님 → 메이지 신궁 (明治神宮) <a class="map" href="https://www.google.com/maps/search/?api=1&amp;query=%E6%98%8E%E6%B2%BB%E7%A5%9E%E5%AE%AE" target="_blank" rel="noopener">지도</a> <a class="map route" href="https://www.google.com/maps/dir/?api=1&amp;origin=%E3%83%92%E3%83%AB%E3%83%88%E3%83%B3%E6%9D%B1%E4%BA%AC%20%E8%A5%BF%E6%96%B0%E5%AE%BF&amp;destination=%E6%98%8E%E6%B2%BB%E7%A5%9E%E5%AE%AE%20%E5%8C%97%E5%8F%82%E9%81%93&amp;travelmode=driving" target="_blank" rel="noopener">호텔→</a></p><p class="desc">택시로 <b>北参道(きたさんどう)</b>까지 10분 안쪽 · 12월은 <b>06:40 개문 ~ 16:00 폐문</b> (공식) · 본전까지 걸어서 10분쯤 · 아침이라 한산</p>
+          <figure class="ph"><img src="https://thumb.wikimedia.org/wikipedia/commons/thumb/f/fc/Meiji-jingu_Torii_1.jpg/960px-Meiji-jingu_Torii_1.jpg?utm_source=commons.wikimedia.org&amp;utm_campaign=imageinfo&amp;utm_content=thumbnail" srcset="https://thumb.wikimedia.org/wikipedia/commons/thumb/f/fc/Meiji-jingu_Torii_1.jpg/500px-Meiji-jingu_Torii_1.jpg?utm_source=commons.wikimedia.org&amp;utm_campaign=imageinfo&amp;utm_content=thumbnail 500w, https://thumb.wikimedia.org/wikipedia/commons/thumb/f/fc/Meiji-jingu_Torii_1.jpg/960px-Meiji-jingu_Torii_1.jpg?utm_source=commons.wikimedia.org&amp;utm_campaign=imageinfo&amp;utm_content=thumbnail 960w" sizes="(max-width: 640px) 80vw, 560px" width="960" height="721" loading="lazy" decoding="async" alt="메이지 신궁 도리이(鳥居) 참배길"><figcaption><b>메이지 신궁 도리이(鳥居) 참배길</b><small>📷 <a href="https://commons.wikimedia.org/wiki/File:Meiji-jingu_Torii_1.jpg" target="_blank" rel="noopener">Zairon</a> · <a href="https://creativecommons.org/licenses/by-sa/4.0" target="_blank" rel="noopener license">CC BY-SA 4.0</a></small></figcaption></figure>
           <div class="meta"><span class="badge info"><span class="ic">⛩️</span><span>들어갈 땐 北参道 → 본전 참배 → 나올 땐 <b>南参道</b>(술통 벽 · 大鳥居) → 택시로 호텔 <span class="note">· 09:45까지 복귀</span></span></span>
             <span class="badge baby"><span class="ic">👶</span><span>도경님 · 유나는 호텔에서 짐 싸기 · 수유 · 라운지</span></span>
             <span class="badge alt"><span class="ic">🚃</span><span>늦어지면 호텔 말고 <b>原宿역 → JR 야마노테선 2정거장 → 신주쿠역</b>, 10:50 中央西改札에서 합류</span></span></div>
@@ -715,7 +724,8 @@
       </div>
       <div class="row move">
         <div class="time">11:34</div>
-        <div class="what"><p class="title">특급 후지카이유 93호 → 가와구치코 13:31 <span class="st check">예약 확인</span> <a class="map route" href="https://www.google.com/maps/dir/?api=1&amp;origin=%E6%96%B0%E5%AE%BF%E9%A7%85&amp;destination=%E6%B2%B3%E5%8F%A3%E6%B9%96%E9%A7%85&amp;travelmode=transit" target="_blank" rel="noopener">경로</a></p><p class="desc">신주쿠 직통 · 이날 마지막 직통편 · 가족 3명 (아기는 무료)</p></div>
+        <div class="what"><p class="title">특급 후지카이유 93호 → 가와구치코 13:31 <span class="st check">예약 확인</span> <a class="map route" href="https://www.google.com/maps/dir/?api=1&amp;origin=%E6%96%B0%E5%AE%BF%E9%A7%85&amp;destination=%E6%B2%B3%E5%8F%A3%E6%B9%96%E9%A7%85&amp;travelmode=transit" target="_blank" rel="noopener">경로</a></p><p class="desc">신주쿠 직통 · 이날 마지막 직통편 · 가족 3명 (아기는 무료)</p>
+          <figure class="ph"><img src="https://thumb.wikimedia.org/wikipedia/commons/thumb/8/8f/Fujikaiyu_e353.jpg/960px-Fujikaiyu_e353.jpg?utm_source=commons.wikimedia.org&amp;utm_campaign=imageinfo&amp;utm_content=thumbnail" srcset="https://thumb.wikimedia.org/wikipedia/commons/thumb/8/8f/Fujikaiyu_e353.jpg/500px-Fujikaiyu_e353.jpg?utm_source=commons.wikimedia.org&amp;utm_campaign=imageinfo&amp;utm_content=thumbnail 500w, https://thumb.wikimedia.org/wikipedia/commons/thumb/8/8f/Fujikaiyu_e353.jpg/960px-Fujikaiyu_e353.jpg?utm_source=commons.wikimedia.org&amp;utm_campaign=imageinfo&amp;utm_content=thumbnail 960w" sizes="(max-width: 640px) 80vw, 560px" width="960" height="640" loading="lazy" decoding="async" alt="후지카이유 E353계 · 창밖으로 후지산"><figcaption><b>후지카이유 E353계 · 창밖으로 후지산</b><small>📷 <a href="https://commons.wikimedia.org/wiki/File:Fujikaiyu_e353.jpg" target="_blank" rel="noopener">甲武</a> · <a href="https://creativecommons.org/licenses/by-sa/4.0" target="_blank" rel="noopener license">CC BY-SA 4.0</a></small></figcaption></figure></div>
       </div>
       <div class="row car">
         <div class="time">13:45</div>
@@ -739,6 +749,7 @@
       <div class="row spot">
         <div class="time">15:00</div>
         <div class="what"><p class="title">오이시 공원 <span class="st maybe">후보</span> <a class="map" href="https://www.google.com/maps/search/?api=1&amp;query=%E5%A4%A7%E7%9F%B3%E5%85%AC%E5%9C%92%20%E5%AF%8C%E5%A3%AB%E6%B2%B3%E5%8F%A3%E6%B9%96%E7%94%BA" target="_blank" rel="noopener">지도</a></p><p class="desc">평지라 유모차 OK · 호수 너머 후지산 · 처남이 기차면 15:51 픽업 전까지</p>
+          <figure class="ph"><img src="https://thumb.wikimedia.org/wikipedia/commons/thumb/0/04/Mount_Fuji_from_Oishi_Park.jpg/960px-Mount_Fuji_from_Oishi_Park.jpg?utm_source=commons.wikimedia.org&amp;utm_campaign=imageinfo&amp;utm_content=thumbnail" srcset="https://thumb.wikimedia.org/wikipedia/commons/thumb/0/04/Mount_Fuji_from_Oishi_Park.jpg/500px-Mount_Fuji_from_Oishi_Park.jpg?utm_source=commons.wikimedia.org&amp;utm_campaign=imageinfo&amp;utm_content=thumbnail 500w, https://thumb.wikimedia.org/wikipedia/commons/thumb/0/04/Mount_Fuji_from_Oishi_Park.jpg/960px-Mount_Fuji_from_Oishi_Park.jpg?utm_source=commons.wikimedia.org&amp;utm_campaign=imageinfo&amp;utm_content=thumbnail 960w" sizes="(max-width: 640px) 80vw, 560px" width="960" height="640" loading="lazy" decoding="async" alt="오이시 공원에서 본 후지산"><figcaption><b>오이시 공원에서 본 후지산</b><small>📷 <a href="https://commons.wikimedia.org/wiki/File:Mount_Fuji_from_Oishi_Park.jpg" target="_blank" rel="noopener">Alpsdake</a> · <a href="https://creativecommons.org/licenses/by-sa/4.0" target="_blank" rel="noopener license">CC BY-SA 4.0</a></small></figcaption></figure>
           <div class="meta"><span class="badge alt"><span class="ic">🚡</span><span><b>12/26이 흐림 예보면</b> 오이시 공원 대신 <b>로프웨이</b>를 오늘 <span class="note">— 역에서 차 3분 · 마지막 상행 16:20 · <a href="#plan-b">B안</a></span></span></span></div></div>
       </div>
       <div class="row stay">
@@ -764,12 +775,14 @@
       <div class="row spot">
         <div class="time">일출</div>
         <div class="what"><p class="title">숙소 옥상에서 아침 후지산</p><p class="desc">겨울엔 아침 공기가 가장 맑아 후지산이 선명 · 해 뜨는 시각 6시 50분쯤</p>
+          <figure class="ph"><img src="https://thumb.wikimedia.org/wikipedia/commons/thumb/f/fd/Kawaguchiko%2C_Part_III_-_Kawaguchiko6776.jpg/960px-Kawaguchiko%2C_Part_III_-_Kawaguchiko6776.jpg?utm_source=commons.wikimedia.org&amp;utm_campaign=imageinfo&amp;utm_content=thumbnail" srcset="https://thumb.wikimedia.org/wikipedia/commons/thumb/f/fd/Kawaguchiko%2C_Part_III_-_Kawaguchiko6776.jpg/500px-Kawaguchiko%2C_Part_III_-_Kawaguchiko6776.jpg?utm_source=commons.wikimedia.org&amp;utm_campaign=imageinfo&amp;utm_content=thumbnail 500w, https://thumb.wikimedia.org/wikipedia/commons/thumb/f/fd/Kawaguchiko%2C_Part_III_-_Kawaguchiko6776.jpg/960px-Kawaguchiko%2C_Part_III_-_Kawaguchiko6776.jpg?utm_source=commons.wikimedia.org&amp;utm_campaign=imageinfo&amp;utm_content=thumbnail 960w" sizes="(max-width: 640px) 80vw, 560px" width="960" height="640" loading="lazy" decoding="async" alt="가와구치코 새벽 후지산 · 예시 사진"><figcaption><b>가와구치코 새벽 후지산 · 예시 사진</b><small>📷 <a href="https://commons.wikimedia.org/wiki/File:Kawaguchiko,_Part_III_-_Kawaguchiko6776.jpg" target="_blank" rel="noopener">lumoplank</a> · <a href="http://creativecommons.org/publicdomain/zero/1.0/deed.en" target="_blank" rel="noopener license">CC0</a></small></figcaption></figure>
           <div class="meta"><span class="badge warn"><span class="ic">🌦️</span><span><b>07:00 오늘 코스 정하기</b> — 후지산이 보이면 아래 그대로(A안), 구름이면 <a href="#plan-b">B안</a>, 비·눈이면 <a href="#plan-c">C안</a> <span class="note">· <a href="#livecam">라이브 카메라</a></span></span></span></div>
         </div>
       </div>
       <div class="row spot">
         <div class="time">08:00</div>
         <div class="what"><p class="title">오시노핫카이 <span class="st check">가기</span> <a class="map" href="https://www.google.com/maps/search/?api=1&amp;query=%E5%BF%8D%E9%87%8E%E5%85%AB%E6%B5%B7" target="_blank" rel="noopener">지도</a> <a class="map route" href="https://www.google.com/maps/dir/?api=1&amp;origin=%E5%B1%B1%E6%A2%A8%E7%9C%8C%E5%8D%97%E9%83%BD%E7%95%99%E9%83%A1%E5%AF%8C%E5%A3%AB%E6%B2%B3%E5%8F%A3%E6%B9%96%E7%94%BA%E5%B0%8F%E7%AB%8B1687-2&amp;destination=%E5%BF%8D%E9%87%8E%E5%85%AB%E6%B5%B7&amp;travelmode=driving" target="_blank" rel="noopener">숙소→</a></p><p class="desc">후지산 눈 녹은 물이 땅속을 거쳐 솟는 맑은 연못 8개 · 숙소에서 차 25분 · 산책은 무료 <span class="note">(底抜池만 어른 300엔, 9~17시)</span></p>
+          <figure class="ph"><img src="https://thumb.wikimedia.org/wikipedia/commons/thumb/8/81/Oshino_Hakkai_-_Oshino6878.jpg/960px-Oshino_Hakkai_-_Oshino6878.jpg?utm_source=commons.wikimedia.org&amp;utm_campaign=imageinfo&amp;utm_content=thumbnail" srcset="https://thumb.wikimedia.org/wikipedia/commons/thumb/8/81/Oshino_Hakkai_-_Oshino6878.jpg/500px-Oshino_Hakkai_-_Oshino6878.jpg?utm_source=commons.wikimedia.org&amp;utm_campaign=imageinfo&amp;utm_content=thumbnail 500w, https://thumb.wikimedia.org/wikipedia/commons/thumb/8/81/Oshino_Hakkai_-_Oshino6878.jpg/960px-Oshino_Hakkai_-_Oshino6878.jpg?utm_source=commons.wikimedia.org&amp;utm_campaign=imageinfo&amp;utm_content=thumbnail 960w" sizes="(max-width: 640px) 80vw, 560px" width="960" height="697" loading="lazy" decoding="async" alt="오시노핫카이 · 초가 마을과 샘"><figcaption><b>오시노핫카이 · 초가 마을과 샘</b><small>📷 <a href="https://commons.wikimedia.org/wiki/File:Oshino_Hakkai_-_Oshino6878.jpg" target="_blank" rel="noopener">lumoplank</a> · <a href="http://creativecommons.org/publicdomain/zero/1.0/deed.en" target="_blank" rel="noopener license">CC0</a></small></figcaption></figure>
           <div class="meta"><span class="badge info"><span class="ic">⏰</span><span><b>9시 전 도착</b> — 낮엔 단체 관광객으로 붐비고 주변 유료 주차장이 금방 참</span></span>
             <span class="badge baby"><span class="ic">🍼</span><span>기저귀는 湧池 옆·관광안내소 화장실 · 수유는 차로 5분 <b>森の中の水族館</b> (수유실, 9시 개관)</span></span></div>
         </div>
@@ -777,12 +790,14 @@
       <div class="row spot">
         <div class="time">09:45</div>
         <div class="what"><p class="title">아라쿠라야마 츄레이토 탑 <span class="st maybe">맑으면</span> <a class="map" href="https://www.google.com/maps/search/?api=1&amp;query=%E6%96%B0%E5%80%89%E5%B1%B1%E6%B5%85%E9%96%93%E5%85%AC%E5%9C%92%20%E5%BF%A0%E9%9C%8A%E5%A1%94" target="_blank" rel="noopener">지도</a></p><p class="desc">오층탑 + 후지산 대표 풍경 · 오시노핫카이에서 차 20분</p>
+          <figure class="ph"><img src="https://thumb.wikimedia.org/wikipedia/commons/thumb/f/fc/Arakurayama_Sengen_park_morning_%26_evening_from_Flickr_8656223105_%28cropped%29.jpg/960px-Arakurayama_Sengen_park_morning_%26_evening_from_Flickr_8656223105_%28cropped%29.jpg?utm_source=commons.wikimedia.org&amp;utm_campaign=imageinfo&amp;utm_content=thumbnail" srcset="https://thumb.wikimedia.org/wikipedia/commons/thumb/f/fc/Arakurayama_Sengen_park_morning_%26_evening_from_Flickr_8656223105_%28cropped%29.jpg/500px-Arakurayama_Sengen_park_morning_%26_evening_from_Flickr_8656223105_%28cropped%29.jpg?utm_source=commons.wikimedia.org&amp;utm_campaign=imageinfo&amp;utm_content=thumbnail 500w, https://thumb.wikimedia.org/wikipedia/commons/thumb/f/fc/Arakurayama_Sengen_park_morning_%26_evening_from_Flickr_8656223105_%28cropped%29.jpg/960px-Arakurayama_Sengen_park_morning_%26_evening_from_Flickr_8656223105_%28cropped%29.jpg?utm_source=commons.wikimedia.org&amp;utm_campaign=imageinfo&amp;utm_content=thumbnail 960w" sizes="(max-width: 640px) 80vw, 560px" width="960" height="593" loading="lazy" decoding="async" alt="츄레이토 오층탑 + 후지산 (저녁)"><figcaption><b>츄레이토 오층탑 + 후지산 (저녁)</b><small>📷 <a href="https://commons.wikimedia.org/wiki/File:Arakurayama_Sengen_park_morning_%26_evening_from_Flickr_8656223105_(cropped).jpg" target="_blank" rel="noopener">tzuyaya</a> · <a href="https://creativecommons.org/licenses/by/2.0" target="_blank" rel="noopener license">CC BY 2.0</a></small></figcaption></figure>
           <div class="meta"><span class="badge baby"><span class="ic">👶</span><span><b>계단 약 400개</b> → 유모차 말고 <b>아기띠 필수</b></span></span></div>
         </div>
       </div>
       <div class="row spot">
         <div class="time">11:00</div>
         <div class="what"><p class="title">富士山パノラマロープウェイ (가와구치코 로프웨이) <span class="st maybe">맑으면</span> <a class="map" href="https://www.google.com/maps/search/?api=1&amp;query=%E5%AF%8C%E5%A3%AB%E5%B1%B1%E3%83%91%E3%83%8E%E3%83%A9%E3%83%9E%E3%83%AD%E3%83%BC%E3%83%97%E3%82%A6%E3%82%A7%E3%82%A4" target="_blank" rel="noopener">지도</a></p><p class="desc">3분 만에 해발 1,075m 전망대 → 후지산과 가와구치코가 한눈에 · 츄레이토에서 차 10분 · 숙소에서 5분 <span class="note">(옛 이름 カチカチ山ロープウェイ)</span></p>
+          <figure class="ph"><img src="https://thumb.wikimedia.org/wikipedia/commons/thumb/8/89/170505_Kachikachiyama_Ropeway_Lake_Kawaguchi_Japan07s3.jpg/960px-170505_Kachikachiyama_Ropeway_Lake_Kawaguchi_Japan07s3.jpg?utm_source=commons.wikimedia.org&amp;utm_campaign=imageinfo&amp;utm_content=thumbnail" srcset="https://thumb.wikimedia.org/wikipedia/commons/thumb/8/89/170505_Kachikachiyama_Ropeway_Lake_Kawaguchi_Japan07s3.jpg/500px-170505_Kachikachiyama_Ropeway_Lake_Kawaguchi_Japan07s3.jpg?utm_source=commons.wikimedia.org&amp;utm_campaign=imageinfo&amp;utm_content=thumbnail 500w, https://thumb.wikimedia.org/wikipedia/commons/thumb/8/89/170505_Kachikachiyama_Ropeway_Lake_Kawaguchi_Japan07s3.jpg/960px-170505_Kachikachiyama_Ropeway_Lake_Kawaguchi_Japan07s3.jpg?utm_source=commons.wikimedia.org&amp;utm_campaign=imageinfo&amp;utm_content=thumbnail 960w" sizes="(max-width: 640px) 80vw, 560px" width="960" height="640" loading="lazy" decoding="async" alt="로프웨이 곤돌라 · 아래로 가와구치코"><figcaption><b>로프웨이 곤돌라 · 아래로 가와구치코</b><small>📷 <a href="https://commons.wikimedia.org/wiki/File:170505_Kachikachiyama_Ropeway_Lake_Kawaguchi_Japan07s3.jpg" target="_blank" rel="noopener">663highland</a> · <a href="https://creativecommons.org/licenses/by-sa/4.0" target="_blank" rel="noopener license">CC BY-SA 4.0</a></small></figcaption></figure>
           <div class="meta"><span class="badge info"><span class="ic">🎫</span><span><b>왕복 어른 1,200엔</b> · 미취학 아이는 어른 1명당 1명 무료 · 예약 없이 줄 서기 (5~10분 간격) · 카드·교통카드 OK <span class="note">(2026-11-01 요금, 공식)</span></span></span>
             <span class="badge warn"><span class="ic">⏱️</span><span>12~2월 <b>마지막 상행 16:20 · 하행 16:40</b> · 강풍·천둥이면 운휴 <span class="note">— <a href="#plan-d">D안</a></span></span></span>
             <span class="badge baby"><span class="ic">👶</span><span>유모차도 탈 수 있지만 <b>역 계단 64단(아래)·19단(위)</b> → 아기띠가 편함 · 기저귀는 <b>전망대 화장실</b> <span class="note">(공식)</span></span></span>
@@ -796,24 +811,27 @@
             <span class="badge info"><span class="ic">🍲</span><span>호토(야채) 1,540엔 · <b>和花 호토</b>(텐푸라·차슈·온천달걀) 2,970엔 · 텐동 1,700엔 <span class="note">(2025-08 후기 가격)</span></span></span>
             <span class="badge alt"><span class="ic">📞</span><span>0555-75-0432 · 쉬는 날 정보가 없어 전날 전화나 구글 지도로 확인 · 캐시리스 결제 OK <span class="note">(관광연맹)</span></span></span></div></div>
       </div>
-      <div class="row stay">
-        <div class="time">13:30</div>
-        <div class="what"><p class="title">숙소에서 아기 낮잠 · 쉬기</p><p class="desc">숙소까지 차 5분 · 유라리 가기 전에 충전</p></div>
-      </div>
       <div class="row spot">
-        <div class="time">16:00</div>
-        <div class="what"><p class="title">후지 조망의 탕 유라리 (온천) <span class="st check">꼭 가기</span> <a class="map" href="https://www.google.com/maps/search/?api=1&amp;query=%E5%AF%8C%E5%A3%AB%E7%9C%BA%E6%9C%9B%E3%81%AE%E6%B9%AF%E3%82%86%E3%82%89%E3%82%8A" target="_blank" rel="noopener">지도</a></p><p class="desc">노천탕에서 후지산 정면 · 해 지는 시간(16:30쯤)에 맞춰 가기 · 숙소에서 차로 약 20분 · 무료 주차 130대</p>
+        <div class="time">13:30</div>
+        <div class="what"><p class="title">유라리 온천 ① 여자 조 — 유나엄마 · 어머님 <span class="st check">꼭 가기</span> <a class="map" href="https://www.google.com/maps/search/?api=1&amp;query=%E5%AF%8C%E5%A3%AB%E7%9C%BA%E6%9C%9B%E3%81%AE%E6%B9%AF%E3%82%86%E3%82%89%E3%82%8A" target="_blank" rel="noopener">지도</a></p><p class="desc">富士眺望の湯ゆらり · <b>유나는 숙소에서 아빠·삼촌이랑 낮잠</b> · 숙소에서 차로 약 20분 → <b>13:50~15:20</b> 입욕 → 15:40 숙소 · 노천탕에서 후지산 정면 · 무료 주차 130대</p>
+          <figure class="ph"><img src="https://thumb.wikimedia.org/wikipedia/commons/thumb/a/ac/Mount_Fuji_from_Michinoeki_Narusawa.JPG/960px-Mount_Fuji_from_Michinoeki_Narusawa.JPG?utm_source=commons.wikimedia.org&amp;utm_campaign=imageinfo&amp;utm_content=thumbnail" srcset="https://thumb.wikimedia.org/wikipedia/commons/thumb/a/ac/Mount_Fuji_from_Michinoeki_Narusawa.JPG/500px-Mount_Fuji_from_Michinoeki_Narusawa.JPG?utm_source=commons.wikimedia.org&amp;utm_campaign=imageinfo&amp;utm_content=thumbnail 500w, https://thumb.wikimedia.org/wikipedia/commons/thumb/a/ac/Mount_Fuji_from_Michinoeki_Narusawa.JPG/960px-Mount_Fuji_from_Michinoeki_Narusawa.JPG?utm_source=commons.wikimedia.org&amp;utm_campaign=imageinfo&amp;utm_content=thumbnail 960w" sizes="(max-width: 640px) 80vw, 560px" width="960" height="640" loading="lazy" decoding="async" alt="유라리 바로 옆 道の駅なるさわ에서 본 후지산"><figcaption><b>유라리 바로 옆 道の駅なるさわ에서 본 후지산</b><small>📷 <a href="https://commons.wikimedia.org/wiki/File:Mount_Fuji_from_Michinoeki_Narusawa.JPG" target="_blank" rel="noopener">Alpsdake</a> · <a href="https://creativecommons.org/licenses/by-sa/4.0" target="_blank" rel="noopener license">CC BY-SA 4.0</a></small></figcaption></figure>
           <div class="meta">
             <span class="badge info"><span class="ic">♨️</span><span><b>10~22시</b> (마지막 입장 21시) · 12/26은 주말·연말 요금 <b>어른 1,700엔</b> <span class="note">(19시 이후 1,500엔 · 수건 포함 · 4세 미만 요금은 표에 없음)</span></span></span>
-            <span class="badge baby"><span class="ic">👶</span><span><b>기저귀 찬 아기는 탕에 못 들어감</b> → 시설의 <b>아기 욕조</b> 이용 · 어른은 교대로 입욕 <span class="note">· 아기 침대 있음</span></span></span>
-            <span class="badge alt"><span class="ic">🔒</span><span>가족탕(貸切風呂)은 <b>富士緑の休暇村 숙박객 전용</b>이라 이용 불가 · 단체실 <b>迎賓風呂</b>(20첩·3시간 20,000엔)은 당일 이용 여부 전화 확인 <span class="note">0555-85-3126</span></span></span>
-            <span class="badge alt"><span class="ic">🍽️</span><span>안의 식당 <b>お食事処ふじざくら</b> — 창밖으로 후지산 · 온천 후 바로 저녁 가능</span></span>
+            <span class="badge warn"><span class="ic">🚗</span><span><b>운전</b> — 여자 조에 국제면허 있는 사람이 있으면 차를 몰고 가서 15:40에 돌아와 남자 조에게 넘기기 · 없으면 <b>도경님이 13:30 데려다주고 15:00 데리러 감</b> (그동안 처남이 유나 보기, 40분씩 두 번)</span></span>
+            <span class="badge alt"><span class="ic">🍽️</span><span>안의 식당 <b>お食事処ふじざくら</b>(창밖 후지산) — 저녁은 18시에 다 같이 먹으니 여기선 음료·간식 정도</span></span>
           </div>
         </div>
       </div>
+      <div class="row spot">
+        <div class="time">15:45</div>
+        <div class="what"><p class="title">유라리 온천 ② 남자 조 — 도경 · 처남 <a class="map" href="https://www.google.com/maps/search/?api=1&amp;query=%E5%AF%8C%E5%A3%AB%E7%9C%BA%E6%9C%9B%E3%81%AE%E6%B9%AF%E3%82%86%E3%82%89%E3%82%8A" target="_blank" rel="noopener">지도</a></p><p class="desc"><b>유나는 숙소에서 엄마·할머니와</b> · 16:05~17:35 입욕 → 17:55 숙소</p>
+          <div class="meta"><span class="badge info"><span class="ic">🌅</span><span>해 지는 <b>16:30쯤</b>이 이 조 시간 → 노천탕에서 노을 후지산 <span class="note">— 노을을 여자 조가 보고 싶으면 순서만 바꾸기</span></span></span>
+            <span class="badge alt"><span class="ic">💴</span><span>4명 × 1,700엔 = 6,800엔 (12/26 주말·연말 요금)</span></span></div>
+        </div>
+      </div>
       <div class="row">
-        <div class="time">저녁</div>
-        <div class="what"><p class="title">유라리에서 저녁 또는 숙소에서 요리</p><p class="desc">짐 정리해 두기 — 다음 날 아침 일찍 나감</p>
+        <div class="time">18:00</div>
+        <div class="what"><p class="title">다 같이 저녁 · 짐 정리</p><p class="desc">숙소에서 맥스밸류 거리로 / 나가서 먹으려면 和牛焼肉 頼朝(예약 가능) · かっぱ寿司 <span class="note">— 아래 "먹을 곳"</span> · 다음 날 07:30 출발이라 짐은 미리</p>
           <div class="meta"><span class="badge warn"><span class="ic">🧊</span><span><b>12월 말 가와구치코</b>는 아침·밤에 길이 얼 수 있음 <span class="note">— 운전 천천히</span></span></span></div>
         </div>
       </div>
@@ -857,6 +875,7 @@
       <div class="row stay">
         <div class="time">오후</div>
         <div class="what"><p class="title">마루노우치 호텔 (丸ノ内ホテル) <span class="st ok">예약 완료</span> <a class="map" href="https://www.google.com/maps/search/?api=1&amp;query=%E4%B8%B8%E3%83%8E%E5%86%85%E3%83%9B%E3%83%86%E3%83%AB" target="_blank" rel="noopener">지도</a></p><p class="desc">모더레이트 트윈 2실 (싱글 2개, 코트야드뷰) · 식사 없음 · 丸の内オアゾ 건물 · 도쿄역 마루노우치 북쪽 출구 1분 · 오테마치역 지하 연결</p>
+          <figure class="ph"><img src="https://thumb.wikimedia.org/wikipedia/commons/thumb/c/ca/Tokyo_Station_Marunouchi_Building_P5228787.jpg/960px-Tokyo_Station_Marunouchi_Building_P5228787.jpg?utm_source=commons.wikimedia.org&amp;utm_campaign=imageinfo&amp;utm_content=thumbnail" srcset="https://thumb.wikimedia.org/wikipedia/commons/thumb/c/ca/Tokyo_Station_Marunouchi_Building_P5228787.jpg/500px-Tokyo_Station_Marunouchi_Building_P5228787.jpg?utm_source=commons.wikimedia.org&amp;utm_campaign=imageinfo&amp;utm_content=thumbnail 500w, https://thumb.wikimedia.org/wikipedia/commons/thumb/c/ca/Tokyo_Station_Marunouchi_Building_P5228787.jpg/960px-Tokyo_Station_Marunouchi_Building_P5228787.jpg?utm_source=commons.wikimedia.org&amp;utm_campaign=imageinfo&amp;utm_content=thumbnail 960w" sizes="(max-width: 640px) 80vw, 560px" width="960" height="720" loading="lazy" decoding="async" alt="호텔 바로 앞 도쿄역 마루노우치 역사"><figcaption><b>호텔 바로 앞 도쿄역 마루노우치 역사</b><small>📷 <a href="https://commons.wikimedia.org/wiki/File:Tokyo_Station_Marunouchi_Building_P5228787.jpg" target="_blank" rel="noopener">Kestrel</a> · <a href="https://creativecommons.org/licenses/by-sa/4.0" target="_blank" rel="noopener license">CC BY-SA 4.0</a></small></figcaption></figure>
           <div class="meta"><span class="badge baby"><span class="ic">🛏️</span><span><b>아기 침대(ベビーベッド) 미리 요청</b> <span class="note">— 대여 비품에 있음 · 싱글 침대라 같이 자기엔 좁음</span></span></span>
             <span class="badge info"><span class="ic">🕒</span><span>체크인 15:00 · 체크아웃 12:00 <span class="note">(예약 사이트 기준) · 도시세는 현장 결제</span></span></span></div>
         </div>
@@ -864,6 +883,7 @@
       <div class="row spot">
         <div class="time">17:30</div>
         <div class="what"><p class="title">일루미네이션 산책 <a class="map route" href="https://www.google.com/maps/dir/?api=1&amp;origin=%E4%B8%B8%E3%83%8E%E5%86%85%E3%83%9B%E3%83%86%E3%83%AB&amp;destination=%E4%B8%B8%E3%81%AE%E5%86%85%E4%BB%B2%E9%80%9A%E3%82%8A&amp;travelmode=walking" target="_blank" rel="noopener">호텔→마루노우치</a></p><p class="desc">12/27에도 켜져 있는 곳만 · 아래 표 참고</p>
+          <figure class="ph"><img src="https://thumb.wikimedia.org/wikipedia/commons/thumb/6/66/Marunouchi_Illumination_2022_%2852646011207%29.jpg/960px-Marunouchi_Illumination_2022_%2852646011207%29.jpg?utm_source=commons.wikimedia.org&amp;utm_campaign=imageinfo&amp;utm_content=thumbnail" srcset="https://thumb.wikimedia.org/wikipedia/commons/thumb/6/66/Marunouchi_Illumination_2022_%2852646011207%29.jpg/500px-Marunouchi_Illumination_2022_%2852646011207%29.jpg?utm_source=commons.wikimedia.org&amp;utm_campaign=imageinfo&amp;utm_content=thumbnail 500w, https://thumb.wikimedia.org/wikipedia/commons/thumb/6/66/Marunouchi_Illumination_2022_%2852646011207%29.jpg/960px-Marunouchi_Illumination_2022_%2852646011207%29.jpg?utm_source=commons.wikimedia.org&amp;utm_campaign=imageinfo&amp;utm_content=thumbnail 960w" sizes="(max-width: 640px) 80vw, 560px" width="960" height="640" loading="lazy" decoding="async" alt="마루노우치 나카도리 일루미네이션"><figcaption><b>마루노우치 나카도리 일루미네이션</b><small>📷 <a href="https://commons.wikimedia.org/wiki/File:Marunouchi_Illumination_2022_(52646011207).jpg" target="_blank" rel="noopener">Dick Thomas Johnson</a> · <a href="https://creativecommons.org/licenses/by/2.0" target="_blank" rel="noopener license">CC BY 2.0</a></small></figcaption></figure>
           <div class="meta"><span class="badge info"><span class="ic">✨</span><span><b>마루노우치 나카도리</b> · 평지라 유모차 OK · 호텔에서 걸어서 10분 안쪽 (新丸ビル 앞부터)</span></span></div>
         </div>
       </div>
@@ -1112,7 +1132,7 @@
       <h3><span class="dn">D3</span>12/26 후지산 데이</h3>
       <ul>
         <li>🍲 점심 <b>和花</b> — 호토 한 번은 여기서 · 호토 말고 텐동·텐푸라 소바·焼豚丼도 있음 · 순번제</li>
-        <li>♨️ 저녁 <b>유라리 안 お食事処ふじざくら</b> — 온천 끝나고 바로 · 창밖 후지산</li>
+        <li>🏠 저녁은 <b>18:00 다 같이</b> — 유라리가 교대라 남자 조가 돌아온 뒤 · 숙소에서 맥스밸류 거리로 먹어도 OK</li>
         <li>🥩 저녁 <b>和牛焼肉 頼朝</b> — 역에서 걸어서 5분 · 36석 · <b>예약 가능</b> · 아이 데리고 간 가족 후기 · 영업시간 정보가 없어 전화 확인 <a class="map" href="https://www.google.com/maps/search/?api=1&amp;query=%E5%92%8C%E7%89%9B%E7%84%BC%E8%82%89%20%E9%A0%BC%E6%9C%9D%20%E5%AF%8C%E5%A3%AB%E6%B2%B3%E5%8F%A3%E6%B9%96%E7%94%BA%E8%88%B9%E6%B4%A5996-21" target="_blank" rel="noopener">지도</a> <span class="note">(食べログ)</span></li>
         <li>🍣 늦게 끝나면 かっぱ寿司 — 토요일 23:00까지</li>
       </ul>
@@ -1249,8 +1269,9 @@
     <a href="https://www.narita-airport.jp/ja/service/child/baby/">나리타 베이비룸</a> ·
     <a href="https://www.jreast.co.jp/baby/shisetsu/">JR 베이비 휴게실</a> ·
     <a href="https://www.marunouchi.com/information/baby/">마루노우치 베이비룸</a> ·
-    <a href="https://maps.gsi.go.jp/development/ichiran.html">지도: 地理院タイル</a>
-    <br>시간·영업시간·가격은 예약 및 방문 전 각 시설에 최종 확인하세요. · 작성 2026-12-13 · 12/15 여행 지도·수유실·할인 추가, 크리스마스 테마 기본, 12/27 숙소 마루노우치 호텔로 변경, 캘린더 파일 추가, 로프웨이·날씨별 변경안 추가, 메이지 신궁·인천 T2 반영, 스카이라이너·와카나 점심 추가, 처남 버스·라이브 카메라·먹을 곳 추가
+    <a href="https://maps.gsi.go.jp/development/ichiran.html">지도: 地理院タイル</a> ·
+    사진: <a href="https://commons.wikimedia.org/">Wikimedia Commons</a> (사진마다 오른쪽 아래에 작가·라이선스 표기 · CC BY / CC BY-SA / CC0)
+    <br>시간·영업시간·가격은 예약 및 방문 전 각 시설에 최종 확인하세요. · 작성 2026-12-13 · 12/15 여행 지도·수유실·할인 추가, 크리스마스 테마 기본, 12/27 숙소 마루노우치 호텔로 변경, 캘린더 파일 추가, 로프웨이·날씨별 변경안 추가, 메이지 신궁·인천 T2 반영, 스카이라이너·와카나 점심 추가, 처남 버스·라이브 카메라·먹을 곳 추가, 유라리 교대·장소 사진 추가
     <p class="xmas-only" style="margin:14px 0 0;font-size:14px;color:var(--red);font-weight:700">🎄 Merry Christmas · 즐거운 여행 되세요</p>
   </footer>
 
@@ -1457,7 +1478,7 @@
       chureito: { n: '아라쿠라야마 센겐 공원', p: [35.50049, 138.80082], z: 'fuji', q: '新倉山浅間公園 忠霊塔', v: [[3, '09:45 · 맑으면 · 오층탑 + 후지산']] },
       wakana: { n: 'ほうとう天ぷら 和花', p: [35.50480, 138.75923], z: 'fuji', q: 'ほうとう天ぷら和花 富士河口湖町船津289-1', v: [[3, '12:15 점심 · 순번제 · 11:30~14:30']] },
       ropeway: { n: '富士山パノラマロープウェイ', p: [35.50396, 138.77206], z: 'fuji', q: '富士山パノラマロープウェイ', v: [[3, '11:00 · 맑으면 · 마지막 상행 16:20']] },
-      yurari: { n: '유라리 온천', p: [35.47636, 138.69141], z: 'fuji', q: '富士眺望の湯ゆらり', v: [[3, '16:00 · 노을 노천탕']] },
+      yurari: { n: '유라리 온천', p: [35.47636, 138.69141], z: 'fuji', q: '富士眺望の湯ゆらり', v: [[3, '13:30 여자 조 · 15:45 남자 조 (노을)']] },
       otsuki: { n: '오쓰키역', p: [35.61285, 138.94308], z: 'fuji', q: '大月駅', v: [[4, '10:24 특급 갈아타기']] },
       tokyo: { n: '도쿄역', p: [35.68084, 139.76448], z: 'tokyo', q: '東京駅', v: [[4, '12시쯤 도착'], [5, '07:31 N\'EX 5호']] },
       maruhotel: { n: '마루노우치 호텔', p: [35.68335, 139.76675], z: 'tokyo', q: '丸ノ内ホテル', v: [[4, '짐 맡기기 · 15시 체크인'], [5, '07:10 출발 · 걸어서 N\'EX 승강장']] },
