@@ -203,8 +203,11 @@ DTSTAMP:20261215T120000Z
 DTSTART:20261224T091500Z
 DTEND:20261224T094500Z
 SUMMARY:🏨 힐튼 도쿄 체크인
-DESCRIPTION:37층 라운지 칵테일 17:30~19:30.\n\n일정표: https://kd
- k2121.github.io/tokyo-family-trip/
+DESCRIPTION:37층 라운지 칵테일 17:30~19:30.\n무료 셔틀: 신주
+ 쿠역 서쪽 28번 승차장(西口地下広場 9번 출구\, 中央通
+ り) ↔ 호텔 정문.\n역 → 호텔 매시 03·23·43분\, 막차 20:4
+ 3 / 호텔 → 역 매시 15·35·55분.\n\n일정표: https://kdk2121.git
+ hub.io/tokyo-family-trip/
 URL:https://kdk2121.github.io/tokyo-family-trip/
 LOCATION:ヒルトン東京 東京都新宿区西新宿6-6-2
 END:VEVENT
@@ -218,14 +221,32 @@ DESCRIPTION:07:00 조식 후 택시로 北参道(きたさんどう)까지
  10분 안쪽 · 12월 06:40 개문.\n北参道 → 본전 → 南参道(
  술통 벽·大鳥居) → 택시로 호텔 09:45까지.\n늦어지면 原
  宿역 → JR 2정거장 → 신주쿠역 中央西改札에서 10:50 합
- 류.\n10:00 체크아웃 → 신주쿠역 (힐튼 셔틀 또는 택시).\n
- \n일정표: https://kdk2121.github.io/tokyo-family-trip/
+ 류.\n10:00 체크아웃 → 신주쿠역 (힐튼 셔틀 10:15 또는 택
+ 시).\n\n일정표: https://kdk2121.github.io/tokyo-family-trip/
 URL:https://kdk2121.github.io/tokyo-family-trip/
 LOCATION:明治神宮 北参道
 BEGIN:VALARM
 ACTION:DISPLAY
 DESCRIPTION:⛩️ 메이지 신궁 (유나엄마·어머님)
 TRIGGER:-PT15M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:tokyo2026-shuttle@kdk2121.github.io
+DTSTAMP:20261215T120000Z
+DTSTART:20261225T011500Z
+DTEND:20261225T013000Z
+SUMMARY:🚌 힐튼 무료 셔틀 → 신주쿠역 (체크아웃 후)
+DESCRIPTION:호텔 정문 출발 · 다음 10:35 · 10:55 (10:35도 11:34 
+ 열차엔 충분).\n정원 55명 · 짐·유모차가 버거우면 택시.
+  신주쿠역 서쪽 도착 → 11:00 JR 표 수령.\n\n일정표: https:/
+ /kdk2121.github.io/tokyo-family-trip/
+URL:https://kdk2121.github.io/tokyo-family-trip/
+LOCATION:ヒルトン東京 正面玄関
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:🚌 힐튼 무료 셔틀 → 신주쿠역 (체크아웃 후)
+TRIGGER:-PT10M
 END:VALARM
 END:VEVENT
 BEGIN:VEVENT
