@@ -71,13 +71,35 @@ DTSTART:20261219T010000Z
 DTEND:20261219T011500Z
 SUMMARY:✈️ [도쿄여행] 유아 항공권·위탁수하물 확인
 DESCRIPTION:에어서울(가는 편) · 진에어(오는 편) 각각 유아
-  운임 추가했는지.\n위탁수하물 미리 구매 (공항에서 사
- 면 더 비쌈) · 유모차·카시트 무료 위탁 규정.\n\n일정표
+  운임 추가했는지.\n가는 편 에어서울은 확인 완료 (4명 
+ 발권\, 1인 15kg).\n남은 것: 진에어(오는 편) 유아 운임 · 
+ 위탁수하물 · 유모차·카시트 무료 위탁 규정.\n\n일정표
  : https://kdk2121.github.io/tokyo-family-trip/
 URL:https://kdk2121.github.io/tokyo-family-trip/
 BEGIN:VALARM
 ACTION:DISPLAY
 DESCRIPTION:✈️ [도쿄여행] 유아 항공권·위탁수하물 확인
+TRIGGER:PT0S
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:tokyo2026-skyliner-buy@kdk2121.github.io
+DTSTAMP:20261215T120000Z
+DTSTART:20261219T013000Z
+DTEND:20261219T014500Z
+SUMMARY:🚆 [도쿄여행] 스카이라이너 e티켓 사기 (어른 3)
+DESCRIPTION:京成 공식 e티켓 (한국어): https://www.keisei.co.jp/kei
+ sei/tetudou/skyliner/e-ticket/ko/\n편도 나리타공항 → 京成上野
+  · 12/24 · 어른 3 · 2\,310엔씩 (유나는 0세 무료\, 표 없음)
+ .\n메일로 오는 교환 QR 캡처 → 당일 T1 역 카운터에서 QR 
+ + 여권으로 열차·좌석 받기.\n구매 화면에서 열차를 고
+ 르라고 하면 16:59 (입국 여유).\n\n일정표: https://kdk2121.gith
+ ub.io/tokyo-family-trip/
+URL:https://kdk2121.github.io/tokyo-family-trip/
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:🚆 [도쿄여행] 스카이라이너 e티켓 사기 (어른 3
+ )
 TRIGGER:PT0S
 END:VALARM
 END:VEVENT
@@ -154,10 +176,32 @@ TRIGGER:-PT180M
 END:VALARM
 END:VEVENT
 BEGIN:VEVENT
+UID:tokyo2026-skyliner@kdk2121.github.io
+DTSTAMP:20261215T120000Z
+DTSTART:20261224T073900Z
+DTEND:20261224T090900Z
+SUMMARY:🚆 스카이라이너 → 京成上野 → 오에도선 → 都
+ 庁前
+DESCRIPTION:T1 역 스카이라이너 카운터에서 교환 QR + 여권 3
+ 개 → 16:39(늦으면 16:59) 열차\, 3명 붙은 자리.\n京成上野 
+ 17:24 도착 → 上野御徒町역까지 걸어서 7~10분 → 오에도
+ 선 都庁前 방면 9정거장 약 20분.\n都庁前에서 지하 통로
+ 로 힐튼 3~5분 · 짐이 버거우면 京成上野에서 택시.\n\n일
+ 정표: https://kdk2121.github.io/tokyo-family-trip/
+URL:https://kdk2121.github.io/tokyo-family-trip/
+LOCATION:成田空港駅 (第1ターミナル)
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:🚆 스카이라이너 → 京成上野 → 오에도선 → 
+ 都庁前
+TRIGGER:-PT20M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
 UID:tokyo2026-hilton@kdk2121.github.io
 DTSTAMP:20261215T120000Z
-DTSTART:20261224T090000Z
-DTEND:20261224T093000Z
+DTSTART:20261224T091500Z
+DTEND:20261224T094500Z
 SUMMARY:🏨 힐튼 도쿄 체크인
 DESCRIPTION:37층 라운지 칵테일 17:30~19:30.\n\n일정표: https://kd
  k2121.github.io/tokyo-family-trip/
@@ -318,6 +362,26 @@ BEGIN:VALARM
 ACTION:DISPLAY
 DESCRIPTION:🚡 富士山パノラマロープウェイ (맑으면)
 TRIGGER:-PT15M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:tokyo2026-wakana@kdk2121.github.io
+DTSTAMP:20261215T120000Z
+DTSTART:20261226T031500Z
+DTEND:20261226T041500Z
+SUMMARY:🍲 점심 · ほうとう天ぷら 和花 (와카나)
+DESCRIPTION:호토 + 바로 튀기는 텐푸라 · 점심 11:30~14:30 · 
+ 예약 안 받는 순번제.\n줄이 길면 11:30 오픈에 먼저 먹고 
+ 로프웨이.\n和花 호토 2\,970엔 · 호토(야채) 1\,540엔 · 텐
+ 동 1\,700엔 (2025-08 후기 가격).\n0555-75-0432 · 쉬는 날은 전
+ 날 확인.\n\n일정표: https://kdk2121.github.io/tokyo-family-trip/
+URL:https://kdk2121.github.io/tokyo-family-trip/
+LOCATION:ほうとう天ぷら和花 山梨県南都留郡富士河口湖
+ 町船津289-1
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:🍲 점심 · ほうとう天ぷら 和花 (와카나)
+TRIGGER:PT0S
 END:VALARM
 END:VEVENT
 BEGIN:VEVENT
