@@ -33,9 +33,9 @@ DTEND:20261217T001500Z
 SUMMARY:🏨 [도쿄여행] 마루노우치 호텔 인원 고치기 (Trip.c
  om)
 DESCRIPTION:2실인데 인원이 '성인 2명'으로만 잡혀 있음 → 
- 실제 인원으로 수정.\n아기 동반 + 아기 침대 요청.\n결제
-  통화 확인. 12/18 자동결제 전에.\n\n일정표: https://kdk2121.g
- ithub.io/tokyo-family-trip/
+ 어른 4명(처남 포함) + 아기 1로 수정.\n아기 동반 + 아기 
+ 침대 요청.\n결제 통화 확인. 12/18 자동결제 전에.\n\n일정
+ 표: https://kdk2121.github.io/tokyo-family-trip/
 URL:https://kdk2121.github.io/tokyo-family-trip/
 BEGIN:VALARM
 ACTION:DISPLAY
@@ -91,10 +91,11 @@ SUMMARY:📱 [도쿄여행] 스카이라이너 바우처 QR 캡처 (Trip.co
  m)
 DESCRIPTION:12/15 Trip.com에서 구매 완료. 앱 → 내 예약 → 스
  카이라이너 바우처 QR 캡처 (공항에서 인터넷 안 돼도 보
- 이게).\n몇 장인지(어른 3)\, 도쿄 지하철 패키지가 들어 
- 있는지 예약 상세에서 확인.\n당일 T1 역 스카이라이너 
- 카운터·발매기에서 교환 → 열차·좌석 받기 (유나는 0
- 세 무료).\n\n일정표: https://kdk2121.github.io/tokyo-family-trip/
+ 이게).\n어른 3장 · 지하철 패키지 없음 → 오에도선 요
+ 금은 따로 (교통카드 또는 역 발매기 표).\n당일 T1 역 스
+ 카이라이너 카운터·발매기에서 교환 → 열차·좌석 받
+ 기 (유나는 0세 무료).\n\n일정표: https://kdk2121.github.io/tokyo
+ -family-trip/
 URL:https://kdk2121.github.io/tokyo-family-trip/
 BEGIN:VALARM
 ACTION:DISPLAY
@@ -527,8 +528,9 @@ DTSTAMP:20261215T120000Z
 DTSTART:20261227T060000Z
 DTEND:20261227T063000Z
 SUMMARY:🏨 마루노우치 호텔 체크인
-DESCRIPTION:2실 · 아기 침대 요청했는지 확인 · 도시세 현
- 장 결제.\n\n일정표: https://kdk2121.github.io/tokyo-family-trip/
+DESCRIPTION:2실 · 어른 4 + 아기 (부부+유나 / 어머님+처남) ·
+  아기 침대 요청했는지 확인 · 도시세 현장 결제.\n\n일
+ 정표: https://kdk2121.github.io/tokyo-family-trip/
 URL:https://kdk2121.github.io/tokyo-family-trip/
 LOCATION:丸ノ内ホテル 東京都千代田区丸の内1-6-3
 END:VEVENT
