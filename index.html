@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="ko">
+<html lang="ko" data-theme="xmas">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -11,7 +11,6 @@
 <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" integrity="sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY=" crossorigin="">
 </head>
 <body>
-<script>try{var t0=localStorage.getItem("tokyo-trip-theme")||"xmas";if(t0!=="auto")document.documentElement.setAttribute("data-theme",t0)}catch(e){document.documentElement.setAttribute("data-theme","xmas")}</script>
 <style>
   :root {
     --snow: #F5F7FA;
@@ -32,50 +31,6 @@
     --line-tint: #D3DDEC;
     --shadow: 0 1px 2px rgba(20,33,61,.04), 0 6px 20px rgba(20,33,61,.06);
     --gold: #B8892F;
-  }
-  @media (prefers-color-scheme: dark) {
-    :root:not([data-theme="light"]):not([data-theme="xmas"]) {
-      color-scheme: dark;
-      --snow: #0C1322;
-      --card: #131C30;
-      --card-tint: #17223A;
-      --ink: #E9EEF7;
-      --ink-soft: #A9B5CB;
-      --ink-faint: #6F7D96;
-      --blue: #6F9BE0;
-      --blue-deep: #9BBCF0;
-      --red: #F0786E;
-      --red-soft: #3A1F22;
-      --green: #63C29A;
-      --green-soft: #15302A;
-      --amber: #E3AE55;
-      --amber-soft: #352A15;
-      --line: #23304A;
-      --line-tint: #2A3A5A;
-      --shadow: 0 1px 2px rgba(0,0,0,.2), 0 8px 24px rgba(0,0,0,.28);
-      --gold: #D9B65C;
-    }
-  }
-  :root[data-theme="dark"] {
-    color-scheme: dark;
-    --snow: #0C1322;
-    --card: #131C30;
-    --card-tint: #17223A;
-    --ink: #E9EEF7;
-    --ink-soft: #A9B5CB;
-    --ink-faint: #6F7D96;
-    --blue: #6F9BE0;
-    --blue-deep: #9BBCF0;
-    --red: #F0786E;
-    --red-soft: #3A1F22;
-    --green: #63C29A;
-    --green-soft: #15302A;
-    --amber: #E3AE55;
-    --amber-soft: #352A15;
-    --line: #23304A;
-    --line-tint: #2A3A5A;
-    --shadow: 0 1px 2px rgba(0,0,0,.2), 0 8px 24px rgba(0,0,0,.28);
-    --gold: #D9B65C;
   }
 
   :root[data-theme="xmas"] {
@@ -299,14 +254,6 @@
 
   a { color: var(--blue-deep); }
 
-  /* ---- Theme switcher ---- */
-  .themes { display: inline-flex; gap: 4px; margin-top: 14px; padding: 3px; border-radius: 12px; background: var(--card); border: 1px solid var(--line); box-shadow: var(--shadow); flex-wrap: wrap; }
-  .themes button {
-    font: inherit; font-size: 12.5px; font-weight: 700; color: var(--ink-soft);
-    background: transparent; border: 0; border-radius: 9px; padding: 5px 11px; cursor: pointer;
-  }
-  .themes button[aria-pressed="true"] { background: var(--blue); color: #fff; }
-
   /* ---- Weather ---- */
   .wxgrid { display: grid; grid-template-columns: repeat(5, 1fr); gap: 10px; }
   .wxday { background: var(--card); border: 1px solid var(--line); border-radius: 12px; padding: 12px 10px; text-align: center; box-shadow: var(--shadow); }
@@ -328,7 +275,7 @@
   .snowfx i { position: absolute; top: -12px; color: #fff; text-shadow: 0 0 3px rgba(31,107,69,.35); animation: fall linear infinite; }
   @keyframes fall { to { transform: translate3d(var(--dx, 20px), 105vh, 0); } }
   @media (prefers-reduced-motion: reduce) { .snowfx { display: none; } }
-  @media print { .snowfx, .themes { display: none; } }
+  @media print { .snowfx { display: none; } }
   .map {
     display: inline-flex; align-items: center; gap: 3px;
     font-size: 11.5px; font-weight: 700; padding: 1px 8px; border-radius: 10px;
@@ -375,8 +322,6 @@
   html, body { overflow-x: clip; }
   html { scroll-padding-top: 16px; }
   :root { --sky1: #0E1B33; --sky2: #2A4A78; --ridge: #3A5A88; --fuji: #45689A; --fujish: #2F4D78; --lake: #1C3358; --city: #13203A; --forest: #173A3A; --ground: #EEF3F7; --groundsh: #D5E0EA; }
-  :root[data-theme="dark"] { --sky1: #050B16; --sky2: #15294A; --ridge: #22385C; --fuji: #2F4B73; --fujish: #213858; --lake: #0F1F38; --city: #0B1424; --forest: #0E2626; --ground: #C9D3DE; --groundsh: #A9B6C4; }
-  @media (prefers-color-scheme: dark) { :root:not([data-theme="light"]):not([data-theme="xmas"]) { --sky1: #050B16; --sky2: #15294A; --ridge: #22385C; --fuji: #2F4B73; --fujish: #213858; --lake: #0F1F38; --city: #0B1424; --forest: #0E2626; --ground: #C9D3DE; --groundsh: #A9B6C4; } }
   :root[data-theme="xmas"] { --sky1: #0A261D; --sky2: #1E5A45; --ridge: #2F6E5A; --fuji: #3F6F92; --fujish: #2C5675; --lake: #15434A; --city: #0C241C; --forest: #0E3A2A; --ground: #F4F1EA; --groundsh: #DCD6CA; }
   header.hero { position: relative; margin: 0 calc(50% - 50vw) 8px; padding: 58px 0 0; border-bottom: 0; color: #FFF8EC; background: linear-gradient(180deg, var(--sky1), var(--sky2)); overflow: hidden; }
   .hero-in { position: relative; z-index: 2; max-width: 860px; margin: 0 auto; padding: 0 20px; }
@@ -431,7 +376,7 @@
   .seg { display: inline-flex; gap: 3px; padding: 3px; border-radius: 12px; background: var(--card); border: 1px solid var(--line); box-shadow: var(--shadow); flex-wrap: wrap; }
   .seg button { font: inherit; font-size: 13px; font-weight: 700; color: var(--ink-soft); background: transparent; border: 0; border-radius: 9px; padding: 8px 12px; min-height: 40px; cursor: pointer; }
   .seg button[aria-pressed="true"] { background: var(--blue); color: #fff; }
-  .seg button:focus-visible, .themes button:focus-visible, .panbtn:focus-visible { outline: 2px solid var(--gold); outline-offset: 2px; }
+  .seg button:focus-visible, .panbtn:focus-visible { outline: 2px solid var(--gold); outline-offset: 2px; }
   .tmwrap { position: relative; isolation: isolate; border-radius: 14px; overflow: hidden; border: 1px solid var(--line); box-shadow: var(--shadow); }
   .tripmap { height: clamp(360px, 58vw, 500px); background: var(--card-tint); }
   .panbtn { position: absolute; left: 10px; bottom: 10px; z-index: 1000; font: inherit; font-size: 13px; font-weight: 700; padding: 9px 12px; border-radius: 10px; border: 1px solid var(--line-tint); background: var(--card); color: var(--ink); box-shadow: var(--shadow); cursor: pointer; }
@@ -503,12 +448,6 @@
       <span class="st check">확인 필요</span>
       <span class="st todo">예약 필요</span>
       <span class="st maybe">후보</span>
-    </div>
-    <div class="themes" role="group" aria-label="화면 테마">
-      <button type="button" data-set="auto">자동</button>
-      <button type="button" data-set="light">❄️ 겨울</button>
-      <button type="button" data-set="dark">🌙 다크</button>
-      <button type="button" data-set="xmas">🎄 크리스마스</button>
     </div>
     </div>
     <svg class="scene" viewBox="0 0 1200 320" preserveAspectRatio="xMidYMax slice" aria-hidden="true">
@@ -1142,44 +1081,24 @@
 <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo=" crossorigin=""></script>
 <script>
 (function () {
-  // ---- Theme ----
-  var root = document.documentElement;
-  var KEY = 'tokyo-trip-theme';
-  var snowEl = null;
-  function snow(on) {
-    if (on && !snowEl) {
-      snowEl = document.createElement('div');
-      snowEl.className = 'snowfx';
-      snowEl.setAttribute('aria-hidden', 'true');
-      for (var i = 0; i < 28; i++) {
-        var f = document.createElement('i');
-        f.textContent = i % 3 ? '•' : '❄';
-        f.style.left = (Math.random() * 100) + 'vw';
-        f.style.fontSize = (6 + Math.random() * 10) + 'px';
-        f.style.opacity = (0.5 + Math.random() * 0.5).toFixed(2);
-        f.style.animationDuration = (8 + Math.random() * 10) + 's';
-        f.style.animationDelay = (-Math.random() * 18) + 's';
-        f.style.setProperty('--dx', (Math.random() * 60 - 30) + 'px');
-        snowEl.appendChild(f);
-      }
-      document.body.appendChild(snowEl);
-    } else if (!on && snowEl) { snowEl.remove(); snowEl = null; }
-  }
-  function apply(t) {
-    if (t === 'auto') root.removeAttribute('data-theme'); else root.setAttribute('data-theme', t);
-    snow(t === 'xmas');
-    var bs = document.querySelectorAll('.themes button');
-    for (var i = 0; i < bs.length; i++) bs[i].setAttribute('aria-pressed', String(bs[i].getAttribute('data-set') === t));
-  }
-  var saved = 'xmas';
-  try { saved = localStorage.getItem(KEY) || 'xmas'; } catch (e) { saved = 'xmas'; }
-  apply(saved);
-  document.querySelector('.themes').addEventListener('click', function (e) {
-    var b = e.target.closest('button'); if (!b) return;
-    var t = b.getAttribute('data-set');
-    apply(t);
-    try { localStorage.setItem(KEY, t); } catch (e2) {}
-  });
+  // ---- Snow ----
+  (function () {
+    var box = document.createElement('div');
+    box.className = 'snowfx';
+    box.setAttribute('aria-hidden', 'true');
+    for (var i = 0; i < 28; i++) {
+      var f = document.createElement('i');
+      f.textContent = i % 3 ? '•' : '❄';
+      f.style.left = (Math.random() * 100) + 'vw';
+      f.style.fontSize = (6 + Math.random() * 10) + 'px';
+      f.style.opacity = (0.5 + Math.random() * 0.5).toFixed(2);
+      f.style.animationDuration = (8 + Math.random() * 10) + 's';
+      f.style.animationDelay = (-Math.random() * 18) + 's';
+      f.style.setProperty('--dx', (Math.random() * 60 - 30) + 'px');
+      box.appendChild(f);
+    }
+    document.body.appendChild(box);
+  })();
 
   // ---- Weather (Open-Meteo, 키 없이 무료) ----
   var LOC = {
