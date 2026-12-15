@@ -108,8 +108,8 @@ UID:tokyo2026-idp@kdk2121.github.io
 DTSTAMP:20261215T120000Z
 DTSTART:20261221T000000Z
 DTEND:20261221T001500Z
-SUMMARY:🪪 [도쿄여행] 국제운전면허증 발급 (운전할 사람 
- 전원)
+SUMMARY:🪪 [도쿄여행] 국제운전면허증 발급 (도경 + 유나
+ 엄마 둘 다)
 DESCRIPTION:운전면허시험장 또는 경찰서 민원실 · 여권 · 
  운전면허증 · 사진.\n경찰서는 당일 발급되는지 미리 전
  화로 확인.\n국제면허가 없으면 일본에서 렌터카를 못 
@@ -117,8 +117,8 @@ DESCRIPTION:운전면허시험장 또는 경찰서 민원실 · 여권 ·
 URL:https://kdk2121.github.io/tokyo-family-trip/
 BEGIN:VALARM
 ACTION:DISPLAY
-DESCRIPTION:🪪 [도쿄여행] 국제운전면허증 발급 (운전할 사
- 람 전원)
+DESCRIPTION:🪪 [도쿄여행] 국제운전면허증 발급 (도경 + 유
+ 나엄마 둘 다)
 TRIGGER:PT0S
 END:VALARM
 END:VEVENT
@@ -270,10 +270,11 @@ DTSTART:20261225T044500Z
 DTEND:20261225T051500Z
 SUMMARY:🚗 렌터카 수령 (가와구치코)
 DESCRIPTION:아기 카시트 · 겨울 타이어 확인 · 국제면허 + 
- 한국 면허 + 여권.\n반납은 12/27 08:00.\n12/26이 흐림 예보면
-  오늘 오후 로프웨이 (역에서 차 3분 · 마지막 상행 16:20)
-  → 일정표 '날씨별 변경안' B안.\n\n일정표: https://kdk2121.g
- ithub.io/tokyo-family-trip/
+ 한국 면허 + 여권.\n부부 둘 다 운전 → 둘 다 카운터에서
+  면허 보여주고 운전자로 등록.\n반납은 12/27 08:00.\n12/26
+ 이 흐림 예보면 오늘 오후 로프웨이 (역에서 차 3분 · 마
+ 지막 상행 16:20) → 일정표 '날씨별 변경안' B안.\n\n일정
+ 표: https://kdk2121.github.io/tokyo-family-trip/
 URL:https://kdk2121.github.io/tokyo-family-trip/
 LOCATION:トヨタレンタカー 富士河口湖店
 END:VEVENT
@@ -395,10 +396,10 @@ DTSTART:20261226T043000Z
 DTEND:20261226T064000Z
 SUMMARY:♨️ 유라리 ① 여자 조 · 유나엄마·어머님
 DESCRIPTION:13:30 숙소 출발 → 13:50~15:20 입욕 → 15:40 숙소. 
- 유나는 숙소에서 도경·처남이 봄.\n여자 조에 운전자가 
- 없으면 도경이 데려다주고 15:00에 데리러 감.\n10~22시 · 1
- 2/26 어른 1\,700엔 · 숙소에서 차로 약 20분.\n\n일정표: http
- s://kdk2121.github.io/tokyo-family-trip/
+ 유나는 숙소에서 도경·처남이 봄.\n운전은 유나엄마 → 
+ 15:40 돌아오면 차 키를 도경에게 넘기기.\n10~22시 · 12/26 
+ 어른 1\,700엔 · 숙소에서 차로 약 20분.\n\n일정표: https://k
+ dk2121.github.io/tokyo-family-trip/
 URL:https://kdk2121.github.io/tokyo-family-trip/
 LOCATION:富士眺望の湯ゆらり
 BEGIN:VALARM
