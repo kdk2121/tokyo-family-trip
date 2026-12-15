@@ -87,19 +87,19 @@ UID:tokyo2026-skyliner-buy@kdk2121.github.io
 DTSTAMP:20261215T120000Z
 DTSTART:20261219T013000Z
 DTEND:20261219T014500Z
-SUMMARY:🚆 [도쿄여행] 스카이라이너 e티켓 사기 (어른 3)
-DESCRIPTION:게이세이 공식 e티켓 (한국어): https://www.keisei.co.
- jp/keisei/tetudou/skyliner/e-ticket/ko/\n편도 나리타공항 → 게이
- 세이우에노 · 12/24 · 어른 3 · 2\,310엔씩 (유나는 0세 무
- 료\, 표 없음).\n메일로 오는 교환 QR 캡처 → 당일 T1 역 
- 카운터에서 QR + 여권으로 열차·좌석 받기.\n구매 화면에
- 서 열차를 고르라고 하면 16:59 (입국 여유).\n\n일정표: htt
- ps://kdk2121.github.io/tokyo-family-trip/
+SUMMARY:📱 [도쿄여행] 스카이라이너 바우처 QR 캡처 (Trip.co
+ m)
+DESCRIPTION:12/15 Trip.com에서 구매 완료. 앱 → 내 예약 → 스
+ 카이라이너 바우처 QR 캡처 (공항에서 인터넷 안 돼도 보
+ 이게).\n몇 장인지(어른 3)\, 도쿄 지하철 패키지가 들어 
+ 있는지 예약 상세에서 확인.\n당일 T1 역 스카이라이너 
+ 카운터·발매기에서 교환 → 열차·좌석 받기 (유나는 0
+ 세 무료).\n\n일정표: https://kdk2121.github.io/tokyo-family-trip/
 URL:https://kdk2121.github.io/tokyo-family-trip/
 BEGIN:VALARM
 ACTION:DISPLAY
-DESCRIPTION:🚆 [도쿄여행] 스카이라이너 e티켓 사기 (어른 3
- )
+DESCRIPTION:📱 [도쿄여행] 스카이라이너 바우처 QR 캡처 (Tri
+ p.com)
 TRIGGER:PT0S
 END:VALARM
 END:VEVENT
@@ -182,13 +182,13 @@ DTSTART:20261224T073900Z
 DTEND:20261224T090900Z
 SUMMARY:🚆 스카이라이너 → 게이세이우에노 → 오에도선 
  → 도초마에
-DESCRIPTION:T1 역 스카이라이너 카운터에서 교환 QR + 여권 3
- 개 → 16:39(늦으면 16:59) 열차\, 3명 붙은 자리.\n게이세이
- 우에노 17:24 도착 → 우에노오카치마치역까지 걸어서 7~1
- 0분 → 오에도선 도초마에 방면 9정거장 약 20분.\n도초마
- 에역 A7 출구에서 힐튼까지 걸어서 약 3분 (셔틀 필요 없
- 음) · 짐이 버거우면 게이세이우에노에서 택시.\n\n일정
- 표: https://kdk2121.github.io/tokyo-family-trip/
+DESCRIPTION:T1 역 스카이라이너 카운터·발매기에서 Trip.com 
+ 바우처 QR → 16:39(늦으면 16:59) 열차\, 3명 붙은 자리.\n게
+ 이세이우에노 17:24 도착 → 우에노오카치마치역까지 걸
+ 어서 7~10분 → 오에도선 도초마에 방면 9정거장 약 20분.\
+ n도초마에역 A7 출구에서 힐튼까지 걸어서 약 3분 (셔틀 
+ 필요 없음) · 짐이 버거우면 게이세이우에노에서 택시.\
+ n\n일정표: https://kdk2121.github.io/tokyo-family-trip/
 URL:https://kdk2121.github.io/tokyo-family-trip/
 LOCATION:成田空港駅 (第1ターミナル)
 BEGIN:VALARM
