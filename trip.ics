@@ -280,17 +280,21 @@ END:VEVENT
 BEGIN:VEVENT
 UID:tokyo2026-bro-pick@kdk2121.github.io
 DTSTAMP:20261215T120000Z
-DTSTART:20261225T065100Z
-DTEND:20261225T070100Z
-SUMMARY:👋 처남 픽업 · 가와구치코역
-DESCRIPTION:처남: 신주쿠 13:30 かいじ27号 → 오쓰키 14:57 후
- 지산뷰특급 13호 → 15:51 도착.\n\n일정표: https://kdk2121.gith
- ub.io/tokyo-family-trip/
+DTSTART:20261225T053500Z
+DTEND:20261225T065500Z
+SUMMARY:👋 처남 픽업 · 가와구치코역 (버스 14:35 / 기차 15:
+ 51)
+DESCRIPTION:버스면 14:35: 나리타 T1 11:05 (T2 11:00 · T3 10:55) → 
+ 富士急ハイランド → 富士山駅 → 河口湖駅. 6\,000엔 · 
+ 발차오라이넷 예약 · 정체로 늦을 수 있음.\n기차면 15:51
+ : 신주쿠 13:30 かいじ27号 → 오쓰키 14:57 후지산뷰특급 13
+ 호.\n\n일정표: https://kdk2121.github.io/tokyo-family-trip/
 URL:https://kdk2121.github.io/tokyo-family-trip/
 LOCATION:河口湖駅
 BEGIN:VALARM
 ACTION:DISPLAY
-DESCRIPTION:👋 처남 픽업 · 가와구치코역
+DESCRIPTION:👋 처남 픽업 · 가와구치코역 (버스 14:35 / 기차
+  15:51)
 TRIGGER:-PT20M
 END:VALARM
 END:VEVENT

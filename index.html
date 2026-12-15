@@ -409,6 +409,11 @@
   .plans .nday:target { outline: 3px solid var(--gold); outline-offset: 2px; }
   @media (max-width: 600px) { .plans { grid-template-columns: 1fr; } }
 
+  .livecam { margin: 0 0 14px; }
+  .lc-frame { position: relative; aspect-ratio: 16 / 9; border-radius: 12px; overflow: hidden; background: #0b1a2a; box-shadow: var(--shadow); }
+  .lc-frame iframe { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; }
+  .livecam .wxnote { margin-top: 8px; }
+
   /* ---- Nursing rooms ---- */
   .nurse { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
   .nday { background: var(--card); border: 1px solid var(--line); border-radius: 14px; box-shadow: var(--shadow); padding: 14px 16px; }
@@ -519,7 +524,7 @@
     </div>
   </div>
 
-  <nav class="toc" aria-label="바로가기"><a href="#wx">🌤️ 날씨</a><a href="#wxplan">🌦️ 날씨별 변경안</a><a href="#tripmap">🗺️ 여행 지도</a><a href="#days">📅 일정</a><a href="#nursing">🍼 수유실</a><a href="#near">🛒 후지집 주변</a><a href="#deals">🎁 할인·꿀팁</a><a href="#car">🚗 렌터카</a><a href="#lights">✨ 일루미네이션</a><a href="#todo">✅ To-Do</a></nav>
+  <nav class="toc" aria-label="바로가기"><a href="#wx">🌤️ 날씨</a><a href="#wxplan">🌦️ 날씨별 변경안</a><a href="#tripmap">🗺️ 여행 지도</a><a href="#days">📅 일정</a><a href="#nursing">🍼 수유실</a><a href="#near">🛒 후지집 주변</a><a href="#food">🍽️ 먹을 곳</a><a href="#deals">🎁 할인·꿀팁</a><a href="#car">🚗 렌터카</a><a href="#lights">✨ 일루미네이션</a><a href="#todo">✅ To-Do</a></nav>
 
   <div class="callout cool calbox" id="cal"><b>📅 내 캘린더에 넣기</b> — 출발 전 할 일 8개 + 여행 중 일정 22개 (알림 포함)<br>
     <a class="map cal" href="trip.ics">한 번에 가져오기</a><a class="map cal" href="webcal://kdk2121.github.io/tokyo-family-trip/trip.ics">구독하기</a><br>
@@ -537,7 +542,10 @@
   <div class="wxauto" id="wxauto"><p class="wxnote" style="margin:0">예보로 고른 추천을 불러오는 중…</p></div>
   <div id="wxswap"></div>
   <p class="wxnote" id="wxautonote"></p>
-  <div class="callout cool"><b>📹 당일 아침 확인</b> — <a href="https://www.mtfujiropeway.jp/" target="_blank" rel="noopener">로프웨이 공식 사이트</a>: 첫 화면에 운행 안내, 아래쪽에 <b>전망대 4K 라이브 카메라</b> (후지산이 보이는지 바로 확인) · <a href="https://www.fujikyu-railway.jp/" target="_blank" rel="noopener">후지큐선 운행 정보</a></div>
+  <div class="livecam" id="livecam">
+    <div class="lc-frame"><iframe src="https://www.youtube-nocookie.com/embed/Sv9hcJ3k5h4?mute=1&amp;playsinline=1&amp;rel=0" title="로프웨이 전망대 후지산 4K 라이브 카메라" loading="lazy" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen referrerpolicy="strict-origin-when-cross-origin"></iframe></div>
+    <p class="wxnote">📹 <b>지금 후지산</b> — 富士山パノラマロープウェイ 전망대 4K 라이브 (フジヤマNAVI) · 후지산이 보이면 A안 · 영상이 안 나오면 <a href="https://www.youtube.com/watch?v=Sv9hcJ3k5h4" target="_blank" rel="noopener">YouTube에서 열기</a> · <a href="https://www.mtfujiropeway.jp/" target="_blank" rel="noopener">로프웨이 운행 안내</a> · <a href="https://www.fujikyu-railway.jp/" target="_blank" rel="noopener">후지큐선 운행 정보</a></p>
+  </div>
   <div class="plans">
     <div class="nday" id="plan-a" style="--c:#1F7A4D">
       <h3><span class="dn">A</span>☀️ 맑음 · 후지산 보임 (기본안)</h3>
@@ -550,9 +558,9 @@
     <div class="nday" id="plan-b" style="--c:#2B5DA8">
       <h3><span class="dn">B</span>☁️ 흐림 · 후지산이 구름에 가림</h3>
       <ul>
-        <li><b>12/25 오후가 맑고 12/26이 흐림 예보면</b> → 로프웨이를 12/25로 당기기: 점심 간단히 → 14:30 로프웨이(역에서 차 3분) → 15:51 처남 픽업</li>
+        <li><b>12/25 오후가 맑고 12/26이 흐림 예보면</b> → 로프웨이를 12/25로 당기기 (역에서 차 3분 · 마지막 상행 16:20): 처남이 버스면 14:35 픽업 후 다 같이, 기차면 15:51 픽업 전에</li>
         <li>12/26 <b>오시노핫카이는 그대로</b> (샘물·초가 마을이라 흐려도 볼만) + 차로 5분 <b>森の中の水族館</b> (실내 · 수유실 · 어른 420엔 · 토요일 영업)</li>
-        <li><b>츄레이토·로프웨이는 후지산이 보일 때만</b> → 아래 라이브 카메라로 보고 오후로 미루기 (로프웨이 마지막 상행 16:20)</li>
+        <li><b>츄레이토·로프웨이는 후지산이 보일 때만</b> → 위 라이브 카메라로 보고 오후로 미루기 (로프웨이 마지막 상행 16:20)</li>
         <li>실내 대안: <b>富士山世界遺産センター</b> <a class="map" href="https://www.google.com/maps/search/?api=1&amp;query=%E5%B1%B1%E6%A2%A8%E7%9C%8C%E7%AB%8B%E5%AF%8C%E5%A3%AB%E5%B1%B1%E4%B8%96%E7%95%8C%E9%81%BA%E7%94%A3%E3%82%BB%E3%83%B3%E3%82%BF%E3%83%BC" target="_blank" rel="noopener">지도</a> — 무료 · 12~2월 9:00~16:30 · 숙소에서 차 10분</li>
         <li>유라리는 그대로 — 구름이 걷히면 노을 후지산, 아니어도 온천은 OK</li>
       </ul>
@@ -608,6 +616,7 @@
       <button type="button" data-layer="shop" aria-pressed="false">🛒 장보기</button>
       <button type="button" data-layer="med" aria-pressed="false">🏥 병원</button>
       <button type="button" data-layer="rain" aria-pressed="false">☔ 날씨 나쁠 때</button>
+      <button type="button" data-layer="food" aria-pressed="false">🍽️ 먹을 곳</button>
     </div>
   </div>
   <div class="tmwrap">
@@ -716,17 +725,21 @@
       </div>
       <div class="row">
         <div class="time">14:00</div>
-        <div class="what"><p class="title">점심 · 장보기 <span class="st maybe">후보</span> <a class="map" href="https://www.google.com/maps/search/?api=1&amp;query=%E3%81%BB%E3%81%86%E3%81%A8%E3%81%86%20%E6%B2%B3%E5%8F%A3%E6%B9%96" target="_blank" rel="noopener">호토 식당</a> <a class="map" href="https://www.google.com/maps/search/?api=1&amp;query=%E3%83%9E%E3%83%83%E3%82%AF%E3%82%B9%E3%83%90%E3%83%AA%E3%83%A5%20%E5%AF%8C%E5%A3%AB%E6%B2%B3%E5%8F%A3%E6%B9%96%E5%BA%97" target="_blank" rel="noopener">맥스밸류</a></p><p class="desc">호토(야마나시식 두꺼운 칼국수) · 2박 먹거리·아침거리는 <b>맥스밸류</b>(7:00~23:30, 숙소에서 차 8분) · 바로 옆 산드럭에서 기저귀·분유 <span class="note">— 아래 "후지집 주변" 참고</span></p>
-          <div class="meta"><span class="badge alt"><span class="ic">🍲</span><span>호토·텐푸라 <b>和花(와카나)</b>는 점심 14:30까지라 오늘은 빠듯 → <b>12/26 점심</b>에</span></span></div></div>
+        <div class="what"><p class="title">점심 · 장보기 <span class="st maybe">후보</span> <a class="map" href="https://www.google.com/maps/search/?api=1&amp;query=%E3%81%8B%E3%81%A3%E3%81%B1%E5%AF%BF%E5%8F%B8%20%E6%B2%B3%E5%8F%A3%E6%B9%96%E3%82%A4%E3%83%B3%E3%82%BF%E3%83%BC%E5%BA%97" target="_blank" rel="noopener">회전초밥</a> <a class="map" href="https://www.google.com/maps/search/?api=1&amp;query=%E5%86%A8%E5%A3%AB%E5%A4%A9%E3%81%B7%E3%82%89%20%E3%81%84%E3%81%A0%E5%A4%A9%20%E6%B2%B3%E5%8F%A3%E6%B9%96" target="_blank" rel="noopener">텐동</a> <a class="map" href="https://www.google.com/maps/search/?api=1&amp;query=%E3%83%9E%E3%83%83%E3%82%AF%E3%82%B9%E3%83%90%E3%83%AA%E3%83%A5%20%E5%AF%8C%E5%A3%AB%E6%B2%B3%E5%8F%A3%E6%B9%96%E5%BA%97" target="_blank" rel="noopener">맥스밸류</a></p><p class="desc">늦은 점심이라 <b>쉬는 시간 없이 여는 곳</b>: 회전초밥 かっぱ寿司 · 텐동 いだ天(역에서 걸어서 4분) <span class="note">— 아래 "먹을 곳"</span> · 2박 먹거리·아침거리는 <b>맥스밸류</b>(7:00~23:30, 숙소에서 차 8분) · 바로 옆 산드럭에서 기저귀·분유 <span class="note">— 아래 "후지집 주변" 참고</span></p>
+          <div class="meta"><span class="badge alt"><span class="ic">🍲</span><span>호토는 <b>12/26 和花(와카나)</b>에서 한 번만 · 처남이 버스(14:35)면 픽업하고 다 같이 늦은 점심</span></span></div></div>
+      </div>
+      <div class="row">
+        <div class="time">14:35<br><small>/ 15:51</small></div>
+        <div class="what"><p class="title">가와구치코역에서 처남 픽업 <span class="st maybe">버스 or 기차</span> <a class="map" href="https://www.google.com/maps/search/?api=1&amp;query=%E6%B2%B3%E5%8F%A3%E6%B9%96%E9%A7%85" target="_blank" rel="noopener">지도</a></p><p class="desc">처남 나리타 10:00 도착 · <b>버스면 14:35</b>, 기차면 15:51</p>
+          <div class="meta"><span class="badge info"><span class="ic">🚌</span><span><b>고속버스</b> 나리타 <b>T1 11:05</b> (T2 11:00 · T3 10:55) → 富士急ハイランド → 富士山駅 → <b>河口湖駅 14:35</b> · 6,000엔 · T1은 1층 8번 승강장 <span class="note">(<a href="https://www.keiseibus.co.jp/express-bus/90126-2/" target="_blank" rel="noopener">京成バス 공식</a>)</span></span></span>
+            <span class="badge warn"><span class="ic">⚠️</span><span><b>예약 권장</b> — 발차오라이넷(発車オーライネット)에서 전날 22시까지 · 당일은 공항 카운터에서 남은 자리만 · 크리스마스 금요일이라 중앙도로 정체로 늦을 수 있음 · 바로 앞 T1 10:35 버스는 10:00 도착이면 빠듯</span></span>
+            <span class="badge alt"><span class="ic">🚆</span><span>기차면: 신주쿠 13:30 かいじ27号 → 오쓰키 14:57 후지산뷰특급 13호 → 15:51</span></span></div>
+        </div>
       </div>
       <div class="row spot">
         <div class="time">15:00</div>
-        <div class="what"><p class="title">오이시 공원 <span class="st maybe">후보</span> <a class="map" href="https://www.google.com/maps/search/?api=1&amp;query=%E5%A4%A7%E7%9F%B3%E5%85%AC%E5%9C%92%20%E5%AF%8C%E5%A3%AB%E6%B2%B3%E5%8F%A3%E6%B9%96%E7%94%BA" target="_blank" rel="noopener">지도</a></p><p class="desc">평지라 유모차 OK · 호수 너머 후지산</p>
+        <div class="what"><p class="title">오이시 공원 <span class="st maybe">후보</span> <a class="map" href="https://www.google.com/maps/search/?api=1&amp;query=%E5%A4%A7%E7%9F%B3%E5%85%AC%E5%9C%92%20%E5%AF%8C%E5%A3%AB%E6%B2%B3%E5%8F%A3%E6%B9%96%E7%94%BA" target="_blank" rel="noopener">지도</a></p><p class="desc">평지라 유모차 OK · 호수 너머 후지산 · 처남이 기차면 15:51 픽업 전까지</p>
           <div class="meta"><span class="badge alt"><span class="ic">🚡</span><span><b>12/26이 흐림 예보면</b> 오이시 공원 대신 <b>로프웨이</b>를 오늘 <span class="note">— 역에서 차 3분 · 마지막 상행 16:20 · <a href="#plan-b">B안</a></span></span></span></div></div>
-      </div>
-      <div class="row">
-        <div class="time">15:51</div>
-        <div class="what"><p class="title">가와구치코역에서 처남 픽업 <a class="map" href="https://www.google.com/maps/search/?api=1&amp;query=%E6%B2%B3%E5%8F%A3%E6%B9%96%E9%A7%85" target="_blank" rel="noopener">지도</a></p><p class="desc">나리타 10:00 도착 → 신주쿠 13:30 かいじ27号 → 오쓰키 14:57 후지산뷰특급 13호</p></div>
       </div>
       <div class="row stay">
         <div class="time">16:00</div>
@@ -751,7 +764,7 @@
       <div class="row spot">
         <div class="time">일출</div>
         <div class="what"><p class="title">숙소 옥상에서 아침 후지산</p><p class="desc">겨울엔 아침 공기가 가장 맑아 후지산이 선명 · 해 뜨는 시각 6시 50분쯤</p>
-          <div class="meta"><span class="badge warn"><span class="ic">🌦️</span><span><b>07:00 오늘 코스 정하기</b> — 후지산이 보이면 아래 그대로(A안), 구름이면 <a href="#plan-b">B안</a>, 비·눈이면 <a href="#plan-c">C안</a> <span class="note">· <a href="https://www.mtfujiropeway.jp/" target="_blank" rel="noopener">로프웨이 라이브 카메라</a></span></span></span></div>
+          <div class="meta"><span class="badge warn"><span class="ic">🌦️</span><span><b>07:00 오늘 코스 정하기</b> — 후지산이 보이면 아래 그대로(A안), 구름이면 <a href="#plan-b">B안</a>, 비·눈이면 <a href="#plan-c">C안</a> <span class="note">· <a href="#livecam">라이브 카메라</a></span></span></span></div>
         </div>
       </div>
       <div class="row spot">
@@ -778,7 +791,7 @@
       </div>
       <div class="row">
         <div class="time">12:15</div>
-        <div class="what"><p class="title">점심 · ほうとう天ぷら 和花 (와카나) <span class="st check">가기</span> <a class="map" href="https://www.google.com/maps/search/?api=1&amp;query=%E3%81%BB%E3%81%86%E3%81%A8%E3%81%86%E5%A4%A9%E3%81%B7%E3%82%89%E5%92%8C%E8%8A%B1%20%E5%AF%8C%E5%A3%AB%E6%B2%B3%E5%8F%A3%E6%B9%96%E7%94%BA%E8%88%B9%E6%B4%A5289-1" target="_blank" rel="noopener">지도</a></p><p class="desc">호토 + 카운터에서 바로 튀기는 텐푸라 · 河口湖大橋 남쪽, 숙소에서 차 2~3분 · 로프웨이에서 5분 · 점심 11:30~14:30</p>
+        <div class="what"><p class="title">점심 · ほうとう天ぷら 和花 (와카나) <span class="st check">가기</span> <a class="map" href="https://www.google.com/maps/search/?api=1&amp;query=%E3%81%BB%E3%81%86%E3%81%A8%E3%81%86%E5%A4%A9%E3%81%B7%E3%82%89%E5%92%8C%E8%8A%B1%20%E5%AF%8C%E5%A3%AB%E6%B2%B3%E5%8F%A3%E6%B9%96%E7%94%BA%E8%88%B9%E6%B4%A5289-1" target="_blank" rel="noopener">지도</a></p><p class="desc">호토 + 카운터에서 바로 튀기는 텐푸라 · 호토 말고 <b>텐동·텐푸라 소바·焼豚丼</b>도 있음 · 河口湖大橋 남쪽, 숙소에서 차 2~3분 · 로프웨이에서 5분 · 점심 11:30~14:30</p>
           <div class="meta"><span class="badge info"><span class="ic">🧾</span><span><b>예약 안 받는 순번제</b> · 점심때 줄 설 수 있음 → 줄이 길면 11:30 오픈에 먼저 먹고 로프웨이 <span class="note">(2025-08 후기)</span></span></span>
             <span class="badge info"><span class="ic">🍲</span><span>호토(야채) 1,540엔 · <b>和花 호토</b>(텐푸라·차슈·온천달걀) 2,970엔 · 텐동 1,700엔 <span class="note">(2025-08 후기 가격)</span></span></span>
             <span class="badge alt"><span class="ic">📞</span><span>0555-75-0432 · 쉬는 날 정보가 없어 전날 전화나 구글 지도로 확인 · 캐시리스 결제 OK <span class="note">(관광연맹)</span></span></span></div></div>
@@ -1083,6 +1096,39 @@
   </div>
 
 
+  <!-- Food -->
+  <h2 class="section-title" id="food">🍽️ 먹을 곳 (호토만 말고)</h2>
+  <p class="section-sub">호토는 12/26 와카나에서 한 번만 · 시골 식당은 14~17시에 쉬는 곳이 많아 <b>늦은 점심은 체인점</b>이 편함 · 12/15 조사, 영업시간은 가기 전 확인</p>
+  <div class="plans">
+    <div class="nday" style="--c:#1F7A4D">
+      <h3><span class="dn">D2</span>12/25 가와구치코 도착 · 크리스마스</h3>
+      <ul>
+        <li>🍣 <b>かっぱ寿司 河口湖インター店</b> — 회전초밥 · 가족 손님 많음 · 금 10:30~23:00 · 가와구치코 IC 근처 <a class="map" href="https://www.google.com/maps/search/?api=1&amp;query=%E3%81%8B%E3%81%A3%E3%81%B1%E5%AF%BF%E5%8F%B8%20%E6%B2%B3%E5%8F%A3%E6%B9%96%E3%82%A4%E3%83%B3%E3%82%BF%E3%83%BC%E5%BA%97" target="_blank" rel="noopener">지도</a> <span class="note">(HotPepper)</span></li>
+        <li>🍤 <b>冨士天ぷら いだ天</b> — 가와구치코역에서 걸어서 4분 · 10:00~22:00 · 텐동·텐푸라 정식 <a class="map" href="https://www.google.com/maps/search/?api=1&amp;query=%E5%86%A8%E5%A3%AB%E5%A4%A9%E3%81%B7%E3%82%89%20%E3%81%84%E3%81%A0%E5%A4%A9%20%E6%B2%B3%E5%8F%A3%E6%B9%96" target="_blank" rel="noopener">지도</a> <span class="note">(구루나비)</span></li>
+        <li>🎄 <b>크리스마스 저녁은 숙소에서</b> — 맥스밸류(7:00~23:30)에서 초밥·회·고기·케이크 사다가 거실 파티 · 아기 재우기도 편함</li>
+      </ul>
+    </div>
+    <div class="nday" style="--c:#2B5DA8">
+      <h3><span class="dn">D3</span>12/26 후지산 데이</h3>
+      <ul>
+        <li>🍲 점심 <b>和花</b> — 호토 한 번은 여기서 · 호토 말고 텐동·텐푸라 소바·焼豚丼도 있음 · 순번제</li>
+        <li>♨️ 저녁 <b>유라리 안 お食事処ふじざくら</b> — 온천 끝나고 바로 · 창밖 후지산</li>
+        <li>🥩 저녁 <b>和牛焼肉 頼朝</b> — 역에서 걸어서 5분 · 36석 · <b>예약 가능</b> · 아이 데리고 간 가족 후기 · 영업시간 정보가 없어 전화 확인 <a class="map" href="https://www.google.com/maps/search/?api=1&amp;query=%E5%92%8C%E7%89%9B%E7%84%BC%E8%82%89%20%E9%A0%BC%E6%9C%9D%20%E5%AF%8C%E5%A3%AB%E6%B2%B3%E5%8F%A3%E6%B9%96%E7%94%BA%E8%88%B9%E6%B4%A5996-21" target="_blank" rel="noopener">지도</a> <span class="note">(食べログ)</span></li>
+        <li>🍣 늦게 끝나면 かっぱ寿司 — 토요일 23:00까지</li>
+      </ul>
+    </div>
+    <div class="nday" style="--c:#B8892F">
+      <h3><span class="dn">D4</span>12/27 도쿄역 · 마루노우치</h3>
+      <ul>
+        <li>👶 점심 <b>ASTERISCO</b> (東京ミッドタウン八重洲 3층) — 유모차 그대로 들어가기 쉽고 이유식 반입 가능 · 예약 상황 따라 다르니 미리 확인 <a class="map" href="https://www.google.com/maps/search/?api=1&amp;query=ASTERISCO%20%E6%9D%B1%E4%BA%AC%E3%83%9F%E3%83%83%E3%83%89%E3%82%BF%E3%82%A6%E3%83%B3%E5%85%AB%E9%87%8D%E6%B4%B2" target="_blank" rel="noopener">지도</a> <span class="note">(OZmall)</span></li>
+        <li>🍜 점심 <b>東京駅一番街 지하</b> — 東京ラーメンストリート 등 식당가가 모여 있음 (八重洲 쪽 개찰구 바로 앞)</li>
+        <li>🍟 간식 <b>カルビープラス</b> (東京おかしランド 안) — 즉석 감자칩 · 블로그 추천</li>
+        <li>🌃 저녁 마루노우치·KITTE — 호텔에서 지하로 이어져 있어 비 와도 OK</li>
+      </ul>
+    </div>
+  </div>
+
+
   <!-- Deals -->
   <h2 class="section-title" id="deals">🎁 개꿀 할인 · 꿀팁</h2>
   <p class="section-sub">이번 일정에 실제로 쓸 수 있는 것만 · 12/15 확인</p>
@@ -1177,6 +1223,8 @@
 
     <li><b>스카이라이너 e티켓 (12/24 · 어른 3)</b> <span class="when">출발 전</span><br><a href="https://www.keisei.co.jp/keisei/tetudou/skyliner/e-ticket/ko/" target="_blank" rel="noopener">京成 공식 e티켓</a>(한국어)에서 편도 나리타공항 → 京成上野 · 어른 3 · 2,310엔씩. 유나는 표 없음(0세 무료). 메일로 오는 <b>교환 QR</b>을 캡처해 두고, 당일 여권 3개와 같이 T1 역 카운터에서 교환. <span class="k">구매 화면에서 열차를 고르라고 하면 16:59 (입국 여유)</span></li>
 
+    <li><b>처남 12/25 교통 정하기</b> <span class="when">12/20쯤</span><br>버스: 나리타 T1 11:05 → 河口湖駅 14:35 · 6,000엔 · 발차오라이넷 예약(전날 22시까지). 기차: かいじ27号 → 15:51. <a href="https://www.keiseibus.co.jp/express-bus/90126-2/" target="_blank" rel="noopener">버스 시간표</a></li>
+
     <li><b>정하지 않은 것</b> <span class="when">여유 있을 때</span>
       <ul class="subcheck">
         <li>12/24 기념일 저녁 식당</li>
@@ -1202,7 +1250,7 @@
     <a href="https://www.jreast.co.jp/baby/shisetsu/">JR 베이비 휴게실</a> ·
     <a href="https://www.marunouchi.com/information/baby/">마루노우치 베이비룸</a> ·
     <a href="https://maps.gsi.go.jp/development/ichiran.html">지도: 地理院タイル</a>
-    <br>시간·영업시간·가격은 예약 및 방문 전 각 시설에 최종 확인하세요. · 작성 2026-12-13 · 12/15 여행 지도·수유실·할인 추가, 크리스마스 테마 기본, 12/27 숙소 마루노우치 호텔로 변경, 캘린더 파일 추가, 로프웨이·날씨별 변경안 추가, 메이지 신궁·인천 T2 반영, 스카이라이너·와카나 점심 추가
+    <br>시간·영업시간·가격은 예약 및 방문 전 각 시설에 최종 확인하세요. · 작성 2026-12-13 · 12/15 여행 지도·수유실·할인 추가, 크리스마스 테마 기본, 12/27 숙소 마루노우치 호텔로 변경, 캘린더 파일 추가, 로프웨이·날씨별 변경안 추가, 메이지 신궁·인천 T2 반영, 스카이라이너·와카나 점심 추가, 처남 버스·라이브 카메라·먹을 곳 추가
     <p class="xmas-only" style="margin:14px 0 0;font-size:14px;color:var(--red);font-weight:700">🎄 Merry Christmas · 즐거운 여행 되세요</p>
   </footer>
 
@@ -1360,7 +1408,7 @@
           '<a href="' + p[2] + '">변경안 보기</a>' + (windy ? ' · <a href="#plan-d">로프웨이 운휴 대비</a>' : '') + '</div>';
       }).join('');
       if (res[0] && res[1] && res[0].code === 'A' && /^(B|C|S)$/.test(res[1].code)) {
-        document.getElementById('wxswap').innerHTML = '<div class="swap">👉 <b>12/25 오후가 12/26 오전보다 맑아요</b> → 로프웨이를 12/25 오후로 당기기 (14:30 로프웨이 → 15:51 처남 픽업) · <a href="#plan-b">B안</a></div>';
+        document.getElementById('wxswap').innerHTML = '<div class="swap">👉 <b>12/25 오후가 12/26 오전보다 맑아요</b> → 로프웨이를 12/25 오후로 당기기 (역에서 3분 · 마지막 상행 16:20) · <a href="#plan-b">B안</a></div>';
       }
       var now = new Date();
       document.getElementById('wxautonote').textContent = '가와구치코 시간별 예보(Open-Meteo)로 자동 판단 · ' +
@@ -1400,7 +1448,7 @@
       meiji: { n: '메이지 신궁', p: [35.6764, 139.6993], z: 'tokyo', q: '明治神宮', v: [[2, '07:45 · 유나엄마·어머님 참배 (06:40 개문)']] },
       southern: { n: '신주쿠 서던테라스', p: [35.68742, 139.70039], z: 'tokyo', q: '新宿サザンテラス', v: [[1, '저녁 · 이브 일루미네이션']] },
       shinjuku: { n: 'JR 신주쿠역', p: [35.6900, 139.7004], z: 'tokyo', q: 'JR新宿駅', v: [[2, '11:00 표 수령 · 11:34 후지카이유 93호'], [4, '11:26 도착 → 주오선으로 도쿄역']] },
-      kwg: { n: '가와구치코역', p: [35.49843, 138.76868], z: 'fuji', q: '河口湖駅', v: [[2, '13:31 도착 · 15:51 처남 픽업'], [4, '09:00 출발 (후지큐 보통열차)']] },
+      kwg: { n: '가와구치코역', p: [35.49843, 138.76868], z: 'fuji', q: '河口湖駅', v: [[2, '13:31 도착 · 처남 14:35(버스)/15:51(기차)'], [4, '09:00 출발 (후지큐 보통열차)']] },
       toyota: { n: '토요타렌터카 富士河口湖店', p: [35.49769, 138.77280], z: 'fuji', q: 'トヨタレンタカー 富士河口湖店', v: [[2, '13:45 차 받기'], [4, '08:00 반납 → 걸어서 역']] },
       forest: { n: '맥스밸류 · 포레스트몰', p: [35.49110, 138.74311], z: 'fuji', q: 'マックスバリュ 富士河口湖店', v: [[2, '장보기 · 7:00~23:30 · 옆에 산드럭']] },
       oishi: { n: '오이시 공원', p: [35.52329, 138.74654], z: 'fuji', q: '大石公園 富士河口湖町', v: [[2, '15:00 · 호수 너머 후지산']] },
@@ -1445,6 +1493,11 @@
         ['세븐일레븐', [35.50589, 138.74528], '차 3분', '35.50589,138.74528'],
         ['마츠모토키요시 富士河口湖店', [35.49499, 138.76383], '차 5분 · 9~20시', 'マツモトキヨシ 富士河口湖店'],
         ['돈키호테 河口湖インター店', [35.481445, 138.778778], '차 11분 · 8시~새벽 1시 · 외국인 쿠폰', 'ドン・キホーテ 河口湖インター店']
+      ] },
+      food: { c: '#B8892F', i: '🍽️', a: [
+        ['冨士天ぷら いだ天', [35.49874, 138.76626], '텐동 · 역 4분 · 10:00~22:00', '冨士天ぷら いだ天 河口湖'],
+        ['和牛焼肉 頼朝', [35.49962, 138.76367], '야키니쿠 · 예약 가능 · 영업시간 전화 확인', '和牛焼肉 頼朝 富士河口湖町船津996-21'],
+        ['ASTERISCO (ミッドタウン八重洲 3F)', [35.67930, 139.76909], '유모차 OK · 이유식 반입 가능', 'ASTERISCO 東京ミッドタウン八重洲']
       ] },
       rain: { c: '#5B6B7A', i: '☔', a: [
         ['森の中の水族館', [35.45561, 138.82398], '실내 · 수유실 · 어른 420엔 · 9~17시 · 화 휴관', '森の中の水族館 忍野'],
