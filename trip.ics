@@ -123,11 +123,11 @@ DTSTART:20261223T110000Z
 DTEND:20261223T111500Z
 SUMMARY:🧳 [도쿄여행] 출발 전날 챙기기
 DESCRIPTION:여권 4개 · 국제운전면허증 · Visit Japan Web QR 캡
- 처.\n내일 12:40 출발 → 인천 T1에 10:40까지.\n분유 · 보온
- 병 · 기저귀 · 아기 상비약 · 아기 우비·유모차 레인커
- 버.\n일정표 '날씨별 변경안'에서 12/25 오후·12/26 추천 확
- 인 (12/26 흐림이면 로프웨이를 12/25로).\n\n일정표: https://k
- dk2121.github.io/tokyo-family-trip/
+ 처.\n내일 12:40 출발 → 인천 T2(에어서울)에 10:40까지.\n분
+ 유 · 보온병 · 기저귀 · 아기 상비약 · 아기 우비·유모
+ 차 레인커버.\n일정표 '날씨별 변경안'에서 12/25 오후·12/
+ 26 추천 확인 (12/26 흐림이면 로프웨이를 12/25로).\n\n일정
+ 표: https://kdk2121.github.io/tokyo-family-trip/
 URL:https://kdk2121.github.io/tokyo-family-trip/
 BEGIN:VALARM
 ACTION:DISPLAY
@@ -140,15 +140,16 @@ UID:tokyo2026-fly-out@kdk2121.github.io
 DTSTAMP:20261215T120000Z
 DTSTART:20261224T034000Z
 DTEND:20261224T062500Z
-SUMMARY:✈️ 에어서울 RS0275 인천 → 나리타 T1
-DESCRIPTION:어른 3 + 아기 · 나리타 15:25 도착 (T1 남쪽 윙).\n
- 세관 나와서 1층 도착 로비 베이비룸(급탕 있음).\n\n일정
- 표: https://kdk2121.github.io/tokyo-family-trip/
+SUMMARY:✈️ 에어서울 RS0275 인천 T2 → 나리타 T1
+DESCRIPTION:인천 T2 출발 (에어서울은 2025-09부터 T2) · 어른 3
+  + 아기 · 1인 무료 위탁 15kg.\n나리타 15:25 도착 (T1 남쪽 
+ 윙).\n세관 나와서 1층 도착 로비 베이비룸(급탕 있음).\n\
+ n일정표: https://kdk2121.github.io/tokyo-family-trip/
 URL:https://kdk2121.github.io/tokyo-family-trip/
-LOCATION:인천국제공항 제1여객터미널
+LOCATION:인천국제공항 제2여객터미널
 BEGIN:VALARM
 ACTION:DISPLAY
-DESCRIPTION:✈️ 에어서울 RS0275 인천 → 나리타 T1
+DESCRIPTION:✈️ 에어서울 RS0275 인천 T2 → 나리타 T1
 TRIGGER:-PT180M
 END:VALARM
 END:VEVENT
@@ -162,6 +163,26 @@ DESCRIPTION:37층 라운지 칵테일 17:30~19:30.\n\n일정표: https://kd
  k2121.github.io/tokyo-family-trip/
 URL:https://kdk2121.github.io/tokyo-family-trip/
 LOCATION:ヒルトン東京 東京都新宿区西新宿6-6-2
+END:VEVENT
+BEGIN:VEVENT
+UID:tokyo2026-meiji@kdk2121.github.io
+DTSTAMP:20261215T120000Z
+DTSTART:20261224T224500Z
+DTEND:20261225T004500Z
+SUMMARY:⛩️ 메이지 신궁 (유나엄마·어머님)
+DESCRIPTION:07:00 조식 후 택시로 北参道(きたさんどう)까지 
+ 10분 안쪽 · 12월 06:40 개문.\n北参道 → 본전 → 南参道(
+ 술통 벽·大鳥居) → 택시로 호텔 09:45까지.\n늦어지면 原
+ 宿역 → JR 2정거장 → 신주쿠역 中央西改札에서 10:50 합
+ 류.\n10:00 체크아웃 → 신주쿠역 (힐튼 셔틀 또는 택시).\n
+ \n일정표: https://kdk2121.github.io/tokyo-family-trip/
+URL:https://kdk2121.github.io/tokyo-family-trip/
+LOCATION:明治神宮 北参道
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:⛩️ 메이지 신궁 (유나엄마·어머님)
+TRIGGER:-PT15M
+END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:tokyo2026-jr-pickup@kdk2121.github.io
