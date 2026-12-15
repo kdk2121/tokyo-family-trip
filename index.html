@@ -396,6 +396,19 @@
   .leaflet-popup-content .pd { display: block; color: #4A5873; }
   .leaflet-popup-content a { font-weight: 700; }
 
+  /* ---- Weather plans ---- */
+  .wxauto { display: grid; grid-template-columns: repeat(auto-fit, minmax(190px, 1fr)); gap: 10px; margin: 0 0 10px; }
+  .wa { background: var(--card); border: 1px solid var(--line); border-left: 5px solid var(--c, var(--line-tint)); border-radius: 12px; padding: 10px 12px; box-shadow: var(--shadow); }
+  .wa .k { font-size: 12px; font-weight: 700; color: var(--ink-faint); margin: 0; }
+  .wa .r { font-size: 15px; font-weight: 700; margin: 3px 0 2px; color: var(--ink); }
+  .wa .m { font-size: 12px; color: var(--ink-soft); margin: 0 0 4px; }
+  .wa a { font-size: 12.5px; font-weight: 700; }
+  .swap { background: var(--amber-soft); border: 1px solid var(--amber); border-radius: 10px; padding: 9px 12px; font-size: 13.5px; margin: 0 0 10px; }
+  .plans { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; margin-top: 16px; }
+  .plans .nday { scroll-margin-top: 16px; }
+  .plans .nday:target { outline: 3px solid var(--gold); outline-offset: 2px; }
+  @media (max-width: 600px) { .plans { grid-template-columns: 1fr; } }
+
   /* ---- Nursing rooms ---- */
   .nurse { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
   .nday { background: var(--card); border: 1px solid var(--line); border-radius: 14px; box-shadow: var(--shadow); padding: 14px 16px; }
@@ -506,9 +519,9 @@
     </div>
   </div>
 
-  <nav class="toc" aria-label="바로가기"><a href="#wx">🌤️ 날씨</a><a href="#tripmap">🗺️ 여행 지도</a><a href="#days">📅 일정</a><a href="#nursing">🍼 수유실</a><a href="#near">🛒 후지집 주변</a><a href="#deals">🎁 할인·꿀팁</a><a href="#car">🚗 렌터카</a><a href="#lights">✨ 일루미네이션</a><a href="#todo">✅ To-Do</a></nav>
+  <nav class="toc" aria-label="바로가기"><a href="#wx">🌤️ 날씨</a><a href="#wxplan">🌦️ 날씨별 변경안</a><a href="#tripmap">🗺️ 여행 지도</a><a href="#days">📅 일정</a><a href="#nursing">🍼 수유실</a><a href="#near">🛒 후지집 주변</a><a href="#deals">🎁 할인·꿀팁</a><a href="#car">🚗 렌터카</a><a href="#lights">✨ 일루미네이션</a><a href="#todo">✅ To-Do</a></nav>
 
-  <div class="callout cool calbox" id="cal"><b>📅 내 캘린더에 넣기</b> — 출발 전 마감일 7개 + 비행기·열차·체크인 16개 (알림 포함)<br>
+  <div class="callout cool calbox" id="cal"><b>📅 내 캘린더에 넣기</b> — 출발 전 마감일 7개 + 여행 중 일정 19개 (알림 포함)<br>
     <a class="map cal" href="trip.ics">한 번에 가져오기</a><a class="map cal" href="webcal://kdk2121.github.io/tokyo-family-trip/trip.ics">구독하기</a><br>
     <small><b>아이폰</b> "한 번에 가져오기" → <b>모두 추가</b> · <b>구글 캘린더</b> PC에서 파일 받아 <b>설정 → 가져오기</b> · "구독하기"는 일정표가 바뀌면 캘린더도 따라 바뀌지만 알림은 빠질 수 있음</small></div>
 
@@ -516,6 +529,69 @@
   <p class="section-sub">구글처럼 매번 새로 불러와요 · 예보가 아직 없는 날은 12월 말 평년값</p>
   <div class="wxgrid" id="wxgrid"></div>
   <p class="wxnote" id="wxnote">날씨를 불러오는 중…</p>
+
+
+  <!-- Weather plans -->
+  <h2 class="section-title" id="wxplan">🌦️ 날씨별 변경안</h2>
+  <p class="section-sub">후지산은 구름 한 겹에도 숨어요 · <b>전날 밤 예보</b>로 큰 틀을 정하고 <b>당일 아침 라이브 카메라</b>로 확정</p>
+  <div class="wxauto" id="wxauto"><p class="wxnote" style="margin:0">예보로 고른 추천을 불러오는 중…</p></div>
+  <div id="wxswap"></div>
+  <p class="wxnote" id="wxautonote"></p>
+  <div class="callout cool"><b>📹 당일 아침 확인</b> — <a href="https://www.mtfujiropeway.jp/" target="_blank" rel="noopener">로프웨이 공식 사이트</a>: 첫 화면에 운행 안내, 아래쪽에 <b>전망대 4K 라이브 카메라</b> (후지산이 보이는지 바로 확인) · <a href="https://www.fujikyu-railway.jp/" target="_blank" rel="noopener">후지큐선 운행 정보</a></div>
+  <div class="plans">
+    <div class="nday" id="plan-a" style="--c:#1F7A4D">
+      <h3><span class="dn">A</span>☀️ 맑음 · 후지산 보임 (기본안)</h3>
+      <ul>
+        <li><b>후지산은 오전에 가장 잘 보임</b> → 보이는 곳은 오전에 몰기 (12/26 일정 그대로)</li>
+        <li>08:00 출발 → <b>오시노핫카이</b> → <b>츄레이토 탑</b> → <b>로프웨이</b> → 점심 → 숙소에서 아기 낮잠 → 16:00 <b>유라리</b> 노을</li>
+        <li>12/25 오후도 맑으면 오이시 공원에서 호수 너머 후지산</li>
+      </ul>
+    </div>
+    <div class="nday" id="plan-b" style="--c:#2B5DA8">
+      <h3><span class="dn">B</span>☁️ 흐림 · 후지산이 구름에 가림</h3>
+      <ul>
+        <li><b>12/25 오후가 맑고 12/26이 흐림 예보면</b> → 로프웨이를 12/25로 당기기: 점심 간단히 → 14:30 로프웨이(역에서 차 3분) → 15:51 처남 픽업</li>
+        <li>12/26 <b>오시노핫카이는 그대로</b> (샘물·초가 마을이라 흐려도 볼만) + 차로 5분 <b>森の中の水族館</b> (실내 · 수유실 · 어른 420엔 · 토요일 영업)</li>
+        <li><b>츄레이토·로프웨이는 후지산이 보일 때만</b> → 아래 라이브 카메라로 보고 오후로 미루기 (로프웨이 마지막 상행 16:20)</li>
+        <li>실내 대안: <b>富士山世界遺産センター</b> <a class="map" href="https://www.google.com/maps/search/?api=1&amp;query=%E5%B1%B1%E6%A2%A8%E7%9C%8C%E7%AB%8B%E5%AF%8C%E5%A3%AB%E5%B1%B1%E4%B8%96%E7%95%8C%E9%81%BA%E7%94%A3%E3%82%BB%E3%83%B3%E3%82%BF%E3%83%BC" target="_blank" rel="noopener">지도</a> — 무료 · 12~2월 9:00~16:30 · 숙소에서 차 10분</li>
+        <li>유라리는 그대로 — 구름이 걷히면 노을 후지산, 아니어도 온천은 OK</li>
+      </ul>
+    </div>
+    <div class="nday" id="plan-c" style="--c:#7A4FA0">
+      <h3><span class="dn">C</span>🌧️ 비 · 🌨️ 눈</h3>
+      <ul>
+        <li>12월 말 가와구치코는 비·눈이 적은 편 <span class="note">(로프웨이 공식: 겨울은 강수량이 적어 후지산 볼 확률이 높음)</span></li>
+        <li><b>츄레이토 계단(약 400개)·로프웨이 역 계단(64단)은 미끄러우니 빼기</b></li>
+        <li>森の中の水族館 → 富士山世界遺産センター → <b>유라리를 일찍</b>(10시 개장) 가서 안에서 점심</li>
+        <li>장보기·기저귀는 포레스트몰 (맥스밸류·산드럭·베이비룸)</li>
+        <li>눈 오면 겨울 타이어여도 천천히 · 다리 위·그늘 길 결빙 주의 · 밤 운전 줄이기</li>
+      </ul>
+    </div>
+    <div class="nday" id="plan-d" style="--c:#B8892F">
+      <h3><span class="dn">D</span>💨 바람 강함 · 로프웨이 운휴</h3>
+      <ul>
+        <li>로프웨이는 <b>강풍·천둥이면 운휴</b> (공식) → 가기 전 공식 사이트 첫 화면 운행 안내 확인 · 전화 0555-72-0363</li>
+        <li>대신 <b>오이시 공원</b> (평지 · 호수 너머 후지산) 또는 호숫가 드라이브</li>
+        <li>야외 전망대는 체감온도가 훨씬 낮음 → 아기 방한 단단히</li>
+      </ul>
+    </div>
+    <div class="nday" id="plan-e" style="--c:#C23B33">
+      <h3><span class="dn">E</span>🧊 12/27 아침 눈·결빙 (열차 타는 날)</h3>
+      <ul>
+        <li>07:30 출발을 <b>07:15로 당기기</b> · 렌터카 눈 털 시간 잡기</li>
+        <li>출발 전 <a href="https://www.fujikyu-railway.jp/" target="_blank" rel="noopener">후지큐선 운행 정보</a> 확인 · 늦을 것 같으면 역 직원에게 바로 상담</li>
+        <li>눈 예보가 확실하면 <b>26일 저녁에 렌터카 반납</b> + 27일 아침 점보택시</li>
+      </ul>
+    </div>
+    <div class="nday" id="plan-f" style="--c:#5B6B7A">
+      <h3><span class="dn">F</span>🌂 도쿄 비 (12/24 이브 · 12/27 저녁)</h3>
+      <ul>
+        <li>12/24: 서던테라스 산책은 짧게 → 힐튼 라운지·호텔 안 식당 위주</li>
+        <li>12/27: 호텔이 <b>丸の内オアゾ 안</b>이라 지하로 도쿄역·丸ビル·新丸ビル·KITTE까지 우산 없이 → 저녁·쇼핑은 실내, 나카도리 일루미는 비 그친 틈에</li>
+        <li>아기 우비 · 유모차 레인커버 챙기기</li>
+      </ul>
+    </div>
+  </div>
 
 
   <!-- Trip map -->
@@ -531,6 +607,7 @@
       <button type="button" data-layer="nurse" aria-pressed="true">🍼 수유실</button>
       <button type="button" data-layer="shop" aria-pressed="false">🛒 장보기</button>
       <button type="button" data-layer="med" aria-pressed="false">🏥 병원</button>
+      <button type="button" data-layer="rain" aria-pressed="false">☔ 날씨 나쁠 때</button>
     </div>
   </div>
   <div class="tmwrap">
@@ -629,7 +706,8 @@
       </div>
       <div class="row spot">
         <div class="time">15:00</div>
-        <div class="what"><p class="title">오이시 공원 <span class="st maybe">후보</span> <a class="map" href="https://www.google.com/maps/search/?api=1&amp;query=%E5%A4%A7%E7%9F%B3%E5%85%AC%E5%9C%92%20%E5%AF%8C%E5%A3%AB%E6%B2%B3%E5%8F%A3%E6%B9%96%E7%94%BA" target="_blank" rel="noopener">지도</a></p><p class="desc">평지라 유모차 OK · 호수 너머 후지산</p></div>
+        <div class="what"><p class="title">오이시 공원 <span class="st maybe">후보</span> <a class="map" href="https://www.google.com/maps/search/?api=1&amp;query=%E5%A4%A7%E7%9F%B3%E5%85%AC%E5%9C%92%20%E5%AF%8C%E5%A3%AB%E6%B2%B3%E5%8F%A3%E6%B9%96%E7%94%BA" target="_blank" rel="noopener">지도</a></p><p class="desc">평지라 유모차 OK · 호수 너머 후지산</p>
+          <div class="meta"><span class="badge alt"><span class="ic">🚡</span><span><b>12/26이 흐림 예보면</b> 오이시 공원 대신 <b>로프웨이</b>를 오늘 <span class="note">— 역에서 차 3분 · 마지막 상행 16:20 · <a href="#plan-b">B안</a></span></span></span></div></div>
       </div>
       <div class="row">
         <div class="time">15:51</div>
@@ -651,23 +729,45 @@
   <div class="day fuji">
     <div class="day-head">
       <div class="daynum">D3</div>
-      <div><h2>후지산 데이 (렌터카)<span class="date">12/26 (토)<span class="wx" data-date="2026-12-26" data-loc="kawaguchiko"></span> <a class="map route" href="https://www.google.com/maps/dir/?api=1&amp;origin=%E5%B1%B1%E6%A2%A8%E7%9C%8C%E5%8D%97%E9%83%BD%E7%95%99%E9%83%A1%E5%AF%8C%E5%A3%AB%E6%B2%B3%E5%8F%A3%E6%B9%96%E7%94%BA%E5%B0%8F%E7%AB%8B1687-2&amp;destination=%E5%B1%B1%E6%A2%A8%E7%9C%8C%E5%8D%97%E9%83%BD%E7%95%99%E9%83%A1%E5%AF%8C%E5%A3%AB%E6%B2%B3%E5%8F%A3%E6%B9%96%E7%94%BA%E5%B0%8F%E7%AB%8B1687-2&amp;travelmode=driving&amp;waypoints=%E5%BF%8D%E9%87%8E%E5%85%AB%E6%B5%B7%7C%E6%96%B0%E5%80%89%E5%B1%B1%E6%B5%85%E9%96%93%E5%85%AC%E5%9C%92%7C%E5%AF%8C%E5%A3%AB%E7%9C%BA%E6%9C%9B%E3%81%AE%E6%B9%AF%E3%82%86%E3%82%89%E3%82%8A" target="_blank" rel="noopener">하루 드라이브 경로</a></span></h2></div>
+      <div><h2>후지산 데이 (렌터카)<span class="date">12/26 (토)<span class="wx" data-date="2026-12-26" data-loc="kawaguchiko"></span> <a class="map route" href="https://www.google.com/maps/dir/?api=1&amp;origin=%E5%B1%B1%E6%A2%A8%E7%9C%8C%E5%8D%97%E9%83%BD%E7%95%99%E9%83%A1%E5%AF%8C%E5%A3%AB%E6%B2%B3%E5%8F%A3%E6%B9%96%E7%94%BA%E5%B0%8F%E7%AB%8B1687-2&amp;destination=%E5%B1%B1%E6%A2%A8%E7%9C%8C%E5%8D%97%E9%83%BD%E7%95%99%E9%83%A1%E5%AF%8C%E5%A3%AB%E6%B2%B3%E5%8F%A3%E6%B9%96%E7%94%BA%E5%B0%8F%E7%AB%8B1687-2&amp;travelmode=driving&amp;waypoints=%E5%BF%8D%E9%87%8E%E5%85%AB%E6%B5%B7%7C%E6%96%B0%E5%80%89%E5%B1%B1%E6%B5%85%E9%96%93%E5%85%AC%E5%9C%92%7C%E5%AF%8C%E5%A3%AB%E5%B1%B1%E3%83%91%E3%83%8E%E3%83%A9%E3%83%9E%E3%83%AD%E3%83%BC%E3%83%97%E3%82%A6%E3%82%A7%E3%82%A4" target="_blank" rel="noopener">하루 드라이브 경로</a></span></h2></div>
       <span class="tag">아침이 가장 맑음 ⭐</span>
     </div>
     <div class="card">
       <div class="row spot">
         <div class="time">일출</div>
-        <div class="what"><p class="title">숙소 옥상에서 아침 후지산</p><p class="desc">겨울엔 아침 공기가 가장 맑아 후지산이 선명</p></div>
+        <div class="what"><p class="title">숙소 옥상에서 아침 후지산</p><p class="desc">겨울엔 아침 공기가 가장 맑아 후지산이 선명 · 해 뜨는 시각 6시 50분쯤</p>
+          <div class="meta"><span class="badge warn"><span class="ic">🌦️</span><span><b>07:00 오늘 코스 정하기</b> — 후지산이 보이면 아래 그대로(A안), 구름이면 <a href="#plan-b">B안</a>, 비·눈이면 <a href="#plan-c">C안</a> <span class="note">· <a href="https://www.mtfujiropeway.jp/" target="_blank" rel="noopener">로프웨이 라이브 카메라</a></span></span></span></div>
+        </div>
       </div>
       <div class="row spot">
-        <div class="time">오전</div>
-        <div class="what"><p class="title">오시노핫카이 <span class="st maybe">후보</span> <a class="map" href="https://www.google.com/maps/search/?api=1&amp;query=%E5%BF%8D%E9%87%8E%E5%85%AB%E6%B5%B7" target="_blank" rel="noopener">지도</a></p><p class="desc">맑은 샘 연못 마을 · 숙소에서 차로 이동</p></div>
+        <div class="time">08:00</div>
+        <div class="what"><p class="title">오시노핫카이 <span class="st check">가기</span> <a class="map" href="https://www.google.com/maps/search/?api=1&amp;query=%E5%BF%8D%E9%87%8E%E5%85%AB%E6%B5%B7" target="_blank" rel="noopener">지도</a> <a class="map route" href="https://www.google.com/maps/dir/?api=1&amp;origin=%E5%B1%B1%E6%A2%A8%E7%9C%8C%E5%8D%97%E9%83%BD%E7%95%99%E9%83%A1%E5%AF%8C%E5%A3%AB%E6%B2%B3%E5%8F%A3%E6%B9%96%E7%94%BA%E5%B0%8F%E7%AB%8B1687-2&amp;destination=%E5%BF%8D%E9%87%8E%E5%85%AB%E6%B5%B7&amp;travelmode=driving" target="_blank" rel="noopener">숙소→</a></p><p class="desc">후지산 눈 녹은 물이 땅속을 거쳐 솟는 맑은 연못 8개 · 숙소에서 차 25분 · 산책은 무료 <span class="note">(底抜池만 어른 300엔, 9~17시)</span></p>
+          <div class="meta"><span class="badge info"><span class="ic">⏰</span><span><b>9시 전 도착</b> — 낮엔 단체 관광객으로 붐비고 주변 유료 주차장이 금방 참</span></span>
+            <span class="badge baby"><span class="ic">🍼</span><span>기저귀는 湧池 옆·관광안내소 화장실 · 수유는 차로 5분 <b>森の中の水族館</b> (수유실, 9시 개관)</span></span></div>
+        </div>
       </div>
       <div class="row spot">
-        <div class="time">오후</div>
-        <div class="what"><p class="title">아라쿠라야마 츄레이토 탑 <span class="st maybe">후보</span> <a class="map" href="https://www.google.com/maps/search/?api=1&amp;query=%E6%96%B0%E5%80%89%E5%B1%B1%E6%B5%85%E9%96%93%E5%85%AC%E5%9C%92%20%E5%BF%A0%E9%9C%8A%E5%A1%94" target="_blank" rel="noopener">지도</a></p><p class="desc">오층탑 + 후지산 대표 풍경</p>
+        <div class="time">09:45</div>
+        <div class="what"><p class="title">아라쿠라야마 츄레이토 탑 <span class="st maybe">맑으면</span> <a class="map" href="https://www.google.com/maps/search/?api=1&amp;query=%E6%96%B0%E5%80%89%E5%B1%B1%E6%B5%85%E9%96%93%E5%85%AC%E5%9C%92%20%E5%BF%A0%E9%9C%8A%E5%A1%94" target="_blank" rel="noopener">지도</a></p><p class="desc">오층탑 + 후지산 대표 풍경 · 오시노핫카이에서 차 20분</p>
           <div class="meta"><span class="badge baby"><span class="ic">👶</span><span><b>계단 약 400개</b> → 유모차 말고 <b>아기띠 필수</b></span></span></div>
         </div>
+      </div>
+      <div class="row spot">
+        <div class="time">11:00</div>
+        <div class="what"><p class="title">富士山パノラマロープウェイ (가와구치코 로프웨이) <span class="st maybe">맑으면</span> <a class="map" href="https://www.google.com/maps/search/?api=1&amp;query=%E5%AF%8C%E5%A3%AB%E5%B1%B1%E3%83%91%E3%83%8E%E3%83%A9%E3%83%9E%E3%83%AD%E3%83%BC%E3%83%97%E3%82%A6%E3%82%A7%E3%82%A4" target="_blank" rel="noopener">지도</a></p><p class="desc">3분 만에 해발 1,075m 전망대 → 후지산과 가와구치코가 한눈에 · 츄레이토에서 차 10분 · 숙소에서 5분 <span class="note">(옛 이름 カチカチ山ロープウェイ)</span></p>
+          <div class="meta"><span class="badge info"><span class="ic">🎫</span><span><b>왕복 어른 1,200엔</b> · 미취학 아이는 어른 1명당 1명 무료 · 예약 없이 줄 서기 (5~10분 간격) · 카드·교통카드 OK <span class="note">(2026-11-01 요금, 공식)</span></span></span>
+            <span class="badge warn"><span class="ic">⏱️</span><span>12~2월 <b>마지막 상행 16:20 · 하행 16:40</b> · 강풍·천둥이면 운휴 <span class="note">— <a href="#plan-d">D안</a></span></span></span>
+            <span class="badge baby"><span class="ic">👶</span><span>유모차도 탈 수 있지만 <b>역 계단 64단(아래)·19단(위)</b> → 아기띠가 편함 · 기저귀는 <b>전망대 화장실</b> <span class="note">(공식)</span></span></span>
+            <span class="badge alt"><span class="ic">🅿️</span><span>전용 주차장이 작음 → <b>호숫가 현영 무료 주차장</b>(약 300대)</span></span></div>
+        </div>
+      </div>
+      <div class="row">
+        <div class="time">12:15</div>
+        <div class="what"><p class="title">점심 · 호토 <span class="st maybe">후보</span> <a class="map" href="https://www.google.com/maps/search/?api=1&amp;query=%E3%81%BB%E3%81%86%E3%81%A8%E3%81%86%20%E6%B2%B3%E5%8F%A3%E6%B9%96%E9%A7%85" target="_blank" rel="noopener">호토 식당</a></p><p class="desc">가와구치코역·호숫가 근처에 호토 가게가 여럿</p></div>
+      </div>
+      <div class="row stay">
+        <div class="time">13:30</div>
+        <div class="what"><p class="title">숙소에서 아기 낮잠 · 쉬기</p><p class="desc">숙소까지 차 5분 · 유라리 가기 전에 충전</p></div>
       </div>
       <div class="row spot">
         <div class="time">16:00</div>
@@ -833,6 +933,7 @@
         <li><b>오시노핫카이</b> — 湧池 옆 화장실 · 관광안내소 화장실에 기저귀대<br><span class="ch no">수유실 없음</span></li>
         <li><b>森の中の水族館</b> — 오시노핫카이에서 차로 3분쯤 · 9:00~17:00, 화요일 휴관(토요일은 영업) <a class="map" href="https://www.google.com/maps/search/?api=1&amp;query=%E6%A3%AE%E3%81%AE%E4%B8%AD%E3%81%AE%E6%B0%B4%E6%97%8F%E9%A4%A8%20%E5%BF%8D%E9%87%8E" target="_blank" rel="noopener">지도</a><br><span class="ch">수유실</span><span class="ch">기저귀</span><span class="ch weak">후기 정보</span></li>
         <li><b>아라쿠라야마 센겐 공원</b> — 공원엔 수유실 없음, 下吉田역 개찰구 밖 화장실에 기저귀 시트 → 수유는 차 안에서<br><span class="ch no">수유실 없음</span></li>
+        <li><b>로프웨이 전망대</b> — 기저귀·수유는 전망대 화장실을 쓰라는 공식 안내 → 수유는 차 안이 편함 <a class="map" href="https://www.google.com/maps/search/?api=1&amp;query=%E5%AF%8C%E5%A3%AB%E5%B1%B1%E3%83%91%E3%83%8E%E3%83%A9%E3%83%9E%E3%83%AD%E3%83%BC%E3%83%97%E3%82%A6%E3%82%A7%E3%82%A4" target="_blank" rel="noopener">지도</a><br><span class="ch">기저귀</span><span class="ch no">수유실 없음</span><span class="ch weak">공식 FAQ</span></li>
         <li><b>유라리</b> — 여탕 탈의실에 간이 베이비베드·아기 욕조(공식), 1층 여자화장실에 기저귀대(후기). 기저귀 찬 아기는 탕에 못 들어감 <a class="map" href="https://www.google.com/maps/search/?api=1&amp;query=%E5%AF%8C%E5%A3%AB%E7%9C%BA%E6%9C%9B%E3%81%AE%E6%B9%AF%E3%82%86%E3%82%89%E3%82%8A" target="_blank" rel="noopener">지도</a><br><span class="ch">베이비베드</span><span class="ch">아기 욕조</span><span class="ch weak">수유실 미확인</span></li>
         <li><b>道の駅なるさわ</b> — 유라리 바로 옆, 화장실에 기저귀 시트 <a class="map" href="https://www.google.com/maps/search/?api=1&amp;query=%E9%81%93%E3%81%AE%E9%A7%85%E3%81%AA%E3%82%8B%E3%81%95%E3%82%8F" target="_blank" rel="noopener">지도</a></li>
       </ul>
@@ -1051,7 +1152,7 @@
       </ul>
     </li>
 
-    <li><b>국제운전면허증</b> <span class="when">출발 전</span><br>운전할 사람 모두 · 면허시험장·경찰서 당일 발급.</li>
+    <li><b>국제운전면허증</b> <span class="when">출발 전</span><br>운전할 사람 모두 · 면허시험장 또는 경찰서 민원실 · 경찰서는 당일 발급되는지 전화로 먼저 확인.</li>
 
     <li><b>Visit Japan Web 등록</b> <span class="when">출발 전</span><br>어른 3명 + 아기(동반 가족) · 입국·세관 QR.</li>
 
@@ -1059,7 +1160,7 @@
       <ul class="subcheck">
         <li>12/24 공항 → 힐튼 교통 (리무진버스 / 스카이라이너)</li>
         <li>12/24 기념일 저녁 식당</li>
-        <li>12/26 관광 코스 · 12/27 오후 도쿄 일정</li>
+        <li>12/27 오후 도쿄 일정 <span class="k">(12/26은 날씨 보고 A~D안)</span></li>
       </ul>
     </li>
   </ul>
@@ -1081,7 +1182,7 @@
     <a href="https://www.jreast.co.jp/baby/shisetsu/">JR 베이비 휴게실</a> ·
     <a href="https://www.marunouchi.com/information/baby/">마루노우치 베이비룸</a> ·
     <a href="https://maps.gsi.go.jp/development/ichiran.html">지도: 地理院タイル</a>
-    <br>시간·영업시간·가격은 예약 및 방문 전 각 시설에 최종 확인하세요. · 작성 2026-12-13 · 12/15 여행 지도·수유실·할인 추가, 크리스마스 테마 기본, 12/27 숙소 마루노우치 호텔로 변경, 캘린더 파일 추가
+    <br>시간·영업시간·가격은 예약 및 방문 전 각 시설에 최종 확인하세요. · 작성 2026-12-13 · 12/15 여행 지도·수유실·할인 추가, 크리스마스 테마 기본, 12/27 숙소 마루노우치 호텔로 변경, 캘린더 파일 추가, 로프웨이·날씨별 변경안 추가
     <p class="xmas-only" style="margin:14px 0 0;font-size:14px;color:var(--red);font-weight:700">🎄 Merry Christmas · 즐거운 여행 되세요</p>
   </footer>
 
@@ -1182,6 +1283,75 @@
       : '아직 예보가 없어 평년값을 보여줘요 · 출발 약 2주 전부터 예보가 자동으로 채워집니다.';
   });
 
+  // ---- 날씨별 변경안: 시간별 예보로 추천 고르기 ----
+  (function () {
+    var box = document.getElementById('wxauto'); if (!box) return;
+    var l = LOC.kawaguchiko;
+    var url = 'https://api.open-meteo.com/v1/forecast?latitude=' + l.lat + '&longitude=' + l.lon +
+      '&hourly=cloud_cover_low,cloud_cover_mid,precipitation_probability,snowfall,wind_gusts_10m' +
+      '&wind_speed_unit=ms&timezone=Asia%2FTokyo&forecast_days=16';
+    var SLOT = [
+      { d: '2026-12-25', h: [13, 16], k: '12/25 오후 · 도착 후' },
+      { d: '2026-12-26', h: [7, 12], k: '12/26 오전 · 후지산 데이' },
+      { d: '2026-12-26', h: [13, 17], k: '12/26 오후 · 유라리' },
+      { d: '2026-12-27', h: [5, 9], k: '12/27 아침 · 열차 타는 날', am: true }
+    ];
+    var PL = {
+      A: ['☀️ 맑음 → A안 (기본)', '#1F7A4D', '#plan-a'],
+      AB: ['⛅ 반반 → 아침 라이브 카메라 보고', '#B8892F', '#plan-b'],
+      B: ['☁️ 흐림 → B안', '#2B5DA8', '#plan-b'],
+      C: ['🌧️ 비 → C안', '#7A4FA0', '#plan-c'],
+      S: ['🌨️ 눈 → C안', '#7A4FA0', '#plan-c'],
+      E: ['🧊 눈 → 일찍 출발 (E안)', '#C23B33', '#plan-e'],
+      OK: ['🙂 눈 예보 없음 → 그대로', '#1F7A4D', '#plan-e']
+    };
+    var GUST = 15;
+    fetch(url).then(function (r) { if (!r.ok) throw new Error(r.status); return r.json(); }).then(function (j) {
+      var H = j.hourly;
+      var res = SLOT.map(function (s) {
+        var c = [], pop = 0, snow = 0, gust = 0;
+        for (var i = 0; i < H.time.length; i++) {
+          var t = H.time[i];
+          if (t.slice(0, 10) !== s.d) continue;
+          var hr = +t.slice(11, 13);
+          if (hr < s.h[0] || hr > s.h[1]) continue;
+          if (H.cloud_cover_low[i] != null) c.push(Math.max(H.cloud_cover_low[i], H.cloud_cover_mid[i] || 0));
+          pop = Math.max(pop, H.precipitation_probability[i] || 0);
+          snow += H.snowfall[i] || 0;
+          gust = Math.max(gust, H.wind_gusts_10m[i] || 0);
+        }
+        if (!c.length) return null;
+        var cloud = Math.round(c.reduce(function (a, b) { return a + b; }, 0) / c.length);
+        var code;
+        if (s.am) code = snow > 0 ? 'E' : 'OK';
+        else if (pop >= 60) code = snow > 0.2 ? 'S' : 'C';
+        else if (cloud >= 70) code = 'B';
+        else if (cloud >= 40) code = 'AB';
+        else code = 'A';
+        return { code: code, cloud: cloud, pop: pop, snow: snow, gust: gust };
+      });
+      box.innerHTML = SLOT.map(function (s, i) {
+        var r = res[i];
+        if (!r) return '<div class="wa"><p class="k">' + s.k + '</p><p class="r">예보 아직 없음</p><p class="m">출발 2주 전쯤부터 채워져요</p></div>';
+        var p = PL[r.code], windy = !s.am && r.gust >= GUST;
+        return '<div class="wa" style="--c:' + p[1] + '"><p class="k">' + s.k + '</p><p class="r">' + p[0] + '</p>' +
+          '<p class="m">구름 ' + r.cloud + '% · 비/눈 ' + r.pop + '%' + (r.snow > 0 ? ' · 눈 ' + r.snow.toFixed(1) + 'cm' : '') +
+          (windy ? ' · 💨 돌풍 ' + Math.round(r.gust) + 'm/s' : '') + '</p>' +
+          '<a href="' + p[2] + '">변경안 보기</a>' + (windy ? ' · <a href="#plan-d">로프웨이 운휴 대비</a>' : '') + '</div>';
+      }).join('');
+      if (res[0] && res[1] && res[0].code === 'A' && /^(B|C|S)$/.test(res[1].code)) {
+        document.getElementById('wxswap').innerHTML = '<div class="swap">👉 <b>12/25 오후가 12/26 오전보다 맑아요</b> → 로프웨이를 12/25 오후로 당기기 (14:30 로프웨이 → 15:51 처남 픽업) · <a href="#plan-b">B안</a></div>';
+      }
+      var now = new Date();
+      document.getElementById('wxautonote').textContent = '가와구치코 시간별 예보(Open-Meteo)로 자동 판단 · ' +
+        now.toLocaleString('ko-KR', { month: 'numeric', day: 'numeric', hour: '2-digit', minute: '2-digit' }) + ' 기준 · ' +
+        '낮·중간 구름 40% 미만 맑음, 70% 이상 흐림, 비·눈 확률 60% 이상 비 — 대략적인 기준이라 참고만 · ' +
+        '돌풍 ' + GUST + 'm/s 표시는 로프웨이 공식 운휴 기준이 아님 · 1주일 넘게 남은 예보는 자주 바뀌니 전날 밤에 다시 보기';
+    }).catch(function () {
+      box.innerHTML = '<p class="wxnote" style="margin:0">예보를 불러오지 못했어요 · 아래 변경안을 보고 당일 아침 라이브 카메라로 정하기</p>';
+    });
+  })();
+
   // ---- D-day ----
   (function () {
     var el = document.getElementById('dday'); if (!el) return;
@@ -1213,8 +1383,9 @@
       forest: { n: '맥스밸류 · 포레스트몰', p: [35.49110, 138.74311], z: 'fuji', q: 'マックスバリュ 富士河口湖店', v: [[2, '장보기 · 7:00~23:30 · 옆에 산드럭']] },
       oishi: { n: '오이시 공원', p: [35.52329, 138.74654], z: 'fuji', q: '大石公園 富士河口湖町', v: [[2, '15:00 · 호수 너머 후지산']] },
       miya: { n: 'MIYA HOUSE', p: [35.506287, 138.753922], z: 'fuji', q: '山梨県南都留郡富士河口湖町小立1687-2', v: [[2, '16:00 체크인'], [3, '일출 · 옥상 테라스'], [4, '07:30 체크아웃']] },
-      oshino: { n: '오시노핫카이', p: [35.46024, 138.83270], z: 'fuji', q: '忍野八海', v: [[3, '오전 · 맑은 샘 연못 마을']] },
-      chureito: { n: '아라쿠라야마 센겐 공원', p: [35.50049, 138.80082], z: 'fuji', q: '新倉山浅間公園 忠霊塔', v: [[3, '오후 · 오층탑 + 후지산']] },
+      oshino: { n: '오시노핫카이', p: [35.46024, 138.83270], z: 'fuji', q: '忍野八海', v: [[3, '08:00 출발 · 9시 전 도착']] },
+      chureito: { n: '아라쿠라야마 센겐 공원', p: [35.50049, 138.80082], z: 'fuji', q: '新倉山浅間公園 忠霊塔', v: [[3, '09:45 · 맑으면 · 오층탑 + 후지산']] },
+      ropeway: { n: '富士山パノラマロープウェイ', p: [35.50396, 138.77206], z: 'fuji', q: '富士山パノラマロープウェイ', v: [[3, '11:00 · 맑으면 · 마지막 상행 16:20']] },
       yurari: { n: '유라리 온천', p: [35.47636, 138.69141], z: 'fuji', q: '富士眺望の湯ゆらり', v: [[3, '16:00 · 노을 노천탕']] },
       otsuki: { n: '오쓰키역', p: [35.61285, 138.94308], z: 'fuji', q: '大月駅', v: [[4, '10:24 특급 갈아타기']] },
       tokyo: { n: '도쿄역', p: [35.68084, 139.76448], z: 'tokyo', q: '東京駅', v: [[4, '12시쯤 도착'], [5, '07:31 N\'EX 5호']] },
@@ -1225,7 +1396,7 @@
     var R = {
       1: [['nrt'], ['hilton', 1], ['southern']],
       2: [['hilton'], ['shinjuku'], ['kwg', 1], ['toyota'], ['forest'], ['oishi'], ['kwg'], ['miya']],
-      3: [['miya'], ['oshino'], ['chureito'], ['yurari'], ['miya']],
+      3: [['miya'], ['oshino'], ['chureito'], ['ropeway'], ['miya'], ['yurari'], ['miya']],
       4: [['miya'], ['toyota'], ['kwg'], ['otsuki', 1], ['shinjuku', 1], ['tokyo', 1], ['maruhotel'], ['maru']],
       5: [['maruhotel'], ['tokyo'], ['nrt', 1]]
     };
@@ -1251,6 +1422,12 @@
         ['세븐일레븐', [35.50589, 138.74528], '차 3분', '35.50589,138.74528'],
         ['마츠모토키요시 富士河口湖店', [35.49499, 138.76383], '차 5분 · 9~20시', 'マツモトキヨシ 富士河口湖店'],
         ['돈키호테 河口湖インター店', [35.481445, 138.778778], '차 11분 · 8시~새벽 1시 · 외국인 쿠폰', 'ドン・キホーテ 河口湖インター店']
+      ] },
+      rain: { c: '#5B6B7A', i: '☔', a: [
+        ['森の中の水族館', [35.45561, 138.82398], '실내 · 수유실 · 어른 420엔 · 9~17시 · 화 휴관', '森の中の水族館 忍野'],
+        ['富士山世界遺産センター', [35.48587, 138.77066], '무료 · 12~2월 9:00~16:30 · 숙소에서 차 10분', '山梨県立富士山世界遺産センター'],
+        ['포레스트몰', [35.4915, 138.7437], '장보기 · 베이비룸 · 맥스밸류·산드럭', 'フォレストモール富士河口湖'],
+        ['오이시 공원 (강풍 때)', [35.52329, 138.74654], '로프웨이 운휴 때 대신 · 평지 · 호수 너머 후지산', '大石公園 富士河口湖町']
       ] },
       med: { c: '#7A4FA0', i: '🏥', a: [
         ['富士・東部 소아 초기구급센터', [35.492752, 138.793747], '0555-24-9977 · 12/25 20~24시 · 12/26 15~24시 · 12/27 9~24시', '富士吉田市緑ケ丘2-7-21'],

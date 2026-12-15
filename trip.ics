@@ -124,8 +124,10 @@ DTEND:20261223T111500Z
 SUMMARY:🧳 [도쿄여행] 출발 전날 챙기기
 DESCRIPTION:여권 4개 · 국제운전면허증 · Visit Japan Web QR 캡
  처.\n내일 12:40 출발 → 인천 T1에 10:40까지.\n분유 · 보온
- 병 · 기저귀 · 아기 상비약.\n\n일정표: https://kdk2121.github
- .io/tokyo-family-trip/
+ 병 · 기저귀 · 아기 상비약 · 아기 우비·유모차 레인커
+ 버.\n일정표 '날씨별 변경안'에서 12/25 오후·12/26 추천 확
+ 인 (12/26 흐림이면 로프웨이를 12/25로).\n\n일정표: https://k
+ dk2121.github.io/tokyo-family-trip/
 URL:https://kdk2121.github.io/tokyo-family-trip/
 BEGIN:VALARM
 ACTION:DISPLAY
@@ -203,8 +205,10 @@ DTSTART:20261225T044500Z
 DTEND:20261225T051500Z
 SUMMARY:🚗 렌터카 수령 (가와구치코)
 DESCRIPTION:아기 카시트 · 겨울 타이어 확인 · 국제면허 + 
- 한국 면허 + 여권.\n반납은 12/27 08:00.\n\n일정표: https://kdk2
- 121.github.io/tokyo-family-trip/
+ 한국 면허 + 여권.\n반납은 12/27 08:00.\n12/26이 흐림 예보면
+  오늘 오후 로프웨이 (역에서 차 3분 · 마지막 상행 16:20)
+  → 일정표 '날씨별 변경안' B안.\n\n일정표: https://kdk2121.g
+ ithub.io/tokyo-family-trip/
 URL:https://kdk2121.github.io/tokyo-family-trip/
 LOCATION:トヨタレンタカー 富士河口湖店
 END:VEVENT
@@ -236,6 +240,64 @@ DESCRIPTION:열쇠함 셀프 체크인 · 무료 주차 2대.\n사우나
  ub.io/tokyo-family-trip/
 URL:https://kdk2121.github.io/tokyo-family-trip/
 LOCATION:山梨県南都留郡富士河口湖町小立1687-2
+END:VEVENT
+BEGIN:VEVENT
+UID:tokyo2026-wx-check@kdk2121.github.io
+DTSTAMP:20261215T120000Z
+DTSTART:20261225T113000Z
+DTEND:20261225T114000Z
+SUMMARY:🌦️ 내일(12/26) 예보 보고 코스 고르기
+DESCRIPTION:일정표 '날씨별 변경안' 위쪽 자동 추천 확인.\n
+ 맑음 A안 · 흐림 B안 · 비·눈 C안 · 강풍 D안.\n12/27 아침 
+ 눈 예보면 E안 (출발 07:15로 당기기\, 26일 저녁 렌터카 반
+ 납도 검토).\n\n일정표: https://kdk2121.github.io/tokyo-family-trip/
+URL:https://kdk2121.github.io/tokyo-family-trip/
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:🌦️ 내일(12/26) 예보 보고 코스 고르기
+TRIGGER:PT0S
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:tokyo2026-oshino@kdk2121.github.io
+DTSTAMP:20261215T120000Z
+DTSTART:20261225T230000Z
+DTEND:20261226T003000Z
+SUMMARY:🚗 오시노핫카이 (9시 전 도착)
+DESCRIPTION:07:00 로프웨이 공식 사이트 라이브 카메라로 후
+ 지산 보이는지 확인 → 코스 확정.\n숙소에서 차 25분 · 
+ 산책 무료 (底抜池만 300엔).\n수유는 차로 5분 森の中の
+ 水族館 (수유실\, 9시 개관).\n맑으면 09:45 츄레이토 탑 (
+ 계단 약 400개 → 아기띠).\n\n일정표: https://kdk2121.github.io/
+ tokyo-family-trip/
+URL:https://kdk2121.github.io/tokyo-family-trip/
+LOCATION:忍野八海
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:🚗 오시노핫카이 (9시 전 도착)
+TRIGGER:-PT60M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:tokyo2026-ropeway@kdk2121.github.io
+DTSTAMP:20261215T120000Z
+DTSTART:20261226T020000Z
+DTEND:20261226T031500Z
+SUMMARY:🚡 富士山パノラマロープウェイ (맑으면)
+DESCRIPTION:왕복 어른 1\,200엔 · 미취학 아이는 어른 1명당 1
+ 명 무료 · 예약 없이 줄 서기.\n12~2월 마지막 상행 16:20 ·
+  하행 16:40 · 강풍·천둥이면 운휴 (0555-72-0363).\n역 계단 6
+ 4단·19단 → 아기띠가 편함 · 기저귀는 전망대 화장실.\n
+ 주차는 호숫가 현영 무료 주차장.\n\n일정표: https://kdk2121
+ .github.io/tokyo-family-trip/
+URL:https://kdk2121.github.io/tokyo-family-trip/
+LOCATION:富士山パノラマロープウェイ 山梨県南都留郡富
+ 士河口湖町浅川1163-1
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:🚡 富士山パノラマロープウェイ (맑으면)
+TRIGGER:-PT15M
+END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:tokyo2026-yurari@kdk2121.github.io
