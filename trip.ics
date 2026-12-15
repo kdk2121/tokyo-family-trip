@@ -13,11 +13,11 @@ DTSTAMP:20261215T120000Z
 DTSTART:20261216T000000Z
 DTEND:20261216T001500Z
 SUMMARY:🚗 [도쿄여행] 렌터카 확정 (마감 12/18)
-DESCRIPTION:12/27 08:00에 반납되는 곳이어야 함 (토요타 富士
- 河口湖店 8~20시 추천).\n9시에 여는 곳(J넷 등)은 27일 아
- 침 반납 불가 → 무료취소 12/18까지.\n7~8인승 · 아기 카
- 시트 · 겨울 타이어.\n\n일정표: https://kdk2121.github.io/tokyo-
- family-trip/
+DESCRIPTION:12/27 08:00에 반납되는 곳이어야 함 (토요타 후지
+ 카와구치코점 8~20시 추천).\n9시에 여는 곳(J넷 등)은 27일
+  아침 반납 불가 → 무료취소 12/18까지.\n7~8인승 · 아기 
+ 카시트 · 겨울 타이어.\n\n일정표: https://kdk2121.github.io/tok
+ yo-family-trip/
 URL:https://kdk2121.github.io/tokyo-family-trip/
 BEGIN:VALARM
 ACTION:DISPLAY
@@ -33,9 +33,9 @@ DTEND:20261217T001500Z
 SUMMARY:🏨 [도쿄여행] 마루노우치 호텔 인원 고치기 (Trip.c
  om)
 DESCRIPTION:2실인데 인원이 '성인 2명'으로만 잡혀 있음 → 
- 실제 인원으로 수정.\n아기 동반 + 아기 침대(ベビーベッ
- ド) 요청.\n결제 통화 확인. 12/18 자동결제 전에.\n\n일정
- 표: https://kdk2121.github.io/tokyo-family-trip/
+ 실제 인원으로 수정.\n아기 동반 + 아기 침대 요청.\n결제
+  통화 확인. 12/18 자동결제 전에.\n\n일정표: https://kdk2121.g
+ ithub.io/tokyo-family-trip/
 URL:https://kdk2121.github.io/tokyo-family-trip/
 BEGIN:VALARM
 ACTION:DISPLAY
@@ -88,13 +88,13 @@ DTSTAMP:20261215T120000Z
 DTSTART:20261219T013000Z
 DTEND:20261219T014500Z
 SUMMARY:🚆 [도쿄여행] 스카이라이너 e티켓 사기 (어른 3)
-DESCRIPTION:京成 공식 e티켓 (한국어): https://www.keisei.co.jp/kei
- sei/tetudou/skyliner/e-ticket/ko/\n편도 나리타공항 → 京成上野
-  · 12/24 · 어른 3 · 2\,310엔씩 (유나는 0세 무료\, 표 없음)
- .\n메일로 오는 교환 QR 캡처 → 당일 T1 역 카운터에서 QR 
- + 여권으로 열차·좌석 받기.\n구매 화면에서 열차를 고
- 르라고 하면 16:59 (입국 여유).\n\n일정표: https://kdk2121.gith
- ub.io/tokyo-family-trip/
+DESCRIPTION:게이세이 공식 e티켓 (한국어): https://www.keisei.co.
+ jp/keisei/tetudou/skyliner/e-ticket/ko/\n편도 나리타공항 → 게이
+ 세이우에노 · 12/24 · 어른 3 · 2\,310엔씩 (유나는 0세 무
+ 료\, 표 없음).\n메일로 오는 교환 QR 캡처 → 당일 T1 역 
+ 카운터에서 QR + 여권으로 열차·좌석 받기.\n구매 화면에
+ 서 열차를 고르라고 하면 16:59 (입국 여유).\n\n일정표: htt
+ ps://kdk2121.github.io/tokyo-family-trip/
 URL:https://kdk2121.github.io/tokyo-family-trip/
 BEGIN:VALARM
 ACTION:DISPLAY
@@ -180,20 +180,21 @@ UID:tokyo2026-skyliner@kdk2121.github.io
 DTSTAMP:20261215T120000Z
 DTSTART:20261224T073900Z
 DTEND:20261224T090900Z
-SUMMARY:🚆 스카이라이너 → 京成上野 → 오에도선 → 都
- 庁前
+SUMMARY:🚆 스카이라이너 → 게이세이우에노 → 오에도선 
+ → 도초마에
 DESCRIPTION:T1 역 스카이라이너 카운터에서 교환 QR + 여권 3
- 개 → 16:39(늦으면 16:59) 열차\, 3명 붙은 자리.\n京成上野 
- 17:24 도착 → 上野御徒町역까지 걸어서 7~10분 → 오에도
- 선 都庁前 방면 9정거장 약 20분.\n都庁前에서 지하 통로
- 로 힐튼 3~5분 · 짐이 버거우면 京成上野에서 택시.\n\n일
- 정표: https://kdk2121.github.io/tokyo-family-trip/
+ 개 → 16:39(늦으면 16:59) 열차\, 3명 붙은 자리.\n게이세이
+ 우에노 17:24 도착 → 우에노오카치마치역까지 걸어서 7~1
+ 0분 → 오에도선 도초마에 방면 9정거장 약 20분.\n도초마
+ 에역 A7 출구에서 힐튼까지 걸어서 약 3분 (셔틀 필요 없
+ 음) · 짐이 버거우면 게이세이우에노에서 택시.\n\n일정
+ 표: https://kdk2121.github.io/tokyo-family-trip/
 URL:https://kdk2121.github.io/tokyo-family-trip/
 LOCATION:成田空港駅 (第1ターミナル)
 BEGIN:VALARM
 ACTION:DISPLAY
-DESCRIPTION:🚆 스카이라이너 → 京成上野 → 오에도선 → 
- 都庁前
+DESCRIPTION:🚆 스카이라이너 → 게이세이우에노 → 오에도
+ 선 → 도초마에
 TRIGGER:-PT20M
 END:VALARM
 END:VEVENT
@@ -204,10 +205,10 @@ DTSTART:20261224T091500Z
 DTEND:20261224T094500Z
 SUMMARY:🏨 힐튼 도쿄 체크인
 DESCRIPTION:37층 라운지 칵테일 17:30~19:30.\n무료 셔틀: 신주
- 쿠역 서쪽 28번 승차장(西口地下広場 9번 출구\, 中央通
- り) ↔ 호텔 정문.\n역 → 호텔 매시 03·23·43분\, 막차 20:4
- 3 / 호텔 → 역 매시 15·35·55분.\n\n일정표: https://kdk2121.git
- hub.io/tokyo-family-trip/
+ 쿠역 서쪽 28번 승차장(서쪽 출구 지하광장 9번 출구\, 주
+ 오도리) ↔ 호텔 정문.\n역 → 호텔 매시 03·23·43분\, 막
+ 차 20:43 / 호텔 → 역 매시 15·35·55분.\n\n일정표: https://kdk
+ 2121.github.io/tokyo-family-trip/
 URL:https://kdk2121.github.io/tokyo-family-trip/
 LOCATION:ヒルトン東京 東京都新宿区西新宿6-6-2
 END:VEVENT
@@ -217,12 +218,13 @@ DTSTAMP:20261215T120000Z
 DTSTART:20261224T224500Z
 DTEND:20261225T004500Z
 SUMMARY:⛩️ 메이지 신궁 (유나엄마·어머님)
-DESCRIPTION:07:00 조식 후 택시로 北参道(きたさんどう)까지 
- 10분 안쪽 · 12월 06:40 개문.\n北参道 → 본전 → 南参道(
- 술통 벽·大鳥居) → 택시로 호텔 09:45까지.\n늦어지면 原
- 宿역 → JR 2정거장 → 신주쿠역 中央西改札에서 10:50 합
- 류.\n10:00 체크아웃 → 신주쿠역 (힐튼 셔틀 10:15 또는 택
- 시).\n\n일정표: https://kdk2121.github.io/tokyo-family-trip/
+DESCRIPTION:07:00 조식 후 택시로 北参道(기타산도)까지 10분 
+ 안쪽 · 12월 06:40 개문.\n기타산도 → 본전 → 미나미산도
+ (술통 벽·큰 도리이) → 택시로 호텔 09:45까지.\n늦어지
+ 면 하라주쿠역 → JR 2정거장 → 신주쿠역 중앙 서쪽 개
+ 찰구에서 10:50 합류.\n10:00 체크아웃 → 신주쿠역 (힐튼 
+ 셔틀 10:15 또는 택시).\n\n일정표: https://kdk2121.github.io/tokyo
+ -family-trip/
 URL:https://kdk2121.github.io/tokyo-family-trip/
 LOCATION:明治神宮 北参道
 BEGIN:VALARM
@@ -258,8 +260,8 @@ SUMMARY:🎫 신주쿠역 JR 표 수령 (12/27 복귀표도!)
 DESCRIPTION:지정석 발매기 → 티켓 수령 → JR-EAST 열차 예약
   → QR 스캔 (승차권·특급권 둘 다).\n12/27 가와구치코→
  신주쿠 표도 여기서 같이 뽑기 (가와구치코역에선 못 뽑
- 음).\n中央西改札 안 베이비 휴게실에서 수유·기저귀.\n\
- n일정표: https://kdk2121.github.io/tokyo-family-trip/
+ 음).\n중앙 서쪽 개찰구 안 베이비 휴게실에서 수유·기
+ 저귀.\n\n일정표: https://kdk2121.github.io/tokyo-family-trip/
 URL:https://kdk2121.github.io/tokyo-family-trip/
 LOCATION:JR新宿駅
 BEGIN:VALARM
@@ -307,10 +309,11 @@ DTEND:20261225T065500Z
 SUMMARY:👋 처남 픽업 · 가와구치코역 (버스 14:35 / 기차 15:
  51)
 DESCRIPTION:버스면 14:35: 나리타 T1 11:05 (T2 11:00 · T3 10:55) → 
- 富士急ハイランド → 富士山駅 → 河口湖駅. 6\,000엔 · 
- 발차오라이넷 예약 · 정체로 늦을 수 있음.\n기차면 15:51
- : 신주쿠 13:30 かいじ27号 → 오쓰키 14:57 후지산뷰특급 13
- 호.\n\n일정표: https://kdk2121.github.io/tokyo-family-trip/
+ 후지큐 하이랜드 → 후지산역 → 가와구치코역. 6\,000엔 
+ · 발차오라이넷 예약 · 정체로 늦을 수 있음.\n기차면 15
+ :51: 신주쿠 13:30 특급 가이지 27호 → 오쓰키 14:57 후지산
+ 뷰특급 13호.\n\n일정표: https://kdk2121.github.io/tokyo-family-trip
+ /
 URL:https://kdk2121.github.io/tokyo-family-trip/
 LOCATION:河口湖駅
 BEGIN:VALARM
@@ -357,10 +360,10 @@ DTEND:20261226T003000Z
 SUMMARY:🚗 오시노핫카이 (9시 전 도착)
 DESCRIPTION:07:00 로프웨이 공식 사이트 라이브 카메라로 후
  지산 보이는지 확인 → 코스 확정.\n숙소에서 차 25분 · 
- 산책 무료 (底抜池만 300엔).\n수유는 차로 5분 森の中の
- 水族館 (수유실\, 9시 개관).\n맑으면 09:45 츄레이토 탑 (
- 계단 약 400개 → 아기띠).\n\n일정표: https://kdk2121.github.io/
- tokyo-family-trip/
+ 산책 무료 (소코누케이케 연못만 300엔).\n수유는 차로 5
+ 분 숲속 수족관 (수유실\, 9시 개관).\n맑으면 09:45 츄레이
+ 토 탑 (계단 약 400개 → 아기띠).\n\n일정표: https://kdk2121.g
+ ithub.io/tokyo-family-trip/
 URL:https://kdk2121.github.io/tokyo-family-trip/
 LOCATION:忍野八海
 BEGIN:VALARM
@@ -374,7 +377,7 @@ UID:tokyo2026-ropeway@kdk2121.github.io
 DTSTAMP:20261215T120000Z
 DTSTART:20261226T020000Z
 DTEND:20261226T031500Z
-SUMMARY:🚡 富士山パノラマロープウェイ (맑으면)
+SUMMARY:🚡 후지산 파노라마 로프웨이 (맑으면)
 DESCRIPTION:왕복 어른 1\,200엔 · 미취학 아이는 어른 1명당 1
  명 무료 · 예약 없이 줄 서기.\n12~2월 마지막 상행 16:20 ·
   하행 16:40 · 강풍·천둥이면 운휴 (0555-72-0363).\n역 계단 6
@@ -386,7 +389,7 @@ LOCATION:富士山パノラマロープウェイ 山梨県南都留郡富
  士河口湖町浅川1163-1
 BEGIN:VALARM
 ACTION:DISPLAY
-DESCRIPTION:🚡 富士山パノラマロープウェイ (맑으면)
+DESCRIPTION:🚡 후지산 파노라마 로프웨이 (맑으면)
 TRIGGER:-PT15M
 END:VALARM
 END:VEVENT
@@ -395,18 +398,20 @@ UID:tokyo2026-wakana@kdk2121.github.io
 DTSTAMP:20261215T120000Z
 DTSTART:20261226T031500Z
 DTEND:20261226T041500Z
-SUMMARY:🍲 점심 · ほうとう天ぷら 和花 (와카나)
+SUMMARY:🍲 점심 · ほうとう天ぷら 和花(호토 텐푸라 와카
+ 나)
 DESCRIPTION:호토 + 바로 튀기는 텐푸라 · 점심 11:30~14:30 · 
  예약 안 받는 순번제.\n줄이 길면 11:30 오픈에 먼저 먹고 
- 로프웨이.\n和花 호토 2\,970엔 · 호토(야채) 1\,540엔 · 텐
- 동 1\,700엔 (2025-08 후기 가격).\n0555-75-0432 · 쉬는 날은 전
- 날 확인.\n\n일정표: https://kdk2121.github.io/tokyo-family-trip/
+ 로프웨이.\n와카나 호토 2\,970엔 · 호토(야채) 1\,540엔 · 
+ 텐동 1\,700엔 (2025-08 후기 가격).\n0555-75-0432 · 쉬는 날은 
+ 전날 확인.\n\n일정표: https://kdk2121.github.io/tokyo-family-trip/
 URL:https://kdk2121.github.io/tokyo-family-trip/
 LOCATION:ほうとう天ぷら和花 山梨県南都留郡富士河口湖
  町船津289-1
 BEGIN:VALARM
 ACTION:DISPLAY
-DESCRIPTION:🍲 점심 · ほうとう天ぷら 和花 (와카나)
+DESCRIPTION:🍲 점심 · ほうとう天ぷら 和花(호토 텐푸라 
+ 와카나)
 TRIGGER:PT0S
 END:VALARM
 END:VEVENT
@@ -528,11 +533,11 @@ DTSTAMP:20261215T120000Z
 DTSTART:20261227T221000Z
 DTEND:20261227T234400Z
 SUMMARY:🚆 호텔 07:10 출발 → N'EX 5호 07:31 → 나리타 T1
-DESCRIPTION:N'EX 승강장은 지하 5층 総武線 승강장 · 유모차
- ·짐 있으니 여유 있게.\n제2터미널에 먼저 서고 종점 成
- 田空港역(T1)에서 내리기 · 진에어 T1 북쪽 윙.\n호텔에서
-  수유·분유 마치고 출발.\n\n일정표: https://kdk2121.github.io/
- tokyo-family-trip/
+DESCRIPTION:N'EX 승강장은 지하 5층 소부선 승강장 · 유모차
+ ·짐 있으니 여유 있게.\n제2터미널에 먼저 서고 종점 나
+ 리타공항역(T1)에서 내리기 · 진에어 T1 북쪽 윙.\n호텔에
+ 서 수유·분유 마치고 출발.\n\n일정표: https://kdk2121.github.
+ io/tokyo-family-trip/
 URL:https://kdk2121.github.io/tokyo-family-trip/
 LOCATION:東京駅
 BEGIN:VALARM
