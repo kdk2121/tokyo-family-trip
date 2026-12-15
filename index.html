@@ -8,8 +8,10 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Zilla+Slab:wght@500;600;700&family=Noto+Sans+KR:wght@400;500;700&display=swap">
+<link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" integrity="sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY=" crossorigin="">
 </head>
 <body>
+<script>try{var t0=localStorage.getItem("tokyo-trip-theme")||"xmas";if(t0!=="auto")document.documentElement.setAttribute("data-theme",t0)}catch(e){document.documentElement.setAttribute("data-theme","xmas")}</script>
 <style>
   :root {
     --snow: #F5F7FA;
@@ -368,11 +370,121 @@
     body { background: #fff; }
     .card, .fact, .checklist li { box-shadow: none; }
   }
+
+  /* ---- Christmas hero ---- */
+  html, body { overflow-x: clip; }
+  html { scroll-padding-top: 16px; }
+  :root { --sky1: #0E1B33; --sky2: #2A4A78; --ridge: #3A5A88; --fuji: #45689A; --fujish: #2F4D78; --lake: #1C3358; --city: #13203A; --forest: #173A3A; --ground: #EEF3F7; --groundsh: #D5E0EA; }
+  :root[data-theme="dark"] { --sky1: #050B16; --sky2: #15294A; --ridge: #22385C; --fuji: #2F4B73; --fujish: #213858; --lake: #0F1F38; --city: #0B1424; --forest: #0E2626; --ground: #C9D3DE; --groundsh: #A9B6C4; }
+  @media (prefers-color-scheme: dark) { :root:not([data-theme="light"]):not([data-theme="xmas"]) { --sky1: #050B16; --sky2: #15294A; --ridge: #22385C; --fuji: #2F4B73; --fujish: #213858; --lake: #0F1F38; --city: #0B1424; --forest: #0E2626; --ground: #C9D3DE; --groundsh: #A9B6C4; } }
+  :root[data-theme="xmas"] { --sky1: #0A261D; --sky2: #1E5A45; --ridge: #2F6E5A; --fuji: #3F6F92; --fujish: #2C5675; --lake: #15434A; --city: #0C241C; --forest: #0E3A2A; --ground: #F4F1EA; --groundsh: #DCD6CA; }
+  header.hero { position: relative; margin: 0 calc(50% - 50vw) 8px; padding: 58px 0 0; border-bottom: 0; color: #FFF8EC; background: linear-gradient(180deg, var(--sky1), var(--sky2)); overflow: hidden; }
+  .hero-in { position: relative; z-index: 2; max-width: 860px; margin: 0 auto; padding: 0 20px; }
+  .hero .eyebrow { color: #F3C969; letter-spacing: .08em; text-transform: none; font-size: 13px; }
+  .hero h1 { color: #FFF8EC; }
+  .hero .subtitle { color: rgba(255,248,236,.84); }
+  .hero .route { color: rgba(255,248,236,.8); }
+  .hero .route b { color: #fff; }
+  .hero .route .arrow { color: #F3C969; }
+  .hero .legend { color: rgba(255,248,236,.8); }
+  .dday { display: inline-block; margin: 14px 0 0; padding: 5px 12px; border-radius: 20px; background: rgba(255,248,236,.14); border: 1px solid rgba(255,248,236,.28); font-weight: 700; font-size: 14px; color: #FFF8EC; }
+  .dday:empty { display: none; }
+  .garland { position: absolute; top: 0; left: 0; width: 100%; height: 48px; z-index: 1; pointer-events: none; }
+  .garland .wire { fill: none; stroke: #0B1A12; stroke-width: 2; opacity: .7; }
+  .garland .cap { fill: #6B7A70; }
+  .bulb { animation: tw 2.6s ease-in-out infinite; }
+  .bulb.r { fill: #E8493E; } .bulb.g { fill: #F4C451; } .bulb.e { fill: #45B873; } .bulb.b { fill: #5B9BEA; }
+  .bulb.k1 { animation-delay: -.65s; } .bulb.k2 { animation-delay: -1.3s; } .bulb.k3 { animation-delay: -1.95s; }
+  @keyframes tw { 0%, 100% { opacity: 1; } 50% { opacity: .35; } }
+  .scene { display: block; width: 100%; height: clamp(170px, 25vw, 300px); margin-top: 22px; }
+  .scene .star { fill: #FFF8EC; } .scene .moon { fill: #FFF1C9; } .scene .halo { fill: #FFF1C9; opacity: .12; }
+  .scene .ridge { fill: var(--ridge); } .scene .fuji { fill: var(--fuji); } .scene .fujish { fill: var(--fujish); }
+  .scene .cap { fill: #F5F8FC; } .scene .capsh { fill: #C8D5E5; }
+  .scene .lake { fill: var(--lake); } .scene .refl { fill: #F5F8FC; opacity: .1; }
+  .scene .city { fill: var(--city); } .scene .win { fill: #F7D27A; }
+  .scene .brick { fill: #A9442F; } .scene .band { fill: #EBDDCB; } .scene .dome { fill: #4D5B66; }
+  .scene .forest { fill: var(--forest); }
+  .scene .house { fill: #34323A; } .scene .roof { fill: #F5F8FC; } .scene .lit { fill: #FFC86B; }
+  .scene .tree { fill: #1F7347; } .scene .tree2 { fill: #175A38; } .scene .trunk { fill: #5A3A22; } .scene .tstar { fill: #F3C969; }
+  .scene .ground { fill: var(--ground); } .scene .groundsh { fill: var(--groundsh); }
+  .scene .train { fill: #F6F6F2; } .scene .tband { fill: #2F3A86; } .scene .tstripe { fill: #C23B33; } .scene .twin { fill: #FFE1A0; }
+  .scene .rail { stroke: #4E5865; stroke-width: 3; }
+  @media (prefers-reduced-motion: reduce) { .bulb { animation: none; } }
+
+  /* ---- Section links ---- */
+  .toc { display: flex; gap: 6px; overflow-x: auto; padding: 2px 0 8px; margin: -18px 0 34px; scrollbar-width: thin; }
+  .toc a { flex: none; font-size: 13px; font-weight: 700; text-decoration: none; color: var(--blue-deep); background: var(--card); border: 1px solid var(--line-tint); border-radius: 20px; padding: 8px 14px; }
+  .toc a:hover, .toc a:focus-visible { border-color: var(--blue); outline: none; }
+
+  /* ---- Christmas touches ---- */
+  :root[data-theme="xmas"] body { background-image: radial-gradient(rgba(31,107,69,.07) 1.4px, transparent 1.6px); background-size: 26px 26px; }
+  :root[data-theme="xmas"] .daynum { position: relative; border-radius: 50%; border: 2px solid var(--gold); box-shadow: inset -6px -6px 0 rgba(0,0,0,.12), var(--shadow); }
+  :root[data-theme="xmas"] .daynum::before { content: ""; position: absolute; top: -7px; left: 50%; width: 13px; height: 7px; transform: translateX(-50%); background: var(--gold); border-radius: 3px 3px 1px 1px; }
+  :root[data-theme="xmas"] .section-title::after { content: ""; flex: 1; height: 6px; margin-left: 6px; border-radius: 3px; background: repeating-linear-gradient(-45deg, var(--red) 0 7px, transparent 7px 14px); opacity: .35; }
+  :root[data-theme="xmas"] .deal::before { content: ""; position: absolute; top: 0; bottom: 0; right: 22px; width: 9px; background: var(--red); opacity: .1; }
+  :root[data-theme="xmas"] .deal::after { content: "🎀"; position: absolute; top: 6px; right: 12px; font-size: 18px; }
+  .xmas-only { display: none; }
+  :root[data-theme="xmas"] .xmas-only { display: block; }
+
+  /* ---- Trip map ---- */
+  .mapctl { display: flex; flex-wrap: wrap; gap: 8px; margin: 0 0 10px; }
+  .seg { display: inline-flex; gap: 3px; padding: 3px; border-radius: 12px; background: var(--card); border: 1px solid var(--line); box-shadow: var(--shadow); flex-wrap: wrap; }
+  .seg button { font: inherit; font-size: 13px; font-weight: 700; color: var(--ink-soft); background: transparent; border: 0; border-radius: 9px; padding: 8px 12px; min-height: 40px; cursor: pointer; }
+  .seg button[aria-pressed="true"] { background: var(--blue); color: #fff; }
+  .seg button:focus-visible, .themes button:focus-visible, .panbtn:focus-visible { outline: 2px solid var(--gold); outline-offset: 2px; }
+  .tmwrap { position: relative; isolation: isolate; border-radius: 14px; overflow: hidden; border: 1px solid var(--line); box-shadow: var(--shadow); }
+  .tripmap { height: clamp(360px, 58vw, 500px); background: var(--card-tint); }
+  .panbtn { position: absolute; left: 10px; bottom: 10px; z-index: 1000; font: inherit; font-size: 13px; font-weight: 700; padding: 9px 12px; border-radius: 10px; border: 1px solid var(--line-tint); background: var(--card); color: var(--ink); box-shadow: var(--shadow); cursor: pointer; }
+  .panbtn[aria-pressed="true"] { background: var(--blue); color: #fff; }
+  .pin, .poi { position: absolute; transform: translate(-50%, -100%); white-space: nowrap; }
+  .pin { padding: 3px 8px; border-radius: 12px; background: var(--c); color: #fff; font: 700 12px/1.3 "Noto Sans KR", sans-serif; border: 2px solid #fff; box-shadow: 0 2px 6px rgba(0,0,0,.35); margin-top: -6px; }
+  .pin::after { content: ""; position: absolute; left: 50%; bottom: -8px; transform: translateX(-50%); border: 5px solid transparent; border-top-color: #fff; }
+  .poi { transform: translate(-50%, -50%); width: 28px; height: 28px; border-radius: 50%; background: #fff; border: 2px solid var(--c); display: grid; place-items: center; font-size: 14px; line-height: 1; box-shadow: 0 1px 4px rgba(0,0,0,.3); }
+  .daykey { display: flex; flex-wrap: wrap; gap: 6px 14px; margin-top: 10px; font-size: 13px; color: var(--ink-soft); }
+  .daykey span::before { content: ""; display: inline-block; width: 10px; height: 10px; border-radius: 50%; margin-right: 6px; background: var(--c); }
+  .tmnote { font-size: 13px; color: var(--ink-faint); margin: 6px 0 0; }
+  .leaflet-popup-content { font: 13px/1.5 "Noto Sans KR", sans-serif; margin: 10px 14px; color: #14213D; }
+  .leaflet-popup-content b { font-size: 14px; }
+  .leaflet-popup-content .pd { display: block; color: #4A5873; }
+  .leaflet-popup-content a { font-weight: 700; }
+
+  /* ---- Nursing rooms ---- */
+  .nurse { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
+  .nday { background: var(--card); border: 1px solid var(--line); border-radius: 14px; box-shadow: var(--shadow); padding: 14px 16px; }
+  .nday.wide { grid-column: 1 / -1; }
+  .nday h3 { font-family: "Zilla Slab", serif; font-size: 17px; margin: 0 0 10px; display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+  .dn { display: inline-grid; place-items: center; height: 24px; border-radius: 12px; background: var(--c); color: #fff; font: 700 12px/1 "Noto Sans KR", sans-serif; padding: 0 9px; }
+  .nday ul { list-style: none; margin: 0; padding: 0; display: grid; gap: 10px; }
+  .nday.wide ul { grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: 18px; }
+  .nday li { font-size: 13.5px; line-height: 1.5; color: var(--ink-soft); }
+  .nday li b { color: var(--ink); }
+  .nday li .map { margin-left: 2px; }
+  .ch { display: inline-block; font-size: 12px; font-weight: 700; padding: 0 7px; border-radius: 9px; margin: 3px 3px 0 0; background: var(--card-tint); color: var(--blue-deep); border: 1px solid var(--line-tint); white-space: nowrap; }
+  .ch.hot { background: var(--amber-soft); color: var(--amber); border-color: var(--amber); }
+  .ch.dad { background: var(--green-soft); color: var(--green); border-color: var(--green); }
+  .ch.no { background: var(--red-soft); color: var(--red); border-color: var(--red); }
+  .ch.weak { background: transparent; color: var(--ink-faint); border-style: dashed; }
+
+  /* ---- Deals ---- */
+  .deals { display: grid; grid-template-columns: repeat(auto-fill, minmax(250px, 1fr)); gap: 12px; }
+  .deal { position: relative; overflow: hidden; background: var(--card); border: 1px solid var(--line); border-radius: 14px; box-shadow: var(--shadow); padding: 16px 18px; display: flex; flex-direction: column; gap: 6px; }
+  .deal.top { grid-column: 1 / -1; }
+  .deal .big { font-family: "Zilla Slab", serif; font-weight: 700; font-size: 32px; line-height: 1; color: var(--red); font-variant-numeric: tabular-nums; }
+  .deal h3 { font-size: 15.5px; margin: 0; padding-right: 30px; }
+  .deal p { font-size: 13.5px; color: var(--ink-soft); margin: 0; }
+  .deal p b { color: var(--ink); }
+  .deal .src { font-size: 12px; color: var(--ink-faint); margin-top: auto; padding-top: 4px; }
+  .steps { display: flex; flex-wrap: wrap; gap: 6px; margin: 6px 0 2px; padding: 0; list-style: none; counter-reset: st; }
+  .steps li { counter-increment: st; font-size: 13px; font-weight: 500; color: var(--ink); background: var(--card-tint); border: 1px solid var(--line-tint); border-radius: 10px; padding: 5px 10px; }
+  .steps li::before { content: counter(st); display: inline-grid; place-items: center; width: 18px; height: 18px; margin-right: 6px; border-radius: 50%; background: var(--red); color: #fff; font-size: 11px; font-weight: 700; }
+  @media (max-width: 600px) { .nurse { grid-template-columns: 1fr; } .nday.wide ul { grid-template-columns: 1fr; } .toc { margin-top: -22px; } }
 </style>
 
 <div class="wrap">
 
-  <header>
+  <header class="hero">
+    <svg class="garland" viewBox="0 0 1200 48" preserveAspectRatio="xMidYMin slice" aria-hidden="true"><path class="wire" d="M0 6 Q150 42 300 6 Q450 42 600 6 Q750 42 900 6 Q1050 42 1200 6"/><g transform="translate(30.0 12.5)"><rect class="cap" x="-3" y="-1" width="6" height="5" rx="1"/><ellipse class="bulb r" cx="0" cy="10" rx="5" ry="7.5"/></g><g transform="translate(78.0 19.9)"><rect class="cap" x="-3" y="-1" width="6" height="5" rx="1"/><ellipse class="bulb g k1" cx="0" cy="10" rx="5" ry="7.5"/></g><g transform="translate(126.0 23.5)"><rect class="cap" x="-3" y="-1" width="6" height="5" rx="1"/><ellipse class="bulb e k2" cx="0" cy="10" rx="5" ry="7.5"/></g><g transform="translate(174.0 23.5)"><rect class="cap" x="-3" y="-1" width="6" height="5" rx="1"/><ellipse class="bulb b k3" cx="0" cy="10" rx="5" ry="7.5"/></g><g transform="translate(222.0 19.9)"><rect class="cap" x="-3" y="-1" width="6" height="5" rx="1"/><ellipse class="bulb r" cx="0" cy="10" rx="5" ry="7.5"/></g><g transform="translate(270.0 12.5)"><rect class="cap" x="-3" y="-1" width="6" height="5" rx="1"/><ellipse class="bulb g k1" cx="0" cy="10" rx="5" ry="7.5"/></g><g transform="translate(330.0 12.5)"><rect class="cap" x="-3" y="-1" width="6" height="5" rx="1"/><ellipse class="bulb e k2" cx="0" cy="10" rx="5" ry="7.5"/></g><g transform="translate(378.0 19.9)"><rect class="cap" x="-3" y="-1" width="6" height="5" rx="1"/><ellipse class="bulb b k3" cx="0" cy="10" rx="5" ry="7.5"/></g><g transform="translate(426.0 23.5)"><rect class="cap" x="-3" y="-1" width="6" height="5" rx="1"/><ellipse class="bulb r" cx="0" cy="10" rx="5" ry="7.5"/></g><g transform="translate(474.0 23.5)"><rect class="cap" x="-3" y="-1" width="6" height="5" rx="1"/><ellipse class="bulb g k1" cx="0" cy="10" rx="5" ry="7.5"/></g><g transform="translate(522.0 19.9)"><rect class="cap" x="-3" y="-1" width="6" height="5" rx="1"/><ellipse class="bulb e k2" cx="0" cy="10" rx="5" ry="7.5"/></g><g transform="translate(570.0 12.5)"><rect class="cap" x="-3" y="-1" width="6" height="5" rx="1"/><ellipse class="bulb b k3" cx="0" cy="10" rx="5" ry="7.5"/></g><g transform="translate(630.0 12.5)"><rect class="cap" x="-3" y="-1" width="6" height="5" rx="1"/><ellipse class="bulb r" cx="0" cy="10" rx="5" ry="7.5"/></g><g transform="translate(678.0 19.9)"><rect class="cap" x="-3" y="-1" width="6" height="5" rx="1"/><ellipse class="bulb g k1" cx="0" cy="10" rx="5" ry="7.5"/></g><g transform="translate(726.0 23.5)"><rect class="cap" x="-3" y="-1" width="6" height="5" rx="1"/><ellipse class="bulb e k2" cx="0" cy="10" rx="5" ry="7.5"/></g><g transform="translate(774.0 23.5)"><rect class="cap" x="-3" y="-1" width="6" height="5" rx="1"/><ellipse class="bulb b k3" cx="0" cy="10" rx="5" ry="7.5"/></g><g transform="translate(822.0 19.9)"><rect class="cap" x="-3" y="-1" width="6" height="5" rx="1"/><ellipse class="bulb r" cx="0" cy="10" rx="5" ry="7.5"/></g><g transform="translate(870.0 12.5)"><rect class="cap" x="-3" y="-1" width="6" height="5" rx="1"/><ellipse class="bulb g k1" cx="0" cy="10" rx="5" ry="7.5"/></g><g transform="translate(930.0 12.5)"><rect class="cap" x="-3" y="-1" width="6" height="5" rx="1"/><ellipse class="bulb e k2" cx="0" cy="10" rx="5" ry="7.5"/></g><g transform="translate(978.0 19.9)"><rect class="cap" x="-3" y="-1" width="6" height="5" rx="1"/><ellipse class="bulb b k3" cx="0" cy="10" rx="5" ry="7.5"/></g><g transform="translate(1026.0 23.5)"><rect class="cap" x="-3" y="-1" width="6" height="5" rx="1"/><ellipse class="bulb r" cx="0" cy="10" rx="5" ry="7.5"/></g><g transform="translate(1074.0 23.5)"><rect class="cap" x="-3" y="-1" width="6" height="5" rx="1"/><ellipse class="bulb g k1" cx="0" cy="10" rx="5" ry="7.5"/></g><g transform="translate(1122.0 19.9)"><rect class="cap" x="-3" y="-1" width="6" height="5" rx="1"/><ellipse class="bulb e k2" cx="0" cy="10" rx="5" ry="7.5"/></g><g transform="translate(1170.0 12.5)"><rect class="cap" x="-3" y="-1" width="6" height="5" rx="1"/><ellipse class="bulb b k3" cx="0" cy="10" rx="5" ry="7.5"/></g></svg>
+    <div class="hero-in">
     <p class="eyebrow">크리스마스 가족 여행 · 신주쿠 1박 + 후지산 2박 + 니혼바시 1박</p>
     <h1>도쿄·후지산, 아기와 함께</h1>
     <p class="subtitle">어른 3명 + 10개월 아기 · 후지산에서 처남 합류 · 4박 5일</p>
@@ -385,6 +497,7 @@
       <span class="arrow">→</span>
       <span><b>ICN</b> 13:50</span>
     </div>
+    <p class="dday" id="dday"></p>
     <div class="legend">
       <span class="st ok">예약 완료</span>
       <span class="st check">확인 필요</span>
@@ -397,6 +510,43 @@
       <button type="button" data-set="dark">🌙 다크</button>
       <button type="button" data-set="xmas">🎄 크리스마스</button>
     </div>
+    </div>
+    <svg class="scene" viewBox="0 0 1200 320" preserveAspectRatio="xMidYMax slice" aria-hidden="true">
+  <circle class="star" cx="60" cy="30" r="1.2"/><circle class="star" cx="180" cy="70" r="1.2"/><circle class="star" cx="260" cy="22" r="2.2"/><circle class="star" cx="420" cy="48" r="1.2"/><circle class="star" cx="500" cy="18" r="2.2"/><circle class="star" cx="720" cy="30" r="1.2"/><circle class="star" cx="800" cy="64" r="2.2"/><circle class="star" cx="930" cy="26" r="1.2"/><circle class="star" cx="1010" cy="80" r="2.2"/><circle class="star" cx="1160" cy="40" r="2.2"/><circle class="star" cx="340" cy="96" r="1.7"/><circle class="star" cx="640" cy="12" r="1.7"/>
+  <circle class="halo" cx="940" cy="96" r="40"/><circle class="moon" cx="940" cy="96" r="21"/>
+  <path class="ridge" d="M0 238 Q140 196 300 222 T610 214 T900 218 T1200 206 V320 H0 Z"/>
+  <path class="fuji" d="M300 268 C392 214 470 152 556 94 Q600 80 644 94 C730 152 808 214 900 268 Z"/>
+  <path class="fujish" d="M600 86 Q624 86 644 94 C730 152 808 214 900 268 L636 268 C624 204 612 142 600 86 Z"/>
+  <path class="cap" d="M521 118 C536 108 546 100 556 94 Q600 80 644 94 C654 100 664 108 679 118 L666 124 L652 115 L640 134 L626 117 L612 140 L600 119 L586 137 L574 117 L560 131 L548 116 L534 126 Z"/>
+  <path class="capsh" d="M600 86 Q624 86 644 94 C654 100 664 108 679 118 L666 124 L652 115 L640 134 L626 117 L612 140 L600 119 Z"/>
+  <rect class="city" x="8" y="168" width="46" height="128"/><rect class="city" x="60" y="188" width="34" height="108"/><rect class="city" x="98" y="150" width="40" height="146"/><rect class="city" x="144" y="176" width="30" height="120"/><rect class="city" x="178" y="196" width="44" height="100"/><rect class="city" x="226" y="162" width="36" height="134"/><rect class="city" x="266" y="200" width="30" height="96"/><rect class="win" x="14" y="206" width="4" height="6"/><rect class="win" x="24" y="206" width="4" height="6"/><rect class="win" x="34" y="206" width="4" height="6"/><rect class="win" x="44" y="206" width="4" height="6"/><rect class="win" x="14" y="234" width="4" height="6"/><rect class="win" x="24" y="234" width="4" height="6"/><rect class="win" x="34" y="234" width="4" height="6"/><rect class="win" x="44" y="234" width="4" height="6"/><rect class="win" x="66" y="198" width="4" height="6"/><rect class="win" x="76" y="198" width="4" height="6"/><rect class="win" x="86" y="198" width="4" height="6"/><rect class="win" x="66" y="226" width="4" height="6"/><rect class="win" x="76" y="226" width="4" height="6"/><rect class="win" x="86" y="226" width="4" height="6"/><rect class="win" x="104" y="174" width="4" height="6"/><rect class="win" x="114" y="174" width="4" height="6"/><rect class="win" x="124" y="174" width="4" height="6"/><rect class="win" x="104" y="216" width="4" height="6"/><rect class="win" x="114" y="216" width="4" height="6"/><rect class="win" x="124" y="216" width="4" height="6"/><rect class="win" x="104" y="244" width="4" height="6"/><rect class="win" x="114" y="244" width="4" height="6"/><rect class="win" x="124" y="244" width="4" height="6"/><rect class="win" x="150" y="200" width="4" height="6"/><rect class="win" x="160" y="200" width="4" height="6"/><rect class="win" x="150" y="242" width="4" height="6"/><rect class="win" x="160" y="242" width="4" height="6"/><rect class="win" x="184" y="206" width="4" height="6"/><rect class="win" x="194" y="206" width="4" height="6"/><rect class="win" x="204" y="206" width="4" height="6"/><rect class="win" x="214" y="206" width="4" height="6"/><rect class="win" x="184" y="234" width="4" height="6"/><rect class="win" x="194" y="234" width="4" height="6"/><rect class="win" x="204" y="234" width="4" height="6"/><rect class="win" x="214" y="234" width="4" height="6"/><rect class="win" x="232" y="172" width="4" height="6"/><rect class="win" x="242" y="172" width="4" height="6"/><rect class="win" x="252" y="172" width="4" height="6"/><rect class="win" x="232" y="214" width="4" height="6"/><rect class="win" x="242" y="214" width="4" height="6"/><rect class="win" x="252" y="214" width="4" height="6"/><rect class="win" x="232" y="242" width="4" height="6"/><rect class="win" x="242" y="242" width="4" height="6"/><rect class="win" x="252" y="242" width="4" height="6"/><rect class="win" x="272" y="224" width="4" height="6"/><rect class="win" x="282" y="224" width="4" height="6"/>
+  <rect class="brick" x="20" y="250" width="262" height="40"/>
+  <rect class="band" x="20" y="262" width="262" height="3"/><rect class="band" x="20" y="276" width="262" height="3"/>
+  <path class="dome" d="M40 250 Q58 222 76 250 Z"/><path class="dome" d="M226 250 Q244 222 262 250 Z"/><path class="dome" d="M136 250 Q151 234 166 250 Z"/>
+  <rect class="win" x="30" y="268" width="5" height="7"/><rect class="win" x="42" y="268" width="5" height="7"/><rect class="win" x="54" y="268" width="5" height="7"/><rect class="win" x="66" y="268" width="5" height="7"/><rect class="win" x="78" y="268" width="5" height="7"/><rect class="win" x="90" y="268" width="5" height="7"/><rect class="win" x="102" y="268" width="5" height="7"/><rect class="win" x="114" y="268" width="5" height="7"/><rect class="win" x="126" y="268" width="5" height="7"/><rect class="win" x="138" y="268" width="5" height="7"/><rect class="win" x="150" y="268" width="5" height="7"/><rect class="win" x="162" y="268" width="5" height="7"/><rect class="win" x="174" y="268" width="5" height="7"/><rect class="win" x="186" y="268" width="5" height="7"/><rect class="win" x="198" y="268" width="5" height="7"/><rect class="win" x="210" y="268" width="5" height="7"/><rect class="win" x="222" y="268" width="5" height="7"/><rect class="win" x="234" y="268" width="5" height="7"/><rect class="win" x="246" y="268" width="5" height="7"/><rect class="win" x="258" y="268" width="5" height="7"/><rect class="win" x="270" y="268" width="5" height="7"/>
+  <path class="forest" d="M880 216 L897 266 L863 266 Z"/><path class="forest" d="M906 203 L923 266 L889 266 Z"/><path class="forest" d="M932 190 L949 266 L915 266 Z"/><path class="forest" d="M958 207 L975 266 L941 266 Z"/><path class="forest" d="M984 194 L1001 266 L967 266 Z"/><path class="forest" d="M1010 211 L1027 266 L993 266 Z"/><path class="forest" d="M1036 198 L1053 266 L1019 266 Z"/><path class="forest" d="M1062 215 L1079 266 L1045 266 Z"/><path class="forest" d="M1088 202 L1105 266 L1071 266 Z"/><path class="forest" d="M1114 189 L1131 266 L1097 266 Z"/><path class="forest" d="M1140 206 L1157 266 L1123 266 Z"/><path class="forest" d="M1166 193 L1183 266 L1149 266 Z"/><path class="forest" d="M1192 210 L1209 266 L1175 266 Z"/>
+  <path class="lake" d="M300 268 H900 L940 292 H262 Z"/>
+  <path class="refl" d="M520 270 L600 292 L680 270 Z"/>
+  <rect class="house" x="960" y="214" width="96" height="58" rx="2"/>
+  <rect class="roof" x="954" y="208" width="108" height="9" rx="4"/>
+  <rect class="lit" x="972" y="228" width="22" height="16" rx="1"/><rect class="lit" x="1004" y="228" width="40" height="16" rx="1"/>
+  <rect class="lit" x="972" y="252" width="16" height="20"/><rect class="lit" x="1020" y="252" width="24" height="12" rx="1"/>
+  <g transform="translate(-770 4)"><rect class="trunk" x="1114" y="268" width="10" height="16"/>
+  <path class="tree" d="M1119 168 L1170 272 H1068 Z"/>
+  <path class="tree2" d="M1119 168 L1170 272 H1119 Z"/>
+  <path class="tstar" d="M1119 154 l4.5 9.5 10.4 1.2 -7.7 7.1 2.1 10.3 -9.3 -5.2 -9.3 5.2 2.1 -10.3 -7.7 -7.1 10.4 -1.2 z"/>
+  <circle class="bulb r" cx="1118" cy="196" r="3.6"/><circle class="bulb g k1" cx="1104" cy="216" r="3.6"/><circle class="bulb e k2" cx="1132" cy="214" r="3.6"/><circle class="bulb b k3" cx="1096" cy="238" r="3.6"/><circle class="bulb r" cx="1122" cy="236" r="3.6"/><circle class="bulb g k1" cx="1146" cy="240" r="3.6"/><circle class="bulb e k2" cx="1088" cy="260" r="3.6"/><circle class="bulb b k3" cx="1112" cy="258" r="3.6"/><circle class="bulb r" cx="1138" cy="262" r="3.6"/><circle class="bulb g k1" cx="1158" cy="260" r="3.6"/></g>
+  <path class="ground" d="M0 290 Q180 278 380 290 T780 288 T1200 282 V320 H0 Z"/>
+  <path class="groundsh" d="M0 306 Q240 296 520 306 T1200 300 V320 H0 Z"/>
+  <line class="rail" x1="0" y1="296" x2="1200" y2="292"/>
+  <g transform="translate(446 266)">
+    <path class="train" d="M0 6 Q0 0 8 0 H196 Q214 0 222 14 L226 24 Q226 28 220 28 H4 Q0 28 0 24 Z"/>
+    <rect class="tband" x="6" y="7" width="198" height="9" rx="2"/>
+    <rect class="twin" x="14" y="9" width="12" height="5" rx="1"/><rect class="twin" x="32" y="9" width="12" height="5" rx="1"/><rect class="twin" x="50" y="9" width="12" height="5" rx="1"/><rect class="twin" x="68" y="9" width="12" height="5" rx="1"/><rect class="twin" x="86" y="9" width="12" height="5" rx="1"/><rect class="twin" x="104" y="9" width="12" height="5" rx="1"/><rect class="twin" x="122" y="9" width="12" height="5" rx="1"/><rect class="twin" x="140" y="9" width="12" height="5" rx="1"/><rect class="twin" x="158" y="9" width="12" height="5" rx="1"/><rect class="twin" x="176" y="9" width="12" height="5" rx="1"/><rect class="twin" x="194" y="9" width="12" height="5" rx="1"/>
+    <rect class="tstripe" x="0" y="20" width="224" height="3"/>
+    <rect class="band" x="70" y="2" width="2" height="24"/><rect class="band" x="142" y="2" width="2" height="24"/>
+  </g>
+</svg>
   </header>
 
   <div class="facts">
@@ -414,13 +564,40 @@
     </div>
   </div>
 
-  <h2 class="section-title" style="margin-top:0">🌤️ 날씨</h2>
+  <nav class="toc" aria-label="바로가기"><a href="#wx">🌤️ 날씨</a><a href="#tripmap">🗺️ 여행 지도</a><a href="#days">📅 일정</a><a href="#nursing">🍼 수유실</a><a href="#near">🛒 후지집 주변</a><a href="#deals">🎁 할인·꿀팁</a><a href="#car">🚗 렌터카</a><a href="#lights">✨ 일루미네이션</a><a href="#todo">✅ To-Do</a></nav>
+
+  <h2 class="section-title" id="wx" style="margin-top:0">🌤️ 날씨</h2>
   <p class="section-sub">구글처럼 매번 새로 불러와요 · 예보가 아직 없는 날은 12월 말 평년값</p>
   <div class="wxgrid" id="wxgrid"></div>
   <p class="wxnote" id="wxnote">날씨를 불러오는 중…</p>
 
+
+  <!-- Trip map -->
+  <h2 class="section-title" id="tripmap">🗺️ 여행 지도</h2>
+  <p class="section-sub">날짜별 색 · 숫자는 며칠째 가는 곳인지 · 점을 누르면 시간과 구글 지도 링크 · 선은 대략적인 이동 순서(점선은 기차)</p>
+  <div class="mapctl">
+    <div class="seg" role="group" aria-label="지역 보기">
+      <button type="button" data-view="all" aria-pressed="true">전체</button>
+      <button type="button" data-view="tokyo" aria-pressed="false">도쿄</button>
+      <button type="button" data-view="fuji" aria-pressed="false">후지산</button>
+    </div>
+    <div class="seg" role="group" aria-label="함께 표시">
+      <button type="button" data-layer="nurse" aria-pressed="true">🍼 수유실</button>
+      <button type="button" data-layer="shop" aria-pressed="false">🛒 장보기</button>
+      <button type="button" data-layer="med" aria-pressed="false">🏥 병원</button>
+    </div>
+  </div>
+  <div class="tmwrap">
+    <div class="tripmap" id="tmap" role="region" aria-label="여행 지도"></div>
+    <button type="button" class="panbtn" id="panbtn" aria-pressed="false" hidden>🖐 지도 움직이기</button>
+  </div>
+  <div class="daykey">
+    <span style="--c:#C23B33">1 · 12/24 도착·신주쿠</span><span style="--c:#1F7A4D">2 · 12/25 가와구치코</span><span style="--c:#2B5DA8">3 · 12/26 후지산 데이</span><span style="--c:#B8892F">4 · 12/27 도쿄역</span><span style="--c:#7A4FA0">5 · 12/28 출국</span>
+  </div>
+  <p class="tmnote" id="tmnote">지도: 일본 국토지리원 地理院タイル(淡色地図)</p>
+
   <!-- DAY 1 -->
-  <div class="day">
+  <div class="day" id="days">
     <div class="day-head">
       <div class="daynum">D1</div>
       <div><h2>도착 · 신주쿠 크리스마스 이브<span class="date">12/24 (목) · 결혼기념일<span class="wx" data-date="2026-12-24" data-loc="tokyo"></span> <a class="map route" href="https://www.google.com/maps/dir/?api=1&amp;origin=%E6%88%90%E7%94%B0%E5%9B%BD%E9%9A%9B%E7%A9%BA%E6%B8%AF&amp;destination=%E3%83%92%E3%83%AB%E3%83%88%E3%83%B3%E6%9D%B1%E4%BA%AC&amp;travelmode=transit" target="_blank" rel="noopener">공항→호텔 경로</a></span></h2></div>
@@ -429,14 +606,14 @@
     <div class="card">
       <div class="row fly">
         <div class="time">12:40</div>
-        <div class="what"><p class="title">인천 출발 · 에어서울 RS0275 <span class="st ok">예약 완료</span> <a class="map" href="https://www.google.com/maps/search/?api=1&amp;query=%EC%9D%B8%EC%B2%9C%EA%B5%AD%EC%A0%9C%EA%B3%B5%ED%95%AD%20%EC%A0%9C1%EC%97%AC%EA%B0%9D%ED%84%B0%EB%AF%B8%EB%84%90" target="_blank" rel="noopener">지도</a></p><p class="desc">어른 3 + 아기 1 · 나리타 터미널은 e티켓에서 확인</p>
+        <div class="what"><p class="title">인천 출발 · 에어서울 RS0275 <span class="st ok">예약 완료</span> <a class="map" href="https://www.google.com/maps/search/?api=1&amp;query=%EC%9D%B8%EC%B2%9C%EA%B5%AD%EC%A0%9C%EA%B3%B5%ED%95%AD%20%EC%A0%9C1%EC%97%AC%EA%B0%9D%ED%84%B0%EB%AF%B8%EB%84%90" target="_blank" rel="noopener">지도</a></p><p class="desc">어른 3 + 아기 1 · 나리타 <b>T1 남쪽 윙</b> 도착 (나리타 공식)</p>
           <div class="meta"><span class="badge warn"><span class="ic">⚠️</span><span><b>유아 항공권·위탁수하물</b> 추가했는지 확인 <span class="note">— 저가 항공사라 따로 사야 할 수 있음</span></span></span></div>
         </div>
       </div>
       <div class="row">
         <div class="time">15:25</div>
         <div class="what"><p class="title">나리타 도착 <a class="map" href="https://www.google.com/maps/search/?api=1&amp;query=%E6%88%90%E7%94%B0%E5%9B%BD%E9%9A%9B%E7%A9%BA%E6%B8%AF" target="_blank" rel="noopener">지도</a></p><p class="desc">입국 · 짐 찾기</p>
-          <div class="meta"><span class="badge baby"><span class="ic">🍼</span><span><b>수유실·기저귀 교환</b> 터미널 내 베이비룸 <span class="note">— 시내 이동 전에 들르기</span></span></span></div>
+          <div class="meta"><span class="badge baby"><span class="ic">🍼</span><span><b>세관 나와서 1층 도착 로비 베이비룸</b> (급탕 있음) <span class="note">— 시내 이동 전에 들르기 · 아래 "가는 길 수유실"</span></span></span></div>
         </div>
       </div>
       <div class="row move">
@@ -486,7 +663,8 @@
       <div class="row">
         <div class="time">11:00</div>
         <div class="what"><p class="title">신주쿠역에서 JR 표 수령 <a class="map" href="https://www.google.com/maps/search/?api=1&amp;query=JR%E6%96%B0%E5%AE%BF%E9%A7%85" target="_blank" rel="noopener">지도</a></p><p class="desc">지정석 발매기 → "티켓 수령" → "JR-EAST 열차 예약" → QR 스캔</p>
-          <div class="meta"><span class="badge warn"><span class="ic">⚠️</span><span><b>12/27 복귀표(가와구치코→신주쿠)도 여기서 같이</b> <span class="note">— 가와구치코역은 후지큐 역이라 JR 표를 뽑을 수 없음 · QR 두 개(승차권·특급권) 모두 스캔</span></span></span></div>
+          <div class="meta"><span class="badge warn"><span class="ic">⚠️</span><span><b>12/27 복귀표(가와구치코→신주쿠)도 여기서 같이</b> <span class="note">— 가와구치코역은 후지큐 역이라 JR 표를 뽑을 수 없음 · QR 두 개(승차권·특급권) 모두 스캔</span></span></span>
+            <span class="badge baby"><span class="ic">🍼</span><span><b>개찰 들어가서 中央西改札 쪽 베이비 휴게실</b>에서 수유·기저귀 <span class="note">— 수유 의자·온수기 있음 (JR 공식)</span></span></span></div>
         </div>
       </div>
       <div class="row move">
@@ -575,7 +753,8 @@
     <div class="card">
       <div class="row">
         <div class="time">07:30</div>
-        <div class="what"><p class="title">MIYA HOUSE 체크아웃 <a class="map route" href="https://www.google.com/maps/dir/?api=1&amp;origin=%E5%B1%B1%E6%A2%A8%E7%9C%8C%E5%8D%97%E9%83%BD%E7%95%99%E9%83%A1%E5%AF%8C%E5%A3%AB%E6%B2%B3%E5%8F%A3%E6%B9%96%E7%94%BA%E5%B0%8F%E7%AB%8B1687-2&amp;destination=%E3%83%88%E3%83%A8%E3%82%BF%E3%83%AC%E3%83%B3%E3%82%BF%E3%82%AB%E3%83%BC%20%E5%AF%8C%E5%A3%AB%E6%B2%B3%E5%8F%A3%E6%B9%96%E5%BA%97&amp;travelmode=driving" target="_blank" rel="noopener">숙소→렌터카</a></p><p class="desc">체크아웃은 10시지만 열차 때문에 일찍 나섬</p></div>
+        <div class="what"><p class="title">MIYA HOUSE 체크아웃 <a class="map route" href="https://www.google.com/maps/dir/?api=1&amp;origin=%E5%B1%B1%E6%A2%A8%E7%9C%8C%E5%8D%97%E9%83%BD%E7%95%99%E9%83%A1%E5%AF%8C%E5%A3%AB%E6%B2%B3%E5%8F%A3%E6%B9%96%E7%94%BA%E5%B0%8F%E7%AB%8B1687-2&amp;destination=%E3%83%88%E3%83%A8%E3%82%BF%E3%83%AC%E3%83%B3%E3%82%BF%E3%82%AB%E3%83%BC%20%E5%AF%8C%E5%A3%AB%E6%B2%B3%E5%8F%A3%E6%B9%96%E5%BA%97&amp;travelmode=driving" target="_blank" rel="noopener">숙소→렌터카</a></p><p class="desc">체크아웃은 10시지만 열차 때문에 일찍 나섬</p>
+          <div class="meta"><span class="badge baby"><span class="ic">🍼</span><span><b>수유는 숙소에서 마치고 출발</b> <span class="note">— 가와구치코역·오쓰키역엔 수유실 없음 · 기저귀는 가와구치코역 화장실에서 갈고 타기</span></span></span></div></div>
       </div>
       <div class="row car">
         <div class="time">08:00</div>
@@ -626,16 +805,18 @@
     <div class="card">
       <div class="row">
         <div class="time">07:10</div>
-        <div class="what"><p class="title">호텔 출발 → 도쿄역 <a class="map route" href="https://www.google.com/maps/dir/?api=1&amp;origin=%E4%B8%89%E4%BA%95%E3%82%AC%E3%83%BC%E3%83%87%E3%83%B3%E3%83%9B%E3%83%86%E3%83%AB%E6%97%A5%E6%9C%AC%E6%A9%8B%E3%83%97%E3%83%AC%E3%83%9F%E3%82%A2&amp;destination=%E6%9D%B1%E4%BA%AC%E9%A7%85&amp;travelmode=transit" target="_blank" rel="noopener">경로</a></p><p class="desc">新日本橋 07:27 열차는 환승 2분이라 빠듯 → 한 대 앞 열차나 택시(5분)</p></div>
+        <div class="what"><p class="title">호텔 출발 → 도쿄역 <a class="map route" href="https://www.google.com/maps/dir/?api=1&amp;origin=%E4%B8%89%E4%BA%95%E3%82%AC%E3%83%BC%E3%83%87%E3%83%B3%E3%83%9B%E3%83%86%E3%83%AB%E6%97%A5%E6%9C%AC%E6%A9%8B%E3%83%97%E3%83%AC%E3%83%9F%E3%82%A2&amp;destination=%E6%9D%B1%E4%BA%AC%E9%A7%85&amp;travelmode=transit" target="_blank" rel="noopener">경로</a></p><p class="desc">新日本橋 07:27 열차는 환승 2분이라 빠듯 → 한 대 앞 열차나 택시(5분)</p>
+          <div class="meta"><span class="badge baby"><span class="ic">🍼</span><span><b>호텔에서 수유·분유 마치고 출발</b> <span class="note">— 도쿄역 베이비 휴게실은 아침 이용 시간이 공식 안내에 없음</span></span></span></div></div>
       </div>
       <div class="row move">
         <div class="time">07:31</div>
-        <div class="what"><p class="title">도쿄역 N'EX 5호 → 나리타 08:32~08:44 <span class="st todo">예약 필요</span> <a class="map" href="https://www.google.com/maps/search/?api=1&amp;query=%E6%9D%B1%E4%BA%AC%E9%A7%85%20%E6%88%90%E7%94%B0%E3%82%A8%E3%82%AF%E3%82%B9%E3%83%97%E3%83%AC%E3%82%B9%20%E4%B9%97%E3%82%8A%E5%A0%B4" target="_blank" rel="noopener">도쿄역 N'EX 승강장</a></p><p class="desc">제2터미널(空港第2ビル)에 먼저 서고 제1터미널(成田空港)이 종점</p></div>
+        <div class="what"><p class="title">도쿄역 N'EX 5호 → 나리타 08:32~08:44 <span class="st todo">예약 필요</span> <a class="map" href="https://www.google.com/maps/search/?api=1&amp;query=%E6%9D%B1%E4%BA%AC%E9%A7%85%20%E6%88%90%E7%94%B0%E3%82%A8%E3%82%AF%E3%82%B9%E3%83%97%E3%83%AC%E3%82%B9%20%E4%B9%97%E3%82%8A%E5%A0%B4" target="_blank" rel="noopener">도쿄역 N'EX 승강장</a></p><p class="desc">제2터미널(空港第2ビル)에 먼저 서고 제1터미널(成田空港)이 종점 · 진에어는 <b>T1 북쪽 윙</b> → 종점 成田空港역에서 내리기</p></div>
       </div>
       <div class="row fly">
         <div class="time">11:10</div>
         <div class="what"><p class="title">나리타 출발 · 진에어 LJ0212 → 13:50 인천 <span class="st ok">예약 완료</span> <a class="map" href="https://www.google.com/maps/search/?api=1&amp;query=%E6%88%90%E7%94%B0%E5%9B%BD%E9%9A%9B%E7%A9%BA%E6%B8%AF" target="_blank" rel="noopener">지도</a></p>
-          <div class="meta"><span class="badge baby"><span class="ic">🍼</span><span>출국 심사 후 마지막 수유·기저귀</span></span></div>
+          <div class="meta"><span class="badge warn"><span class="ic">🧾</span><span><b>면세 환급 확인은 짐 맡기기 전에</b> 키오스크에서 <span class="note">— 여권 + 산 물건 전부 · 아래 "할인·꿀팁"</span></span></span>
+            <span class="badge baby"><span class="ic">🍼</span><span>출국 심사 후 <b>11번·21번 게이트 근처 베이비룸</b>에서 마지막 수유·기저귀</span></span></div>
         </div>
       </div>
     </div>
@@ -643,8 +824,8 @@
 
 
   <!-- Maps -->
-  <h2 class="section-title">🗺️ 지도 모음</h2>
-  <p class="section-sub">누르면 구글 지도 앱이 열려요 · 숙소 주변은 아래 지도에서 바로 확인</p>
+  <h2 class="section-title" id="links">📍 구글 지도 바로가기</h2>
+  <p class="section-sub">누르면 구글 지도 앱이 열려요 · 길찾기는 각 날짜 제목 옆 링크</p>
   <div class="mapgrid">
     <div class="mapbox">
       <h3>도쿄</h3>
@@ -673,13 +854,66 @@
       </ul>
     </div>
   </div>
-  <div class="embed">
-    <iframe title="MIYA HOUSE 주변 지도" loading="lazy" referrerpolicy="no-referrer-when-downgrade"
-      src="https://maps.google.com/maps?q=%E5%B1%B1%E6%A2%A8%E7%9C%8C%E5%8D%97%E9%83%BD%E7%95%99%E9%83%A1%E5%AF%8C%E5%A3%AB%E6%B2%B3%E5%8F%A3%E6%B9%96%E7%94%BA%E5%B0%8F%E7%AB%8B1687-2&amp;z=13&amp;output=embed"></iframe>
+
+
+  <!-- Nursing rooms -->
+  <h2 class="section-title" id="nursing">🍼 가는 길 수유실</h2>
+  <p class="section-sub">일정 순서대로 · <b>온수</b>는 분유 탈 물 · 12/15 조사 (공식 안내 우선, 후기만 있는 곳은 표시)</p>
+  <div class="nurse">
+    <div class="nday" style="--c:#C23B33">
+      <h3><span class="dn">D1</span>12/24 도착 · 신주쿠</h3>
+      <ul>
+        <li><b>나리타 T1 남쪽 윙 도착 로비 베이비룸</b> — 1층, 세관 나와서 국내선 카운터 옆 화장실 옆 (짐 찾는 곳 B9 레인 근처에도 하나) <a class="map" href="https://www.google.com/maps/search/?api=1&amp;query=%E6%88%90%E7%94%B0%E7%A9%BA%E6%B8%AF%20%E7%AC%AC1%E3%82%BF%E3%83%BC%E3%83%9F%E3%83%8A%E3%83%AB%20%E5%8D%97%E3%82%A6%E3%82%A4%E3%83%B3%E3%82%B0%20%E5%88%B0%E7%9D%80%E3%83%AD%E3%83%93%E3%83%BC" target="_blank" rel="noopener">지도</a><br><span class="ch">수유 부스</span><span class="ch">기저귀</span><span class="ch hot">급탕</span><span class="ch dad">아빠 OK · 부스 제외</span></li>
+        <li><b>바스타신주쿠 4층 수유실</b> — 新南改札 앞, 서던테라스 바로 옆 <a class="map" href="https://www.google.com/maps/search/?api=1&amp;query=%E3%83%90%E3%82%B9%E3%82%BF%E6%96%B0%E5%AE%BF" target="_blank" rel="noopener">지도</a><br><span class="ch">수유</span><span class="ch">기저귀</span><span class="ch hot">급탕</span></li>
+        <li><b>NEWoMan 신주쿠 4층</b> — 11:00~20:30 <a class="map" href="https://www.google.com/maps/search/?api=1&amp;query=NEWoMan%E6%96%B0%E5%AE%BF" target="_blank" rel="noopener">지도</a><br><span class="ch">수유</span><span class="ch weak">온수는 후기 정보</span></li>
+      </ul>
+    </div>
+    <div class="nday" style="--c:#1F7A4D">
+      <h3><span class="dn">D2</span>12/25 신주쿠 → 가와구치코</h3>
+      <ul>
+        <li><b>JR 신주쿠역 中央西改札 개찰구 안 베이비 휴게실</b> — 표 받고 개찰 들어가서 열차 타기 전 <a class="map" href="https://www.google.com/maps/search/?api=1&amp;query=JR%E6%96%B0%E5%AE%BF%E9%A7%85%20%E4%B8%AD%E5%A4%AE%E8%A5%BF%E6%94%B9%E6%9C%AD" target="_blank" rel="noopener">지도</a><br><span class="ch">수유 의자</span><span class="ch">기저귀</span><span class="ch hot">정수·온수기</span><span class="ch weak">JR 공식</span></li>
+        <li><b>특급 후지카이유(E353)</b> — 기저귀 교환대 있는 화장실이 있음(JR 차량 안내도). 수유는 <b>다목적실</b>을 차장에게 부탁(휠체어 이용자 우선) → 수유 케이프 챙기기</li>
+        <li><b>가와구치코역</b> — 개찰구 밖 화장실에 기저귀 교환대 (여자화장실 안인지 다목적 화장실인지 정보가 엇갈림)<br><span class="ch no">수유실 없음</span></li>
+        <li><b>포레스트몰 1층 베이비룸</b> (맥스밸류 단지, 라멘 山岡家 맞은편) <a class="map" href="https://www.google.com/maps/search/?api=1&amp;query=%E3%83%95%E3%82%A9%E3%83%AC%E3%82%B9%E3%83%88%E3%83%A2%E3%83%BC%E3%83%AB%E5%AF%8C%E5%A3%AB%E6%B2%B3%E5%8F%A3%E6%B9%96" target="_blank" rel="noopener">지도</a><br><span class="ch">수유실 2</span><span class="ch">기저귀대 3</span><span class="ch dad">아빠 OK · 개실 제외</span><span class="ch no">온수기 사용 중지 (12월 후기)</span></li>
+        <li><b>河口湖 BELL 2층 수유실</b> — 10:00~20:00, 여성 전용 <a class="map" href="https://www.google.com/maps/search/?api=1&amp;query=%E6%B2%B3%E5%8F%A3%E6%B9%96%E3%82%B7%E3%83%A7%E3%83%83%E3%83%94%E3%83%B3%E3%82%B0%E3%82%BB%E3%83%B3%E3%82%BF%E3%83%BC%20BELL" target="_blank" rel="noopener">지도</a><br><span class="ch">수유</span><span class="ch no">온수 없음</span></li>
+        <li><b>오이시 공원</b> — 화장실 동 다목적 화장실에 기저귀대 (아빠 OK)<br><span class="ch no">수유실 없음</span></li>
+      </ul>
+    </div>
+    <div class="nday" style="--c:#2B5DA8">
+      <h3><span class="dn">D3</span>12/26 후지산 데이</h3>
+      <ul>
+        <li><b>오시노핫카이</b> — 湧池 옆 화장실 · 관광안내소 화장실에 기저귀대<br><span class="ch no">수유실 없음</span></li>
+        <li><b>森の中の水族館</b> — 오시노핫카이에서 차로 3분쯤 · 9:00~17:00, 화요일 휴관(토요일은 영업) <a class="map" href="https://www.google.com/maps/search/?api=1&amp;query=%E6%A3%AE%E3%81%AE%E4%B8%AD%E3%81%AE%E6%B0%B4%E6%97%8F%E9%A4%A8%20%E5%BF%8D%E9%87%8E" target="_blank" rel="noopener">지도</a><br><span class="ch">수유실</span><span class="ch">기저귀</span><span class="ch weak">후기 정보</span></li>
+        <li><b>아라쿠라야마 센겐 공원</b> — 공원엔 수유실 없음, 下吉田역 개찰구 밖 화장실에 기저귀 시트 → 수유는 차 안에서<br><span class="ch no">수유실 없음</span></li>
+        <li><b>유라리</b> — 여탕 탈의실에 간이 베이비베드·아기 욕조(공식), 1층 여자화장실에 기저귀대(후기). 기저귀 찬 아기는 탕에 못 들어감 <a class="map" href="https://www.google.com/maps/search/?api=1&amp;query=%E5%AF%8C%E5%A3%AB%E7%9C%BA%E6%9C%9B%E3%81%AE%E6%B9%AF%E3%82%86%E3%82%89%E3%82%8A" target="_blank" rel="noopener">지도</a><br><span class="ch">베이비베드</span><span class="ch">아기 욕조</span><span class="ch weak">수유실 미확인</span></li>
+        <li><b>道の駅なるさわ</b> — 유라리 바로 옆, 화장실에 기저귀 시트 <a class="map" href="https://www.google.com/maps/search/?api=1&amp;query=%E9%81%93%E3%81%AE%E9%A7%85%E3%81%AA%E3%82%8B%E3%81%95%E3%82%8F" target="_blank" rel="noopener">지도</a></li>
+      </ul>
+    </div>
+    <div class="nday wide" style="--c:#B8892F">
+      <h3><span class="dn">D4</span>12/27 가와구치코 → 도쿄역</h3>
+      <ul>
+        <li><b>숙소에서 수유 마치고 07:30 출발</b> — 가와구치코역·오쓰키역엔 수유실이 없고, 후지큐 보통열차는 화장실 없는 차도 있음 → 기저귀는 가와구치코역에서 갈고 타기</li>
+        <li><b>오쓰키역</b> — JR 개찰구 안 다목적 화장실에 기저귀대 · 환승 시간이 짧으니 무리하지 않기<br><span class="ch no">수유실 없음</span></li>
+        <li><b>특급 그린차 (E353)</b> — 기저귀대 화장실 · 수유는 다목적실을 차장에게 부탁</li>
+        <li><b>도쿄역 개찰구 안 베이비 휴게실 3곳</b> — スクエアゼロ(지하 1층) · 新幹線北乗換口(1층) · 京葉地下(지하 3층) <a class="map" href="https://www.google.com/maps/search/?api=1&amp;query=%E6%9D%B1%E4%BA%AC%E9%A7%85%20%E3%82%B9%E3%82%AF%E3%82%A8%E3%82%A2%E3%82%BC%E3%83%AD" target="_blank" rel="noopener">지도</a><br><span class="ch">수유 의자</span><span class="ch">기저귀</span><span class="ch hot">정수·온수기</span><span class="ch weak">JR 공식</span></li>
+        <li><b>COREDO室町テラス 지하 1층</b> — 호텔 바로 옆, 室町3 2층 등에도 있음 <a class="map" href="https://www.google.com/maps/search/?api=1&amp;query=%E3%82%B3%E3%83%AC%E3%83%89%E5%AE%A4%E7%94%BA%E3%83%86%E3%83%A9%E3%82%B9" target="_blank" rel="noopener">지도</a><br><span class="ch">수유 개실 2</span><span class="ch">기저귀</span><span class="ch dad">기저귀대·온수기는 아빠 OK</span></li>
+        <li><b>마루빌딩 3층 베이비룸</b> — 일요일은 20:00까지 <a class="map" href="https://www.google.com/maps/search/?api=1&amp;query=%E4%B8%B8%E3%83%93%E3%83%AB" target="_blank" rel="noopener">지도</a><br><span class="ch">수유 개실 4</span><span class="ch hot">온수기</span><span class="ch no">수유실은 여성만</span></li>
+        <li><b>신마루빌딩 4층·5층</b> — 빌딩 영업시간 <a class="map" href="https://www.google.com/maps/search/?api=1&amp;query=%E6%96%B0%E4%B8%B8%E3%83%93%E3%83%AB" target="_blank" rel="noopener">지도</a><br><span class="ch">수유 개실</span><span class="ch hot">온수기</span><span class="ch no">수유실은 여성만</span></li>
+        <li><b>KITTE 5층</b> — 수유실 안에 기저귀대 <a class="map" href="https://www.google.com/maps/search/?api=1&amp;query=KITTE%E4%B8%B8%E3%81%AE%E5%86%85" target="_blank" rel="noopener">지도</a><br><span class="ch">수유</span><span class="ch">기저귀</span></li>
+      </ul>
+    </div>
+    <div class="nday" style="--c:#7A4FA0">
+      <h3><span class="dn">D5</span>12/28 출국</h3>
+      <ul>
+        <li><b>호텔에서 수유·분유 마치고 07:10 출발</b> — 도쿄역 베이비 휴게실은 개찰구 안이지만 아침 이용 시간이 공식 안내에 없음</li>
+        <li><b>나리타 T1 북쪽 윙 출국심사 뒤</b> — 11번 게이트(제1 새틀라이트) · 21번 게이트(제2 새틀라이트) 근처 베이비룸, 탑승구 정해지면 가까운 쪽<br><span class="ch">수유 부스</span><span class="ch">기저귀</span><span class="ch hot">급탕</span></li>
+      </ul>
+    </div>
   </div>
+  <div class="callout cool"><b>🍼 온수 없는 곳 대비</b> — 보온병 하나 + 일본 드럭스토어의 <b>액상 분유</b>(液体ミルク, 데우지 않고 바로) 몇 개 챙기기. 후지산 쪽은 수유실이 거의 없어서 <b>차 안 수유</b>가 기본이에요.</div>
 
   <!-- Near the Fuji house -->
-  <h2 class="section-title">🛒 후지집 주변</h2>
+  <h2 class="section-title" id="near">🛒 후지집 주변</h2>
   <p class="section-sub">MIYA HOUSE에서 차로 걸리는 시간 · 눈 없을 때 기준 · 영업시간은 12/14에 확인했고 바뀔 수 있어요</p>
   <div class="mapgrid near">
     <div class="mapbox">
@@ -721,7 +955,7 @@
   </div>
 
   <!-- Rental car -->
-  <h2 class="section-title">🚗 렌터카 고르기</h2>
+  <h2 class="section-title" id="car">🚗 렌터카 고르기</h2>
   <p class="section-sub">12/27 09:00 열차를 타려면 <b>8시에 반납</b>할 수 있어야 택시 없이 끝남 · 가격은 12/9 스카이티켓 조회 기준(48시간)</p>
   <div class="table-scroll">
     <table>
@@ -765,7 +999,7 @@
   </div>
 
   <!-- Illumination -->
-  <h2 class="section-title">✨ 12/27에도 켜져 있는 일루미네이션</h2>
+  <h2 class="section-title" id="lights">✨ 12/27에도 켜져 있는 일루미네이션</h2>
   <p class="section-sub">롯폰기·미드타운·스카이트리는 12/25에 끝남 → 12/27은 도쿄역 근처로</p>
   <div class="table-scroll">
     <table>
@@ -782,8 +1016,64 @@
     </table>
   </div>
 
+
+  <!-- Deals -->
+  <h2 class="section-title" id="deals">🎁 개꿀 할인 · 꿀팁</h2>
+  <p class="section-sub">이번 일정에 실제로 쓸 수 있는 것만 · 12/15 확인</p>
+  <div class="deals">
+    <div class="deal top">
+      <div class="big">10%</div>
+      <h3>면세가 11월부터 "나중에 돌려받기"로 바뀜</h3>
+      <p>2026-11-01부터 가게에선 <b>세금 포함 가격으로 계산</b>하고, 출국할 때 공항에서 확인받으면 10%를 돌려받아요. 같은 가게에서 하루 <b>5,000엔(세금 제외) 이상</b> 사야 하고 여권이 필요해요.</p>
+      <ol class="steps"><li>살 때 여권 제시 · 세금 포함 결제</li><li>12/28 나리타에서 <b>짐 맡기기 전</b> 면세 키오스크에 여권</li><li>초록 화면이면 끝 (빨강이면 세관 검사)</li><li>가게·환급 업체가 환급</li></ol>
+      <p>⚠️ 일본에서 뜯어 쓴 기저귀·과자는 환급 안 됨 · 영수증 한 장 물건 중 하나라도 없으면 그 영수증 전체가 안 됨 · 환급 방법·수수료는 가게마다 달라요.</p>
+      <p class="src">출처: <a href="https://www.mlit.go.jp/kankocho/tax-free/page01_000001_00021.html" target="_blank" rel="noopener">관광청 리펀드 방식 안내</a></p>
+    </div>
+    <div class="deal">
+      <div class="big">+5~7%</div>
+      <h3>돈키호테 외국인 쿠폰</h3>
+      <p>면세에 더해 1만 엔(세금 제외) 이상 <b>5%</b>, 3만 엔 이상 <b>7%</b>. 계산할 때 쿠폰 화면 바코드를 보여 줘요 (캡처 화면은 안 됨).</p>
+      <p>후지산 쪽: <b>河口湖インター店</b> (富士吉田, 8:00~새벽 1:00, 숙소에서 차 약 11분) <a class="map" href="https://www.google.com/maps/search/?api=1&amp;query=%E3%83%89%E3%83%B3%E3%83%BB%E3%82%AD%E3%83%9B%E3%83%BC%E3%83%86%20%E6%B2%B3%E5%8F%A3%E6%B9%96%E3%82%A4%E3%83%B3%E3%82%BF%E3%83%BC%E5%BA%97" target="_blank" rel="noopener">지도</a></p>
+      <p class="src">출처: <a href="https://livejapan.com/public/operation/coupon/donki/ja.html" target="_blank" rel="noopener">LIVE JAPAN 돈키호테 쿠폰</a> (비공식 배포처)</p>
+    </div>
+    <div class="deal">
+      <div class="big">+3~7%</div>
+      <h3>마츠모토키요시 쿠폰 — 아기용품은 제외</h3>
+      <p>1만 엔 이상 3% · 3만 엔 이상 5% · 5만 엔 이상 7% (면세와 함께). <b>베이비 용품은 대상 밖</b>이라 기저귀·분유는 맥스밸류 옆 산드럭이나 마트에서 사요.</p>
+      <p class="src">출처: 여행 정보 사이트 정리 (공식 발표 아님)</p>
+    </div>
+    <div class="deal">
+      <div class="big">0엔</div>
+      <h3>공짜로 즐기는 곳</h3>
+      <p>오시노핫카이 · 아라쿠라야마 센겐 공원(츄레이토 탑) · 오이시 공원 · 마루노우치 나카도리와 야에스 일루미네이션 · KITTE 6층 옥상정원(도쿄역 야경)</p>
+    </div>
+    <div class="deal">
+      <div class="big">포함</div>
+      <h3>힐튼 라운지로 이브 저녁 가볍게</h3>
+      <p>이그제큐티브 라운지 칵테일 타임(17:30~19:30)에 술·안주가 나와서 아기 데리고 저녁을 가볍게 해결할 수 있어요. 12/25 조식은 3명 모두 포함.</p>
+    </div>
+    <div class="deal">
+      <div class="big">1,700엔</div>
+      <h3>유라리 요금 미리 알기</h3>
+      <p>12/26부터 연말이라 <b>주말 요금</b>: 어른 1,700엔, 19시 이후 1,500엔. 수건 포함 · 4~12세 800엔 · 4세 미만은 요금표에 없음. 노을을 보려면 그냥 낮 요금으로.</p>
+      <p class="src">출처: <a href="https://www.fuji-yurari.jp/charge.html" target="_blank" rel="noopener">유라리 요금 안내</a></p>
+    </div>
+    <div class="deal">
+      <div class="big">−270엔</div>
+      <h3>스카이라이너 외국인 할인</h3>
+      <p>12/24 공항에서 스카이라이너를 탄다면 외국인 할인권 <b>2,310엔</b> (정가 2,580엔). 리무진버스를 타면 해당 없어요. 판매처는 바뀔 수 있어 공항 京成 창구에서 확인.</p>
+      <p class="src">출처: <a href="https://www.keisei.co.jp/keisei/tetudou/skyliner/jp/value_ticket/index.php" target="_blank" rel="noopener">京成 할인 승차권</a></p>
+    </div>
+    <div class="deal">
+      <div class="big">QR</div>
+      <h3>Visit Japan Web 미리 등록</h3>
+      <p>입국심사·세관 신고를 QR로 미리 해 두면 나리타에서 줄이 짧아요. 아기도 동반 가족으로 따로 등록해요. 무료.</p>
+      <p class="src"><a href="https://www.vjw.digital.go.jp/" target="_blank" rel="noopener">Visit Japan Web</a></p>
+    </div>
+  </div>
+
   <!-- To-Do -->
-  <h2 class="section-title">✅ 예약 To-Do</h2>
+  <h2 class="section-title" id="todo">✅ 예약 To-Do</h2>
   <p class="section-sub">출발 전 처리할 것 — 급한 것부터</p>
   <ul class="checklist">
     <li class="warn"><b>렌터카 예약</b> <span class="when now">12/18 전</span><br>8시 반납 가능한 곳(토요타 富士河口湖店 추천) · 7~8인승 · 카시트 · 겨울 타이어.
@@ -795,7 +1085,7 @@
       <ul class="subcheck">
         <li>에어서울(가는 편) · 진에어(오는 편) <b>각각</b> 유아 운임 추가했는지</li>
         <li>위탁수하물 미리 구매 (공항에서 사면 더 비쌈) · 유모차·카시트 무료 위탁 규정</li>
-        <li>나리타 터미널 확인 (가는 편·오는 편)</li>
+        <li>나리타 터미널은 확인 완료 — 가는 편 T1 남쪽 윙 · 오는 편 T1 북쪽 윙</li>
       </ul>
     </li>
 
@@ -814,6 +1104,8 @@
     </li>
 
     <li><b>국제운전면허증</b> <span class="when">출발 전</span><br>운전할 사람 모두 · 면허시험장·경찰서 당일 발급.</li>
+
+    <li><b>Visit Japan Web 등록</b> <span class="when">출발 전</span><br>어른 3명 + 아기(동반 가족) · 입국·세관 QR.</li>
 
     <li><b>정하지 않은 것</b> <span class="when">여유 있을 때</span>
       <ul class="subcheck">
@@ -836,12 +1128,18 @@
     <a href="https://www.airbnb.co.kr/rooms/1314788743718000614">MIYA HOUSE</a> ·
     <a href="https://www.eki-net.com/">えきねっと</a> ·
     <a href="https://www.fuji-yurari.jp/">유라리 공식</a> ·
-    <a href="https://open-meteo.com/">날씨: Open-Meteo</a>
-    <br>시간·영업시간·가격은 예약 및 방문 전 각 시설에 최종 확인하세요. · 작성 2026-12-13 · 지도·날씨·유라리 추가
+    <a href="https://open-meteo.com/">날씨: Open-Meteo</a> ·
+    <a href="https://www.narita-airport.jp/ja/service/child/baby/">나리타 베이비룸</a> ·
+    <a href="https://www.jreast.co.jp/baby/shisetsu/">JR 베이비 휴게실</a> ·
+    <a href="https://www.marunouchi.com/information/baby/">마루노우치 베이비룸</a> ·
+    <a href="https://maps.gsi.go.jp/development/ichiran.html">지도: 地理院タイル</a>
+    <br>시간·영업시간·가격은 예약 및 방문 전 각 시설에 최종 확인하세요. · 작성 2026-12-13 · 12/15 여행 지도·수유실·할인 추가, 크리스마스 테마 기본
+    <p class="xmas-only" style="margin:14px 0 0;font-size:14px;color:var(--red);font-weight:700">🎄 Merry Christmas · 즐거운 여행 되세요</p>
   </footer>
 
 </div>
 
+<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo=" crossorigin=""></script>
 <script>
 (function () {
   // ---- Theme ----
@@ -873,8 +1171,8 @@
     var bs = document.querySelectorAll('.themes button');
     for (var i = 0; i < bs.length; i++) bs[i].setAttribute('aria-pressed', String(bs[i].getAttribute('data-set') === t));
   }
-  var saved = 'auto';
-  try { saved = localStorage.getItem(KEY) || 'auto'; } catch (e) {}
+  var saved = 'xmas';
+  try { saved = localStorage.getItem(KEY) || 'xmas'; } catch (e) { saved = 'xmas'; }
   apply(saved);
   document.querySelector('.themes').addEventListener('click', function (e) {
     var b = e.target.closest('button'); if (!b) return;
@@ -955,6 +1253,159 @@
       ? '예보 ' + got + '일치 · ' + now.toLocaleString('ko-KR', { month: 'numeric', day: 'numeric', hour: '2-digit', minute: '2-digit' }) + ' 기준 (Open-Meteo) · 1주일 넘게 남은 예보는 자주 바뀌니 출발 2~3일 전에 다시 보기. 12/27 아침은 가와구치코라 도쿄보다 훨씬 추움.'
       : '아직 예보가 없어 평년값을 보여줘요 · 출발 약 2주 전부터 예보가 자동으로 채워집니다.';
   });
+
+  // ---- D-day ----
+  (function () {
+    var el = document.getElementById('dday'); if (!el) return;
+    var now = new Date();
+    var today = new Date(now.getFullYear(), now.getMonth(), now.getDate());
+    var start = new Date(2026, 11, 24), end = new Date(2026, 11, 28);
+    var day = 86400000;
+    if (today < start) el.textContent = '🎄 출발까지 ' + Math.round((start - today) / day) + '일';
+    else if (today <= end) el.textContent = '🎄 여행 ' + (Math.round((today - start) / day) + 1) + '일째';
+  })();
+
+  // ---- Trip map (Leaflet + OpenStreetMap) ----
+  (function () {
+    var box = document.getElementById('tmap'); if (!box) return;
+    var note = document.getElementById('tmnote');
+    if (!window.L) { note.textContent = '지도를 불러오지 못했어요 · 아래 "구글 지도 바로가기" 링크를 써 주세요.'; return; }
+
+    var C = { 1: '#C23B33', 2: '#1F7A4D', 3: '#2B5DA8', 4: '#B8892F', 5: '#7A4FA0' };
+    var GM = 'https://www.google.com/maps/search/?api=1&query=';
+
+    // 일정 장소: n 이름, p 좌표, z 지역, v [날짜, 설명], q 구글 검색어
+    var P = {
+      nrt: { n: '나리타공항 T1', p: [35.7641, 140.3858], z: 'tokyo', q: '成田空港 第1ターミナル', v: [[1, '15:25 도착 · 에어서울 T1 남쪽 윙'], [5, '11:10 출발 · 진에어 T1 북쪽 윙']] },
+      hilton: { n: '힐튼 도쿄', p: [35.692543, 139.691132], z: 'tokyo', q: 'ヒルトン東京 西新宿', v: [[1, '18:00 체크인 · 라운지 칵테일 17:30~19:30'], [2, '조식 · 체크아웃']] },
+      southern: { n: '신주쿠 서던테라스', p: [35.68742, 139.70039], z: 'tokyo', q: '新宿サザンテラス', v: [[1, '저녁 · 이브 일루미네이션']] },
+      shinjuku: { n: 'JR 신주쿠역', p: [35.6900, 139.7004], z: 'tokyo', q: 'JR新宿駅', v: [[2, '11:00 표 수령 · 11:34 후지카이유 93호'], [4, '11:26 도착 → 주오선으로 도쿄역']] },
+      kwg: { n: '가와구치코역', p: [35.49843, 138.76868], z: 'fuji', q: '河口湖駅', v: [[2, '13:31 도착 · 15:51 처남 픽업'], [4, '09:00 출발 (후지큐 보통열차)']] },
+      toyota: { n: '토요타렌터카 富士河口湖店', p: [35.49769, 138.77280], z: 'fuji', q: 'トヨタレンタカー 富士河口湖店', v: [[2, '13:45 차 받기'], [4, '08:00 반납 → 걸어서 역']] },
+      forest: { n: '맥스밸류 · 포레스트몰', p: [35.49110, 138.74311], z: 'fuji', q: 'マックスバリュ 富士河口湖店', v: [[2, '장보기 · 7:00~23:30 · 옆에 산드럭']] },
+      oishi: { n: '오이시 공원', p: [35.52329, 138.74654], z: 'fuji', q: '大石公園 富士河口湖町', v: [[2, '15:00 · 호수 너머 후지산']] },
+      miya: { n: 'MIYA HOUSE', p: [35.506287, 138.753922], z: 'fuji', q: '山梨県南都留郡富士河口湖町小立1687-2', v: [[2, '16:00 체크인'], [3, '일출 · 옥상 테라스'], [4, '07:30 체크아웃']] },
+      oshino: { n: '오시노핫카이', p: [35.46024, 138.83270], z: 'fuji', q: '忍野八海', v: [[3, '오전 · 맑은 샘 연못 마을']] },
+      chureito: { n: '아라쿠라야마 센겐 공원', p: [35.50049, 138.80082], z: 'fuji', q: '新倉山浅間公園 忠霊塔', v: [[3, '오후 · 오층탑 + 후지산']] },
+      yurari: { n: '유라리 온천', p: [35.47636, 138.69141], z: 'fuji', q: '富士眺望の湯ゆらり', v: [[3, '16:00 · 노을 노천탕']] },
+      otsuki: { n: '오쓰키역', p: [35.61285, 138.94308], z: 'fuji', q: '大月駅', v: [[4, '10:24 특급 갈아타기']] },
+      tokyo: { n: '도쿄역', p: [35.68084, 139.76448], z: 'tokyo', q: '東京駅', v: [[4, '12시쯤 도착'], [5, '07:31 N\'EX 5호']] },
+      mgh: { n: '미쓰이 가든 니혼바시 프리미어', p: [35.688438, 139.773209], z: 'tokyo', q: '三井ガーデンホテル日本橋プレミア', v: [[4, '짐 맡기기 · 체크인'], [5, '07:10 출발']] },
+      maru: { n: '마루노우치 나카도리', p: [35.6788, 139.7633], z: 'tokyo', q: '丸の内仲通り', v: [[4, '17:30 일루미네이션 산책']] }
+    };
+    // 날짜별 동선: [장소, 기차로 가면 1]
+    var R = {
+      1: [['nrt'], ['hilton', 1], ['southern']],
+      2: [['hilton'], ['shinjuku'], ['kwg', 1], ['toyota'], ['forest'], ['oishi'], ['kwg'], ['miya']],
+      3: [['miya'], ['oshino'], ['chureito'], ['yurari'], ['miya']],
+      4: [['miya'], ['toyota'], ['kwg'], ['otsuki', 1], ['shinjuku', 1], ['tokyo', 1], ['mgh'], ['maru']],
+      5: [['mgh'], ['tokyo'], ['nrt', 1]]
+    };
+    var X = {
+      nurse: { c: '#C23B33', i: '🍼', a: [
+        ['나리타 T1 베이비룸', [35.7634, 140.3849], '도착 로비 1층(세관 뒤) · 출국 뒤 11·21번 게이트 근처 · 급탕', '成田空港 第1ターミナル'],
+        ['JR 신주쿠역 베이비 휴게실', [35.6912, 139.6993], '中央西改札 개찰구 안 · 수유 의자·온수기', 'JR新宿駅 中央西改札'],
+        ['바스타신주쿠 4층 수유실', [35.68911, 139.70160], '新南改札 앞 · 급탕 · NEWoMan 4층에도', 'バスタ新宿'],
+        ['도쿄역 베이비 휴게실', [35.6814, 139.7668], '개찰구 안 3곳 (スクエアゼロ 지하 1층 등) · 온수기', '東京駅 スクエアゼロ'],
+        ['마루빌딩 3층 베이비룸', [35.681046, 139.763794], '개실 4 · 온수기 · 일 20시까지 · 수유실 여성만', '丸ビル'],
+        ['신마루빌딩 4·5층', [35.682579, 139.764313], '개실 · 온수기 · 수유실 여성만', '新丸ビル'],
+        ['KITTE 5층 수유실', [35.679085, 139.764679], '수유실 안 기저귀대', 'KITTE丸の内'],
+        ['COREDO室町テラス 지하 1층', [35.687458, 139.77272], '수유 개실 2 · 기저귀대·온수기 아빠 OK', 'コレド室町テラス'],
+        ['포레스트몰 베이비룸', [35.4915, 138.7437], '1층 山岡家 맞은편 · 수유실 2 · 온수기 사용 중지(후기)', 'フォレストモール富士河口湖'],
+        ['河口湖 BELL 수유실', [35.48999, 138.76427], '2층 · 10~20시 · 여성 전용 · 온수 없음', '河口湖ショッピングセンター BELL'],
+        ['森の中の水族館', [35.45561, 138.82398], '수유실·기저귀(후기) · 9~17시 · 화 휴관', '森の中の水族館 忍野'],
+        ['유라리 탈의실', [35.4769, 138.6922], '여탕 탈의실 베이비베드·아기 욕조', '富士眺望の湯ゆらり']
+      ] },
+      shop: { c: '#1F7A4D', i: '🛒', a: [
+        ['오기노 河口湖店', [35.50178, 138.75748], '숙소에서 차 3분 · 9~21시', 'オギノ 河口湖店'],
+        ['산로드', [35.50156, 138.75912], '차 3분 · 밤 12시까지(지도 정보)', '35.50156,138.75912'],
+        ['패밀리마트', [35.50379, 138.75746], '차 3분 · 걸어서 8분쯤', '35.50379,138.75746'],
+        ['로손 (24시간)', [35.50652, 138.76055], '차 4분', '35.50652,138.76055'],
+        ['세븐일레븐', [35.50589, 138.74528], '차 3분', '35.50589,138.74528'],
+        ['마츠모토키요시 富士河口湖店', [35.49499, 138.76383], '차 5분 · 9~20시', 'マツモトキヨシ 富士河口湖店'],
+        ['돈키호테 河口湖インター店', [35.481445, 138.778778], '차 11분 · 8시~새벽 1시 · 외국인 쿠폰', 'ドン・キホーテ 河口湖インター店']
+      ] },
+      med: { c: '#7A4FA0', i: '🏥', a: [
+        ['富士・東部 소아 초기구급센터', [35.492752, 138.793747], '0555-24-9977 · 12/25 20~24시 · 12/26 15~24시 · 12/27 9~24시', '富士吉田市緑ケ丘2-7-21'],
+        ['야마나시 적십자병원', [35.48549, 138.76706], '0555-72-2222 · 밤·주말엔 전화 먼저', '山梨赤十字病院']
+      ] }
+    };
+
+    function esc(t) { return String(t).replace(/[&<>"']/g, function (ch) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[ch]; }); }
+    function link(q) { return '<a href="' + GM + encodeURIComponent(q) + '" target="_blank" rel="noopener">구글 지도로 열기</a>'; }
+
+    var touch = window.matchMedia && window.matchMedia('(pointer: coarse)').matches;
+    var map = L.map(box, { scrollWheelZoom: false, dragging: !touch, zoomSnap: 0.5 });
+    L.tileLayer('https://cyberjapandata.gsi.go.jp/xyz/pale/{z}/{x}/{y}.png', {
+      maxZoom: 18, minZoom: 5,
+      attribution: '<a href="https://maps.gsi.go.jp/development/ichiran.html" target="_blank" rel="noopener">地理院タイル</a>'
+    }).addTo(map);
+
+    // routes
+    Object.keys(R).forEach(function (d) {
+      var seq = R[d];
+      for (var i = 1; i < seq.length; i++) {
+        var a = P[seq[i - 1][0]].p, b = P[seq[i][0]].p;
+        L.polyline([a, b], { color: C[d], weight: 4, opacity: 0.75, dashArray: seq[i][1] ? '2 9' : null, lineCap: 'round' }).addTo(map);
+      }
+    });
+
+    // plan pins
+    var bounds = { all: [], tokyo: [], fuji: [] };
+    Object.keys(P).forEach(function (k) {
+      var o = P[k], days = o.v.map(function (x) { return x[0]; });
+      var html = '<span class="pin" style="--c:' + C[days[0]] + '">' + days.join('·') + '</span>';
+      var pop = '<b>' + esc(o.n) + '</b>' + o.v.map(function (x) {
+        return '<span class="pd"><span style="color:' + C[x[0]] + ';font-weight:700">D' + x[0] + '</span> ' + esc(x[1]) + '</span>';
+      }).join('') + link(o.q);
+      L.marker(o.p, { icon: L.divIcon({ className: '', html: html, iconSize: [0, 0], iconAnchor: [0, 0] }), title: o.n, riseOnHover: true, zIndexOffset: 500 })
+        .bindPopup(pop).addTo(map);
+      bounds.all.push(o.p); bounds[o.z].push(o.p);
+    });
+
+    // optional layers
+    var groups = {};
+    Object.keys(X).forEach(function (k) {
+      var g = L.layerGroup();
+      X[k].a.forEach(function (r) {
+        var html = '<span class="poi" style="--c:' + X[k].c + '">' + X[k].i + '</span>';
+        L.marker(r[1], { icon: L.divIcon({ className: '', html: html, iconSize: [0, 0], iconAnchor: [0, 0] }), title: r[0] })
+          .bindPopup('<b>' + esc(r[0]) + '</b><span class="pd">' + esc(r[2]) + '</span>' + link(r[3])).addTo(g);
+      });
+      groups[k] = g;
+    });
+    groups.nurse.addTo(map);
+
+    function view(v) {
+      map.fitBounds(L.latLngBounds(bounds[v]), { padding: [30, 30], maxZoom: v === 'all' ? 9 : 13 });
+      var bs = document.querySelectorAll('[data-view]');
+      for (var i = 0; i < bs.length; i++) bs[i].setAttribute('aria-pressed', String(bs[i].getAttribute('data-view') === v));
+    }
+    view('all');
+
+    document.querySelector('.mapctl').addEventListener('click', function (e) {
+      var b = e.target.closest('button'); if (!b) return;
+      if (b.hasAttribute('data-view')) view(b.getAttribute('data-view'));
+      if (b.hasAttribute('data-layer')) {
+        var k = b.getAttribute('data-layer'), on = b.getAttribute('aria-pressed') !== 'true';
+        if (on) groups[k].addTo(map); else map.removeLayer(groups[k]);
+        b.setAttribute('aria-pressed', String(on));
+      }
+    });
+
+    if (touch) {
+      var pb = document.getElementById('panbtn');
+      pb.hidden = false;
+      pb.addEventListener('click', function () {
+        var on = pb.getAttribute('aria-pressed') !== 'true';
+        if (on) map.dragging.enable(); else map.dragging.disable();
+        pb.setAttribute('aria-pressed', String(on));
+        pb.textContent = on ? '🖐 지도 움직이는 중 · 끄기' : '🖐 지도 움직이기';
+      });
+    }
+    var ro = new ResizeObserver(function () { map.invalidateSize(); });
+    ro.observe(box);
+  })();
 })();
 </script>
 </body>
