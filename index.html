@@ -285,6 +285,9 @@
   }
   .map::before { content: "📍"; font-size: 10px; }
   .map.route::before { content: "🗺️"; }
+  .map.cal::before { content: "📅"; }
+  .calbox .map { font-size: 13px; padding: 3px 12px; margin: 8px 6px 4px 0; }
+  .calbox small { color: var(--ink-soft); line-height: 1.6; }
   .map:hover { border-color: var(--blue); }
   .day-head .date .map { font-size: 11px; }
   .mapgrid { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
@@ -504,6 +507,10 @@
   </div>
 
   <nav class="toc" aria-label="바로가기"><a href="#wx">🌤️ 날씨</a><a href="#tripmap">🗺️ 여행 지도</a><a href="#days">📅 일정</a><a href="#nursing">🍼 수유실</a><a href="#near">🛒 후지집 주변</a><a href="#deals">🎁 할인·꿀팁</a><a href="#car">🚗 렌터카</a><a href="#lights">✨ 일루미네이션</a><a href="#todo">✅ To-Do</a></nav>
+
+  <div class="callout cool calbox" id="cal"><b>📅 내 캘린더에 넣기</b> — 출발 전 마감일 7개 + 비행기·열차·체크인 16개 (알림 포함)<br>
+    <a class="map cal" href="trip.ics">한 번에 가져오기</a><a class="map cal" href="webcal://kdk2121.github.io/tokyo-family-trip/trip.ics">구독하기</a><br>
+    <small><b>아이폰</b> "한 번에 가져오기" → <b>모두 추가</b> · <b>구글 캘린더</b> PC에서 파일 받아 <b>설정 → 가져오기</b> · "구독하기"는 일정표가 바뀌면 캘린더도 따라 바뀌지만 알림은 빠질 수 있음</small></div>
 
   <h2 class="section-title" id="wx" style="margin-top:0">🌤️ 날씨</h2>
   <p class="section-sub">구글처럼 매번 새로 불러와요 · 예보가 아직 없는 날은 12월 말 평년값</p>
@@ -1074,7 +1081,7 @@
     <a href="https://www.jreast.co.jp/baby/shisetsu/">JR 베이비 휴게실</a> ·
     <a href="https://www.marunouchi.com/information/baby/">마루노우치 베이비룸</a> ·
     <a href="https://maps.gsi.go.jp/development/ichiran.html">지도: 地理院タイル</a>
-    <br>시간·영업시간·가격은 예약 및 방문 전 각 시설에 최종 확인하세요. · 작성 2026-12-13 · 12/15 여행 지도·수유실·할인 추가, 크리스마스 테마 기본, 12/27 숙소 마루노우치 호텔로 변경
+    <br>시간·영업시간·가격은 예약 및 방문 전 각 시설에 최종 확인하세요. · 작성 2026-12-13 · 12/15 여행 지도·수유실·할인 추가, 크리스마스 테마 기본, 12/27 숙소 마루노우치 호텔로 변경, 캘린더 파일 추가
     <p class="xmas-only" style="margin:14px 0 0;font-size:14px;color:var(--red);font-weight:700">🎄 Merry Christmas · 즐거운 여행 되세요</p>
   </footer>
 

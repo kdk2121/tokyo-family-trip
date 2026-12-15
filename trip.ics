@@ -1,0 +1,386 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//tokyo-family-trip//ko
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+X-WR-CALNAME:도쿄 가족여행 12/24~28
+X-WR-TIMEZONE:Asia/Seoul
+REFRESH-INTERVAL;VALUE=DURATION:PT12H
+X-PUBLISHED-TTL:PT12H
+BEGIN:VEVENT
+UID:tokyo2026-car-book@kdk2121.github.io
+DTSTAMP:20261215T120000Z
+DTSTART:20261216T000000Z
+DTEND:20261216T001500Z
+SUMMARY:🚗 [도쿄여행] 렌터카 확정 (마감 12/18)
+DESCRIPTION:12/27 08:00에 반납되는 곳이어야 함 (토요타 富士
+ 河口湖店 8~20시 추천).\n9시에 여는 곳(J넷 등)은 27일 아
+ 침 반납 불가 → 무료취소 12/18까지.\n7~8인승 · 아기 카
+ 시트 · 겨울 타이어.\n\n일정표: https://kdk2121.github.io/tokyo-
+ family-trip/
+URL:https://kdk2121.github.io/tokyo-family-trip/
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:🚗 [도쿄여행] 렌터카 확정 (마감 12/18)
+TRIGGER:PT0S
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:tokyo2026-hotel-fix@kdk2121.github.io
+DTSTAMP:20261215T120000Z
+DTSTART:20261217T000000Z
+DTEND:20261217T001500Z
+SUMMARY:🏨 [도쿄여행] 마루노우치 호텔 인원 고치기 (Trip.c
+ om)
+DESCRIPTION:2실인데 인원이 '성인 2명'으로만 잡혀 있음 → 
+ 실제 인원으로 수정.\n아기 동반 + 아기 침대(ベビーベッ
+ ド) 요청.\n결제 통화 확인. 12/18 자동결제 전에.\n\n일정
+ 표: https://kdk2121.github.io/tokyo-family-trip/
+URL:https://kdk2121.github.io/tokyo-family-trip/
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:🏨 [도쿄여행] 마루노우치 호텔 인원 고치기 (Tr
+ ip.com)
+TRIGGER:PT0S
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:tokyo2026-deadline-1218@kdk2121.github.io
+DTSTAMP:20261215T120000Z
+DTSTART:20261218T000000Z
+DTEND:20261218T001500Z
+SUMMARY:⏰ [도쿄여행] 오늘 마감: 호텔 자동결제 · 렌터카 
+ 무료취소 · MIYA HOUSE
+DESCRIPTION:· 마루노우치 호텔 Trip.com 자동결제일\n· 렌터
+ 카 무료취소 마지막 날\n· MIYA HOUSE 에어비앤비 예약 확
+ 정 확인 (12/18 전 취소해야 부분 환불)\n· 호스트에게 요
+ 청: 다다미방 이불 · 계단 안전문 · 사우나 문 잠금\n\n
+ 일정표: https://kdk2121.github.io/tokyo-family-trip/
+URL:https://kdk2121.github.io/tokyo-family-trip/
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:⏰ [도쿄여행] 오늘 마감: 호텔 자동결제 · 렌터
+ 카 무료취소 · MIYA HOUSE
+TRIGGER:PT0S
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:tokyo2026-infant-fare@kdk2121.github.io
+DTSTAMP:20261215T120000Z
+DTSTART:20261219T010000Z
+DTEND:20261219T011500Z
+SUMMARY:✈️ [도쿄여행] 유아 항공권·위탁수하물 확인
+DESCRIPTION:에어서울(가는 편) · 진에어(오는 편) 각각 유아
+  운임 추가했는지.\n위탁수하물 미리 구매 (공항에서 사
+ 면 더 비쌈) · 유모차·카시트 무료 위탁 규정.\n\n일정표
+ : https://kdk2121.github.io/tokyo-family-trip/
+URL:https://kdk2121.github.io/tokyo-family-trip/
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:✈️ [도쿄여행] 유아 항공권·위탁수하물 확인
+TRIGGER:PT0S
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:tokyo2026-idp@kdk2121.github.io
+DTSTAMP:20261215T120000Z
+DTSTART:20261221T000000Z
+DTEND:20261221T001500Z
+SUMMARY:🪪 [도쿄여행] 국제운전면허증 발급 (운전할 사람 
+ 전원)
+DESCRIPTION:운전면허시험장 또는 경찰서 민원실 · 여권 · 
+ 운전면허증 · 사진.\n경찰서는 당일 발급되는지 미리 전
+ 화로 확인.\n국제면허가 없으면 일본에서 렌터카를 못 
+ 빌림.\n\n일정표: https://kdk2121.github.io/tokyo-family-trip/
+URL:https://kdk2121.github.io/tokyo-family-trip/
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:🪪 [도쿄여행] 국제운전면허증 발급 (운전할 사
+ 람 전원)
+TRIGGER:PT0S
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:tokyo2026-vjw@kdk2121.github.io
+DTSTAMP:20261215T120000Z
+DTSTART:20261222T000000Z
+DTEND:20261222T001500Z
+SUMMARY:📱 [도쿄여행] Visit Japan Web 등록
+DESCRIPTION:어른 3 + 아기(동반 가족으로) · 입국심사·세관 
+ QR 만들어 캡처해 두기.\n\n일정표: https://kdk2121.github.io/tok
+ yo-family-trip/
+URL:https://kdk2121.github.io/tokyo-family-trip/
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:📱 [도쿄여행] Visit Japan Web 등록
+TRIGGER:PT0S
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:tokyo2026-pack@kdk2121.github.io
+DTSTAMP:20261215T120000Z
+DTSTART:20261223T110000Z
+DTEND:20261223T111500Z
+SUMMARY:🧳 [도쿄여행] 출발 전날 챙기기
+DESCRIPTION:여권 4개 · 국제운전면허증 · Visit Japan Web QR 캡
+ 처.\n내일 12:40 출발 → 인천 T1에 10:40까지.\n분유 · 보온
+ 병 · 기저귀 · 아기 상비약.\n\n일정표: https://kdk2121.github
+ .io/tokyo-family-trip/
+URL:https://kdk2121.github.io/tokyo-family-trip/
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:🧳 [도쿄여행] 출발 전날 챙기기
+TRIGGER:PT0S
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:tokyo2026-fly-out@kdk2121.github.io
+DTSTAMP:20261215T120000Z
+DTSTART:20261224T034000Z
+DTEND:20261224T062500Z
+SUMMARY:✈️ 에어서울 RS0275 인천 → 나리타 T1
+DESCRIPTION:어른 3 + 아기 · 나리타 15:25 도착 (T1 남쪽 윙).\n
+ 세관 나와서 1층 도착 로비 베이비룸(급탕 있음).\n\n일정
+ 표: https://kdk2121.github.io/tokyo-family-trip/
+URL:https://kdk2121.github.io/tokyo-family-trip/
+LOCATION:인천국제공항 제1여객터미널
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:✈️ 에어서울 RS0275 인천 → 나리타 T1
+TRIGGER:-PT180M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:tokyo2026-hilton@kdk2121.github.io
+DTSTAMP:20261215T120000Z
+DTSTART:20261224T090000Z
+DTEND:20261224T093000Z
+SUMMARY:🏨 힐튼 도쿄 체크인
+DESCRIPTION:37층 라운지 칵테일 17:30~19:30.\n\n일정표: https://kd
+ k2121.github.io/tokyo-family-trip/
+URL:https://kdk2121.github.io/tokyo-family-trip/
+LOCATION:ヒルトン東京 東京都新宿区西新宿6-6-2
+END:VEVENT
+BEGIN:VEVENT
+UID:tokyo2026-jr-pickup@kdk2121.github.io
+DTSTAMP:20261215T120000Z
+DTSTART:20261225T020000Z
+DTEND:20261225T023000Z
+SUMMARY:🎫 신주쿠역 JR 표 수령 (12/27 복귀표도!)
+DESCRIPTION:지정석 발매기 → 티켓 수령 → JR-EAST 열차 예약
+  → QR 스캔 (승차권·특급권 둘 다).\n12/27 가와구치코→
+ 신주쿠 표도 여기서 같이 뽑기 (가와구치코역에선 못 뽑
+ 음).\n中央西改札 안 베이비 휴게실에서 수유·기저귀.\n\
+ n일정표: https://kdk2121.github.io/tokyo-family-trip/
+URL:https://kdk2121.github.io/tokyo-family-trip/
+LOCATION:JR新宿駅
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:🎫 신주쿠역 JR 표 수령 (12/27 복귀표도!)
+TRIGGER:-PT30M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:tokyo2026-fuji-93@kdk2121.github.io
+DTSTAMP:20261215T120000Z
+DTSTART:20261225T023400Z
+DTEND:20261225T043100Z
+SUMMARY:🚆 후지카이유 93호 신주쿠 → 가와구치코
+DESCRIPTION:13:31 도착 · 이날 마지막 직통 · 가족 3명 (아기 
+ 무료).\n\n일정표: https://kdk2121.github.io/tokyo-family-trip/
+URL:https://kdk2121.github.io/tokyo-family-trip/
+LOCATION:JR新宿駅
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:🚆 후지카이유 93호 신주쿠 → 가와구치코
+TRIGGER:-PT15M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:tokyo2026-car-pick@kdk2121.github.io
+DTSTAMP:20261215T120000Z
+DTSTART:20261225T044500Z
+DTEND:20261225T051500Z
+SUMMARY:🚗 렌터카 수령 (가와구치코)
+DESCRIPTION:아기 카시트 · 겨울 타이어 확인 · 국제면허 + 
+ 한국 면허 + 여권.\n반납은 12/27 08:00.\n\n일정표: https://kdk2
+ 121.github.io/tokyo-family-trip/
+URL:https://kdk2121.github.io/tokyo-family-trip/
+LOCATION:トヨタレンタカー 富士河口湖店
+END:VEVENT
+BEGIN:VEVENT
+UID:tokyo2026-bro-pick@kdk2121.github.io
+DTSTAMP:20261215T120000Z
+DTSTART:20261225T065100Z
+DTEND:20261225T070100Z
+SUMMARY:👋 처남 픽업 · 가와구치코역
+DESCRIPTION:처남: 신주쿠 13:30 かいじ27号 → 오쓰키 14:57 후
+ 지산뷰특급 13호 → 15:51 도착.\n\n일정표: https://kdk2121.gith
+ ub.io/tokyo-family-trip/
+URL:https://kdk2121.github.io/tokyo-family-trip/
+LOCATION:河口湖駅
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:👋 처남 픽업 · 가와구치코역
+TRIGGER:-PT20M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:tokyo2026-miya-in@kdk2121.github.io
+DTSTAMP:20261215T120000Z
+DTSTART:20261225T070000Z
+DTEND:20261225T073000Z
+SUMMARY:🏠 MIYA HOUSE 체크인
+DESCRIPTION:열쇠함 셀프 체크인 · 무료 주차 2대.\n사우나 
+ 최고 110℃ — 아기 접근 주의.\n\n일정표: https://kdk2121.gith
+ ub.io/tokyo-family-trip/
+URL:https://kdk2121.github.io/tokyo-family-trip/
+LOCATION:山梨県南都留郡富士河口湖町小立1687-2
+END:VEVENT
+BEGIN:VEVENT
+UID:tokyo2026-yurari@kdk2121.github.io
+DTSTAMP:20261215T120000Z
+DTSTART:20261226T070000Z
+DTEND:20261226T090000Z
+SUMMARY:♨️ 유라리 온천 (꼭 가기)
+DESCRIPTION:해 지는 16:30쯤 노천탕에서 후지산 · 10~22시 (마
+ 지막 입장 21시).\n기저귀 찬 아기는 탕에 못 들어감 → 
+ 아기 욕조\, 어른은 교대.\n숙소에서 차로 약 20분.\n\n일
+ 정표: https://kdk2121.github.io/tokyo-family-trip/
+URL:https://kdk2121.github.io/tokyo-family-trip/
+LOCATION:富士眺望の湯ゆらり
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:♨️ 유라리 온천 (꼭 가기)
+TRIGGER:-PT45M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:tokyo2026-miya-out@kdk2121.github.io
+DTSTAMP:20261215T120000Z
+DTSTART:20261226T223000Z
+DTEND:20261226T225000Z
+SUMMARY:🏠 MIYA HOUSE 출발 (수유 마치고)
+DESCRIPTION:가와구치코역·오쓰키역엔 수유실 없음 · 기저
+ 귀는 가와구치코역에서 갈고 타기.\n\n일정표: https://kdk21
+ 21.github.io/tokyo-family-trip/
+URL:https://kdk2121.github.io/tokyo-family-trip/
+LOCATION:山梨県南都留郡富士河口湖町小立1687-2
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:🏠 MIYA HOUSE 출발 (수유 마치고)
+TRIGGER:-PT30M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:tokyo2026-car-return@kdk2121.github.io
+DTSTAMP:20261215T120000Z
+DTSTART:20261226T230000Z
+DTEND:20261226T232000Z
+SUMMARY:🚗 렌터카 반납 → 걸어서 가와구치코역
+DESCRIPTION:일정표: https://kdk2121.github.io/tokyo-family-trip/
+URL:https://kdk2121.github.io/tokyo-family-trip/
+LOCATION:トヨタレンタカー 富士河口湖店
+END:VEVENT
+BEGIN:VEVENT
+UID:tokyo2026-train-back@kdk2121.github.io
+DTSTAMP:20261215T120000Z
+DTSTART:20261227T000000Z
+DTEND:20261227T022600Z
+SUMMARY:🚆 가와구치코 09:00 → 오쓰키 10:24 환승 → 신주쿠
+  11:26 (그린석)
+DESCRIPTION:어른 4 · 가와구치코역은 자동 개찰구 없음 → 
+ 승차권을 역무원에게.\n오쓰키 환승 개찰구엔 승차권만 
+ 넣기 (특급권은 넣지 않음).\n\n일정표: https://kdk2121.github.
+ io/tokyo-family-trip/
+URL:https://kdk2121.github.io/tokyo-family-trip/
+LOCATION:河口湖駅
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:🚆 가와구치코 09:00 → 오쓰키 10:24 환승 → 신
+ 주쿠 11:26 (그린석)
+TRIGGER:-PT15M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:tokyo2026-nex-buy@kdk2121.github.io
+DTSTAMP:20261215T120000Z
+DTSTART:20261227T030000Z
+DTEND:20261227T033000Z
+SUMMARY:🎫 도쿄역에서 내일 N'EX 표 사기
+DESCRIPTION:마루노우치 북쪽 출구 개찰구 나와서 왼쪽 · 8:3
+ 0~19:00.\n12/28 07:31 N'EX 5호 → 나리타 · 어른 3.\n\n일정표: h
+ ttps://kdk2121.github.io/tokyo-family-trip/
+URL:https://kdk2121.github.io/tokyo-family-trip/
+LOCATION:JR EAST Travel Service Center 東京駅 丸の内北口
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:🎫 도쿄역에서 내일 N'EX 표 사기
+TRIGGER:PT0S
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:tokyo2026-maru-in@kdk2121.github.io
+DTSTAMP:20261215T120000Z
+DTSTART:20261227T060000Z
+DTEND:20261227T063000Z
+SUMMARY:🏨 마루노우치 호텔 체크인
+DESCRIPTION:2실 · 아기 침대 요청했는지 확인 · 도시세 현
+ 장 결제.\n\n일정표: https://kdk2121.github.io/tokyo-family-trip/
+URL:https://kdk2121.github.io/tokyo-family-trip/
+LOCATION:丸ノ内ホテル 東京都千代田区丸の内1-6-3
+END:VEVENT
+BEGIN:VEVENT
+UID:tokyo2026-nex-go@kdk2121.github.io
+DTSTAMP:20261215T120000Z
+DTSTART:20261227T221000Z
+DTEND:20261227T234400Z
+SUMMARY:🚆 호텔 07:10 출발 → N'EX 5호 07:31 → 나리타 T1
+DESCRIPTION:N'EX 승강장은 지하 5층 総武線 승강장 · 유모차
+ ·짐 있으니 여유 있게.\n제2터미널에 먼저 서고 종점 成
+ 田空港역(T1)에서 내리기 · 진에어 T1 북쪽 윙.\n호텔에서
+  수유·분유 마치고 출발.\n\n일정표: https://kdk2121.github.io/
+ tokyo-family-trip/
+URL:https://kdk2121.github.io/tokyo-family-trip/
+LOCATION:東京駅
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:🚆 호텔 07:10 출발 → N'EX 5호 07:31 → 나리타 T1
+TRIGGER:-PT40M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:tokyo2026-taxfree@kdk2121.github.io
+DTSTAMP:20261215T120000Z
+DTSTART:20261227T235000Z
+DTEND:20261228T002000Z
+SUMMARY:🧾 면세 환급 키오스크 (짐 맡기기 전!)
+DESCRIPTION:여권 + 산 물건 전부 가지고 · 영수증 한 장의 
+ 물건 중 하나라도 없으면 그 영수증 전체가 안 됨.\n\n일
+ 정표: https://kdk2121.github.io/tokyo-family-trip/
+URL:https://kdk2121.github.io/tokyo-family-trip/
+LOCATION:成田空港 第1ターミナル
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:🧾 면세 환급 키오스크 (짐 맡기기 전!)
+TRIGGER:PT0S
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:tokyo2026-fly-back@kdk2121.github.io
+DTSTAMP:20261215T120000Z
+DTSTART:20261228T021000Z
+DTEND:20261228T045000Z
+SUMMARY:✈️ 진에어 LJ0212 나리타 T1 → 인천
+DESCRIPTION:13:50 인천 도착.\n출국 심사 후 11번·21번 게이트 
+ 근처 베이비룸에서 마지막 수유·기저귀.\n\n일정표: https
+ ://kdk2121.github.io/tokyo-family-trip/
+URL:https://kdk2121.github.io/tokyo-family-trip/
+LOCATION:成田空港 第1ターミナル
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:✈️ 진에어 LJ0212 나리타 T1 → 인천
+TRIGGER:-PT60M
+END:VALARM
+END:VEVENT
+END:VCALENDAR
