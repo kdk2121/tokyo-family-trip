@@ -10,18 +10,21 @@ X-PUBLISHED-TTL:PT12H
 BEGIN:VEVENT
 UID:tokyo2026-car-book@kdk2121.github.io
 DTSTAMP:20261215T120000Z
-DTSTART:20261216T000000Z
-DTEND:20261216T001500Z
-SUMMARY:🚗 [도쿄여행] 렌터카 확정 (마감 12/18)
-DESCRIPTION:12/27 08:00에 반납되는 곳이어야 함 (토요타 후지
- 카와구치코점 8~20시 추천).\n9시에 여는 곳(J넷 등)은 27일
-  아침 반납 불가 → 무료취소 12/18까지.\n7~8인승 · 아기 
- 카시트 · 겨울 타이어.\n\n일정표: https://kdk2121.github.io/tok
- yo-family-trip/
+DTSTART:20261218T010000Z
+DTEND:20261218T011500Z
+SUMMARY:🚗 [도쿄여행] 렌터카 아기 카시트 요청 (닛폰렌터
+ 카)
+DESCRIPTION:렌터카는 12/17 Trip.com으로 예약 완료 (닛폰렌터
+ 카 후지산 가와구치코 · 세레나급 7인승).\nTrip.com 예약
+ 엔 카시트가 없음 → 영업소에 1세 미만용 베이비시트 
+ 요청 (유나 키·몸무게 같이).\n무료 취소는 12/24 14:00(일
+ 본 시간)까지.\n\n일정표: https://kdk2121.github.io/tokyo-family-tr
+ ip/
 URL:https://kdk2121.github.io/tokyo-family-trip/
 BEGIN:VALARM
 ACTION:DISPLAY
-DESCRIPTION:🚗 [도쿄여행] 렌터카 확정 (마감 12/18)
+DESCRIPTION:🚗 [도쿄여행] 렌터카 아기 카시트 요청 (닛폰
+ 렌터카)
 TRIGGER:PT0S
 END:VALARM
 END:VEVENT
@@ -49,18 +52,17 @@ UID:tokyo2026-deadline-1218@kdk2121.github.io
 DTSTAMP:20261215T120000Z
 DTSTART:20261218T000000Z
 DTEND:20261218T001500Z
-SUMMARY:⏰ [도쿄여행] 오늘 마감: 호텔 자동결제 · 렌터카 
- 무료취소 · MIYA HOUSE
-DESCRIPTION:· 마루노우치 호텔 Trip.com 자동결제일\n· 렌터
- 카 무료취소 마지막 날\n· MIYA HOUSE 에어비앤비 예약 확
- 정 확인 (12/18 전 취소해야 부분 환불)\n· 호스트에게 요
- 청: 다다미방 이불 · 계단 안전문 · 사우나 문 잠금\n\n
- 일정표: https://kdk2121.github.io/tokyo-family-trip/
+SUMMARY:⏰ [도쿄여행] 오늘 마감: 호텔 자동결제 · MIYA HOUSE
+DESCRIPTION:· 마루노우치 호텔 Trip.com 자동결제일\n· MIYA HOU
+ SE 에어비앤비 예약 확정 확인 (12/18 전 취소해야 부분 환
+ 불)\n· 호스트 답변 받음 (12/17): 아기 이불·의자·욕조·
+ 계단 안전문 없음 → 일정표 '챙길 것' 확인\n\n일정표: ht
+ tps://kdk2121.github.io/tokyo-family-trip/
 URL:https://kdk2121.github.io/tokyo-family-trip/
 BEGIN:VALARM
 ACTION:DISPLAY
-DESCRIPTION:⏰ [도쿄여행] 오늘 마감: 호텔 자동결제 · 렌터
- 카 무료취소 · MIYA HOUSE
+DESCRIPTION:⏰ [도쿄여행] 오늘 마감: 호텔 자동결제 · MIYA H
+ OUSE
 TRIGGER:PT0S
 END:VALARM
 END:VEVENT
@@ -295,15 +297,20 @@ UID:tokyo2026-car-pick@kdk2121.github.io
 DTSTAMP:20261215T120000Z
 DTSTART:20261225T044500Z
 DTEND:20261225T051500Z
-SUMMARY:🚗 렌터카 수령 (가와구치코)
-DESCRIPTION:아기 카시트 · 겨울 타이어 확인 · 국제면허 + 
- 한국 면허 + 여권.\n부부 둘 다 운전 → 둘 다 카운터에서
-  면허 보여주고 운전자로 등록.\n반납은 12/27 08:00.\n12/26
- 이 흐림 예보면 오늘 오후 로프웨이 (역에서 차 3분 · 마
- 지막 상행 16:20) → 일정표 '날씨별 변경안' B안.\n\n일정
- 표: https://kdk2121.github.io/tokyo-family-trip/
+SUMMARY:🚗 렌터카 수령 · 닛폰렌터카 (예약 14:00)
+DESCRIPTION:역에서 걸어서 3분 (역 나와서 오른쪽) · 닛산 
+ 세레나급 7인승 · 겨울 타이어·내비 포함 · 보증금 없
+ 음.\n한국 면허증 원본 + 국제운전면허증 + 여권 + 운전자
+  명의 신용카드 + Trip.com 예약 바우처.\n부부 둘 다 운전 
+ → 둘 다 카운터에서 면허 보여주고 운전자로 등록 (추
+ 가 운전자 2명 포함).\n요청해 둔 아기 카시트 확인 · 차 
+ 긁힘 사진 찍어 두기.\n반납은 12/27 08:00 · 기름 가득 채
+ 워서.\n12/26이 흐림 예보면 오늘 오후 로프웨이 (역에서 
+ 차 3분 · 마지막 상행 16:20) → 일정표 '날씨별 변경안' B
+ 안.\n\n일정표: https://kdk2121.github.io/tokyo-family-trip/
 URL:https://kdk2121.github.io/tokyo-family-trip/
-LOCATION:トヨタレンタカー 富士河口湖店
+LOCATION:ニッポンレンタカー 富士山河口湖営業所 山梨県
+ 南都留郡富士河口湖町船津3706-7
 END:VEVENT
 BEGIN:VEVENT
 UID:tokyo2026-bro-pick@kdk2121.github.io
@@ -478,10 +485,15 @@ UID:tokyo2026-car-return@kdk2121.github.io
 DTSTAMP:20261215T120000Z
 DTSTART:20261226T230000Z
 DTEND:20261226T232000Z
-SUMMARY:🚗 렌터카 반납 → 걸어서 가와구치코역
-DESCRIPTION:일정표: https://kdk2121.github.io/tokyo-family-trip/
+SUMMARY:🚗 렌터카 반납 (닛폰렌터카) → 걸어서 가와구치
+ 코역
+DESCRIPTION:매일 08:00 오픈 · 기름 가득 채워 반납 (26일 저
+ 녁에 주유 · 영수증 챙기기).\n반납 후 역까지 걸어서 3
+ 분 → 09:00 열차.\n\n일정표: https://kdk2121.github.io/tokyo-family
+ -trip/
 URL:https://kdk2121.github.io/tokyo-family-trip/
-LOCATION:トヨタレンタカー 富士河口湖店
+LOCATION:ニッポンレンタカー 富士山河口湖営業所 山梨県
+ 南都留郡富士河口湖町船津3706-7
 END:VEVENT
 BEGIN:VEVENT
 UID:tokyo2026-train-back@kdk2121.github.io
