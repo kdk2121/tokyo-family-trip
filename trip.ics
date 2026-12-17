@@ -10,21 +10,22 @@ X-PUBLISHED-TTL:PT12H
 BEGIN:VEVENT
 UID:tokyo2026-car-book@kdk2121.github.io
 DTSTAMP:20261215T120000Z
-DTSTART:20261218T010000Z
-DTEND:20261218T011500Z
-SUMMARY:🚗 [도쿄여행] 렌터카 아기 카시트 요청 (닛폰렌터
- 카)
+DTSTART:20261219T010000Z
+DTEND:20261219T011500Z
+SUMMARY:🚗 [도쿄여행] 렌터카 아기 카시트 답변 확인 (트
+ 립닷컴 앱 메시지)
 DESCRIPTION:렌터카는 12/17 Trip.com으로 예약 완료 (닛폰렌터
- 카 후지산 가와구치코 · 세레나급 7인승).\nTrip.com 예약
- 엔 카시트가 없음 → 영업소에 1세 미만용 베이비시트 
- 요청 (유나 키·몸무게 같이).\n무료 취소는 12/24 14:00(일
- 본 시간)까지.\n\n일정표: https://kdk2121.github.io/tokyo-family-tr
- ip/
+ 카 후지산 가와구치코 · 세레나급 7인승).\n12/17 트립닷
+ 컴 상담원 통해 1세 미만용 베이비시트 + 카운터 면책(CDW
+ )·NOC 추가 가능 여부를 업체에 문의함.\n답은 트립닷컴 
+ 앱 > 메시지로 옴 → 안 오면 영업소 050-1712-2693에 전화.\n
+ 무료 취소는 12/24 14:00(일본 시간)까지.\n\n일정표: https://k
+ dk2121.github.io/tokyo-family-trip/
 URL:https://kdk2121.github.io/tokyo-family-trip/
 BEGIN:VALARM
 ACTION:DISPLAY
-DESCRIPTION:🚗 [도쿄여행] 렌터카 아기 카시트 요청 (닛폰
- 렌터카)
+DESCRIPTION:🚗 [도쿄여행] 렌터카 아기 카시트 답변 확인 (
+ 트립닷컴 앱 메시지)
 TRIGGER:PT0S
 END:VALARM
 END:VEVENT
