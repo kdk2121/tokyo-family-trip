@@ -254,6 +254,21 @@
 
   a { color: var(--blue-deep); }
 
+  /* ---- Baby packing checklist ---- */
+  .packbar { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; margin: 0 0 12px; font-size: 13px; color: var(--ink-soft); }
+  .packbar b { color: var(--blue-deep); }
+  .packbar button { font: inherit; font-size: 12px; padding: 3px 10px; border-radius: 10px; border: 1px solid var(--line); background: var(--card); color: var(--ink-soft); cursor: pointer; }
+  .pack { display: grid; grid-template-columns: repeat(auto-fill, minmax(290px, 1fr)); gap: 12px; }
+  .pgroup { background: var(--card); border: 1px solid var(--line); border-radius: 12px; padding: 12px 14px; box-shadow: var(--shadow); }
+  .pgroup.warn { border-color: var(--red); }
+  .pgroup h3 { margin: 0 0 8px; font-size: 14.5px; }
+  .pgroup ul { list-style: none; margin: 0; padding: 0; display: grid; gap: 7px; }
+  .pgroup label { display: flex; gap: 8px; align-items: flex-start; font-size: 13.5px; line-height: 1.45; cursor: pointer; }
+  .pgroup input { margin: 3px 0 0; width: 16px; height: 16px; flex: none; accent-color: var(--green); }
+  .pgroup input:checked + span { color: var(--ink-faint); text-decoration: line-through; }
+  .pgroup .k { color: var(--ink-soft); font-size: 12.5px; }
+  .pgroup p.note { margin: 0; font-size: 13px; color: var(--ink-soft); line-height: 1.5; }
+
   /* ---- Weather ---- */
   .wxgrid { display: grid; grid-template-columns: repeat(5, 1fr); gap: 10px; }
   .wxday { background: var(--card); border: 1px solid var(--line); border-radius: 12px; padding: 12px 10px; text-align: center; box-shadow: var(--shadow); }
@@ -531,7 +546,7 @@
     </div>
   </div>
 
-  <nav class="toc" aria-label="바로가기"><a href="#wx">🌤️ 날씨</a><a href="#wxplan">🌦️ 날씨별 변경안</a><a href="#tripmap">🗺️ 여행 지도</a><a href="#days">📅 일정</a><a href="#nursing">🍼 수유실</a><a href="#near">🛒 후지집 주변</a><a href="#food">🍽️ 먹을 곳</a><a href="#deals">🎁 할인·꿀팁</a><a href="#car">🚗 렌터카</a><a href="#lights">✨ 일루미네이션</a><a href="#todo">✅ To-Do</a></nav>
+  <nav class="toc" aria-label="바로가기"><a href="#wx">🌤️ 날씨</a><a href="#wxplan">🌦️ 날씨별 변경안</a><a href="#tripmap">🗺️ 여행 지도</a><a href="#days">📅 일정</a><a href="#nursing">🍼 수유실</a><a href="#near">🛒 후지집 주변</a><a href="#food">🍽️ 먹을 곳</a><a href="#deals">🎁 할인·꿀팁</a><a href="#car">🚗 렌터카</a><a href="#lights">✨ 일루미네이션</a><a href="#todo">✅ To-Do</a><a href="#pack">🧳 아기 짐</a></nav>
 
   <div class="callout cool calbox" id="cal"><b>📅 내 캘린더에 넣기</b> — 출발 전 할 일 8개 + 여행 중 일정 24개 (알림 포함)<br>
     <a class="map cal" href="trip.ics">한 번에 가져오기</a><a class="map cal" href="webcal://kdk2121.github.io/tokyo-family-trip/trip.ics">구독하기</a><br>
@@ -1265,7 +1280,104 @@
   </ul>
 
   <div class="callout cool">
-    <b>🌡️ 12월 말 후지산 주변</b> — 아침 영하권. 아기 방한복·모자·담요 필수. 맑은 날은 아침에 후지산이 가장 잘 보이고 오후엔 구름이 끼기 쉬움.
+    <b>🌡️ 12월 말 후지산 주변</b> — 아침 영하권. 아기 방한은 <b>풋머프(유모차) · 구스다운 아기띠 워머 · 모자 · 담요</b>로 (아래 <a href="#pack">🧳 아기 준비물</a>). 맑은 날은 아침에 후지산이 가장 잘 보이고 오후엔 구름이 끼기 쉬움.
+  </div>
+
+  <!-- Baby packing checklist -->
+  <h2 class="section-title" id="pack">🧳 아기 준비물 (유나 · 10개월)</h2>
+  <p class="section-sub">눌러서 체크 · <b>체크는 이 폰(브라우저)에만 저장</b>돼요 — 같이 보려면 한 폰으로 · 12/20 정리 (MIYA HOUSE 호스트 답변 · 12/24~25 비 예보 반영)</p>
+  <div class="packbar"><span>챙긴 것 <b id="packcount">0 / 0</b></span><button type="button" id="packreset">체크 모두 지우기</button></div>
+  <div class="pack">
+    <div class="pgroup warn">
+      <h3>⚠️ 출발 전 할 것</h3>
+      <ul>
+        <li><label><input type="checkbox" data-k="pre-med"><span>소아과에서 여행용 상비약 처방 <span class="k">(해열제 2종 · 정장제 · 콧물약)</span></span></label></li>
+        <li><label><input type="checkbox" data-k="pre-ins"><span>여행자보험에 유나 들어갔는지 확인</span></label></li>
+        <li><label><input type="checkbox" data-k="pre-height"><span>유나 키 재기 <span class="k">— 렌터카 베이비시트는 75cm까지 · 넘으면 12/25 카운터에서 차일드시트로</span></span></label></li>
+        <li><label><input type="checkbox" data-k="pre-vjw"><span>Visit Japan Web QR 4명 등록 · 캡처 <span class="k">(12/22까지)</span></span></label></li>
+      </ul>
+    </div>
+    <div class="pgroup">
+      <h3>📄 서류</h3>
+      <ul>
+        <li><label><input type="checkbox" data-k="doc-passport"><span>유나 여권</span></label></li>
+        <li><label><input type="checkbox" data-k="doc-ins"><span>여행자보험 증서 (폰 캡처)</span></label></li>
+      </ul>
+    </div>
+    <div class="pgroup">
+      <h3>✈️ 기내 가방 <span class="k">(12/24 집 → 힐튼 약 10시간)</span></h3>
+      <ul>
+        <li><label><input type="checkbox" data-k="cab-diaper"><span>기저귀 8~10개 · 물티슈 · 기저귀 갈이 매트</span></label></li>
+        <li><label><input type="checkbox" data-k="cab-bag"><span>냄새 막는 기저귀 봉투 · 지퍼백 <span class="k">— 일본은 쓰레기통이 거의 없음</span></span></label></li>
+        <li><label><input type="checkbox" data-k="cab-milk"><span>분유 4~5회분 소분 · 젖병 2개</span></label></li>
+        <li><label><input type="checkbox" data-k="cab-thermos"><span>보온병 (뜨거운 물) <span class="k">— 아기용 액체는 100ml 넘어도 보안검색에서 꺼내 보여 주면 OK</span></span></label></li>
+        <li><label><input type="checkbox" data-k="cab-pacifier"><span>이착륙 때 물릴 젖병·쪽쪽이 <span class="k">(귀 먹먹함)</span></span></label></li>
+        <li><label><input type="checkbox" data-k="cab-clothes"><span>여벌 옷 2벌 + 부모 여벌 상의 1</span></label></li>
+        <li><label><input type="checkbox" data-k="cab-cape"><span>수유 케이프 · 얇은 담요</span></label></li>
+        <li><label><input type="checkbox" data-k="cab-toy"><span>장난감 2~3개 · 떡뻥</span></label></li>
+        <li><label><input type="checkbox" data-k="cab-food"><span>쌀·채소 이유식 파우치 1~2 · 숟가락 · 일회용 턱받이</span></label></li>
+        <li><label><input type="checkbox" data-k="cab-med"><span>해열제 · 체온계 <span class="k">(바로 꺼낼 수 있게)</span></span></label></li>
+      </ul>
+    </div>
+    <div class="pgroup">
+      <h3>🚼 이동 · 방한</h3>
+      <ul>
+        <li><label><input type="checkbox" data-k="mv-stroller"><span>유모차 + 부가부 윈터 풋머프 <span class="k">— 위탁할 땐 풋머프 빼서 기내로</span></span></label></li>
+        <li><label><input type="checkbox" data-k="mv-rain"><span>유모차 레인커버 <span class="k">— 12/24~25 비 예보 · 풋머프 겉감은 발수(완전 방수 아님)</span></span></label></li>
+        <li><label><input type="checkbox" data-k="mv-carrier"><span>아기띠 + 케라타 구스다운 워머 <span class="k">— 츄레이토 계단 · 로프웨이 · 비 오는 날은 다운이 젖지 않게 유모차 위주</span></span></label></li>
+        <li><label><input type="checkbox" data-k="mv-blanket"><span>담요 1장 <span class="k">— 카시트에선 두꺼운 옷 대신 담요 · 안고 이동할 때도</span></span></label></li>
+        <li><label><input type="checkbox" data-k="mv-hat"><span>귀 덮는 모자 · 장갑 · 레그워머나 두꺼운 양말</span></label></li>
+        <li><label><input type="checkbox" data-k="mv-layer"><span>겹쳐 입힐 옷: 내복 + 맨투맨·니트 + 두꺼운 가디건 <span class="k">(패딩 점퍼 없어도 됨)</span></span></label></li>
+        <li><label><input type="checkbox" data-k="mv-raincoat"><span>아기 우비 <span class="k">(있으면)</span></span></label></li>
+      </ul>
+      <p class="note" style="margin-top:8px">🚗 집 카시트는 안 가져가요 — 렌터카 베이비시트 확정(12/18).</p>
+    </div>
+    <div class="pgroup">
+      <h3>👕 옷 <span class="k">(숙소에 세탁건조기 있음 → 줄여도 됨)</span></h3>
+      <ul>
+        <li><label><input type="checkbox" data-k="cl-inner"><span>내복 3~4벌</span></label></li>
+        <li><label><input type="checkbox" data-k="cl-outer"><span>외출복 3~4벌</span></label></li>
+        <li><label><input type="checkbox" data-k="cl-socks"><span>양말 넉넉히</span></label></li>
+        <li><label><input type="checkbox" data-k="cl-sleep"><span>수면조끼</span></label></li>
+      </ul>
+    </div>
+    <div class="pgroup">
+      <h3>🍼 먹기</h3>
+      <ul>
+        <li><label><input type="checkbox" data-k="eat-formula"><span>평소 분유 5일치 + 여유 <span class="k">— 일본 분유로 갑자기 바꾸지 않기 (비상용만)</span></span></label></li>
+        <li><label><input type="checkbox" data-k="eat-bottle"><span>젖병 3개 · 세정제 · 솔 <span class="k">(또는 일회용 젖병)</span></span></label></li>
+        <li><label><input type="checkbox" data-k="eat-steril"><span>젖병 전자레인지 소독팩 <span class="k">(MIYA HOUSE 전자레인지·전기포트 있음)</span></span></label></li>
+        <li><label><input type="checkbox" data-k="eat-cup"><span>빨대컵 · 간식(떡뻥)</span></label></li>
+        <li><label><input type="checkbox" data-k="eat-babyfood"><span>쌀·채소 이유식</span></label></li>
+      </ul>
+      <p class="note" style="margin-top:8px">🚫 <b>소고기 등 고기 든 이유식은 일본 반입 금지</b> (레토르트도 해당) → 고기 이유식은 현지 와코도(和光堂).</p>
+    </div>
+    <div class="pgroup">
+      <h3>🏠 MIYA HOUSE용 <span class="k">(호스트 답변 기준)</span></h3>
+      <ul>
+        <li><label><input type="checkbox" data-k="mh-futon"><span>아기 이불이나 슬리핑백 <span class="k">— 베드인베드만 있고 아기 이불 없음</span></span></label></li>
+        <li><label><input type="checkbox" data-k="mh-chair"><span>휴대용 천 의자벨트 <span class="k">— 아기 의자 없음 (아이 식기는 있음)</span></span></label></li>
+        <li><label><input type="checkbox" data-k="mh-bath"><span>목욕 의자나 접이식 욕조 <span class="k">— 아기 욕조 없음 · 짐 많으면 부모가 안고 입욕 · 자쿠지 X</span></span></label></li>
+        <li><label><input type="checkbox" data-k="mh-mat"><span>놀이매트나 큰 담요 <span class="k">— 바닥 난방 없음</span></span></label></li>
+        <li><label><input type="checkbox" data-k="mh-sleep"><span>애착 인형·이불 · 백색소음 앱</span></label></li>
+      </ul>
+      <p class="note" style="margin-top:8px">계단 안전문 없음 → 다다미방 미닫이문 닫고 놀기 · 재우는 곳은 침실2나 다다미방(에어컨 있음) · 가스 팬히터 바람구멍 주의.</p>
+    </div>
+    <div class="pgroup">
+      <h3>🛁 씻기 · 💊 약</h3>
+      <ul>
+        <li><label><input type="checkbox" data-k="wash-shampoo"><span>아기 샴푸·바디워시 작은 통</span></label></li>
+        <li><label><input type="checkbox" data-k="wash-lotion"><span>보습 크림 <span class="k">(호텔 난방 건조)</span> · 기저귀 크림</span></label></li>
+        <li><label><input type="checkbox" data-k="wash-nail"><span>손톱깎이 · 콧물흡입기 · 식염수</span></label></li>
+        <li><label><input type="checkbox" data-k="med-fever"><span>해열제 2종 <span class="k">(아세트아미노펜 · 이부프로펜 계열)</span> + 계량 스포이드</span></label></li>
+        <li><label><input type="checkbox" data-k="med-etc"><span>정장제 · 콧물약 (처방) · 밴드</span></label></li>
+      </ul>
+      <p class="note" style="margin-top:8px">아플 땐 → 위 "아기가 아플 때"(후지·도부 소아 초기구급센터) · 위급하면 119.</p>
+    </div>
+    <div class="pgroup">
+      <h3>🛒 일본에서 사도 되는 것</h3>
+      <p class="note">기저귀는 가는 날 + 이틀치만 들고 가고 나머지는 <b>포레스트몰 산드럭</b>(가와구치코)에서 — kg으로 고르기: 메리즈(メリーズ) 테이프 <b>M 6~11kg · L 9~14kg</b>. 고기 이유식 와코도(和光堂) · 엉덩이 물티슈 おしりふき · 액상 분유 液体ミルク도 있음.</p>
+    </div>
   </div>
 
   <footer>
@@ -1619,6 +1731,36 @@
     var ro = new ResizeObserver(function () { map.invalidateSize(); });
     ro.observe(box);
   })();
+})();
+</script>
+<script>
+// ---- Baby packing checklist: saved in this browser only ----
+(function () {
+  var KEY = 'babypack-v1';
+  var inputs = document.querySelectorAll('.pack input[type="checkbox"]');
+  var countEl = document.getElementById('packcount');
+  var resetEl = document.getElementById('packreset');
+  if (!inputs.length || !countEl) return;
+  var saved = {};
+  try { saved = JSON.parse(localStorage.getItem(KEY) || '{}') || {}; } catch (e) { saved = {}; }
+  function save() { try { localStorage.setItem(KEY, JSON.stringify(saved)); } catch (e) {} }
+  function update() {
+    var n = 0;
+    Array.prototype.forEach.call(inputs, function (el) { if (el.checked) n++; });
+    countEl.textContent = n + ' / ' + inputs.length;
+  }
+  Array.prototype.forEach.call(inputs, function (el) {
+    var k = el.getAttribute('data-k');
+    if (saved[k]) el.checked = true;
+    el.addEventListener('change', function () { saved[k] = el.checked; save(); update(); });
+  });
+  if (resetEl) resetEl.addEventListener('click', function () {
+    if (!window.confirm('체크를 모두 지울까요?')) return;
+    saved = {}; save();
+    Array.prototype.forEach.call(inputs, function (el) { el.checked = false; });
+    update();
+  });
+  update();
 })();
 </script>
 </body>
