@@ -143,6 +143,25 @@ TRIGGER:PT0S
 END:VALARM
 END:VEVENT
 BEGIN:VEVENT
+UID:tokyo2026-parking-decide@kdk2121.github.io
+DTSTAMP:20261215T120000Z
+DTSTART:20261222T233000Z
+DTEND:20261222T234500Z
+SUMMARY:🅿️ [도쿄여행] 인천 T2 주차 정하기 (09:30 마감)
+DESCRIPTION:에어픽(주차벅스 실내) 무료 취소는 오늘 09:30까
+ 지.\n아마노 확정이면 에어픽 취소 / 아니면 아마노 대기
+  취소(나중에 자동 확정되면 노쇼).\n주차벅스에 전화해 
+ 예약 확인 + 내일 만나는 출입문 확인.\n\n일정표: https://k
+ dk2121.github.io/tokyo-family-trip/
+URL:https://kdk2121.github.io/tokyo-family-trip/
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:🅿️ [도쿄여행] 인천 T2 주차 정하기 (09:30 마감
+ )
+TRIGGER:PT0S
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
 UID:tokyo2026-pack@kdk2121.github.io
 DTSTAMP:20261215T120000Z
 DTSTART:20261223T110000Z
@@ -159,6 +178,25 @@ BEGIN:VALARM
 ACTION:DISPLAY
 DESCRIPTION:🧳 [도쿄여행] 출발 전날 챙기기
 TRIGGER:PT0S
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:tokyo2026-park-drop@kdk2121.github.io
+DTSTAMP:20261215T120000Z
+DTSTART:20261224T003000Z
+DTEND:20261224T004500Z
+SUMMARY:🅿️ 인천 T2 주차벅스에 차 맡기기
+DESCRIPTION:공항 도착 30분 전 업체에 전화 → 맡길 위치 안
+ 내 (번호는 폰/서류함).\nT2 출국장 앞에서 기사에게 인계
+  · 차 4면·계기판 사진 · 블랙박스 켜기 · 귀중품·하이
+ 패스 빼기.\n8만 원은 12/28 찾을 때 현장 결제.\n\n일정표: 
+ https://kdk2121.github.io/tokyo-family-trip/
+URL:https://kdk2121.github.io/tokyo-family-trip/
+LOCATION:인천국제공항 제2여객터미널
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:🅿️ 인천 T2 주차벅스에 차 맡기기
+TRIGGER:-PT30M
 END:VALARM
 END:VEVENT
 BEGIN:VEVENT
@@ -622,6 +660,24 @@ BEGIN:VALARM
 ACTION:DISPLAY
 DESCRIPTION:✈️ 진에어 LJ0212 나리타 T1 → 인천
 TRIGGER:-PT60M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:tokyo2026-park-pick@kdk2121.github.io
+DTSTAMP:20261215T120000Z
+DTSTART:20261228T050000Z
+DTEND:20261228T053000Z
+SUMMARY:🅿️ 인천 도착 · 주차벅스 차 찾기 (14:30)
+DESCRIPTION:착륙하자마자 업체에 전화해 시간 맞추기.\n외
+ 관·주행거리 확인 후 8만 원 결제.\n추가요금 요구하면 
+ 에어픽 카카오톡 채널로 신고.\n\n일정표: https://kdk2121.git
+ hub.io/tokyo-family-trip/
+URL:https://kdk2121.github.io/tokyo-family-trip/
+LOCATION:인천국제공항 제2여객터미널
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:🅿️ 인천 도착 · 주차벅스 차 찾기 (14:30)
+TRIGGER:PT0S
 END:VALARM
 END:VEVENT
 END:VCALENDAR
