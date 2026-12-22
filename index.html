@@ -281,6 +281,7 @@
   .wxday .p { font-size: 11.5px; color: var(--ink-soft); margin: 2px 0 0; }
   .wxday .src { display: inline-block; font-size: 10.5px; font-weight: 700; margin-top: 6px; padding: 1px 7px; border-radius: 9px; background: var(--card-tint); color: var(--blue-deep); }
   .wxday .src.norm { background: transparent; border: 1px dashed var(--line-tint); color: var(--ink-faint); }
+  .wxday .amt { font-weight: 700; color: var(--blue-deep); word-break: keep-all; }
   .wxday .tk { display: block; font-size: 11.5px; margin-top: 6px; padding: 4px 0; }
   .wxnote { font-size: 12.5px; color: var(--ink-faint); margin: 10px 0 0; }
   .wx { display: inline-block; margin-left: 6px; font-weight: 700; color: var(--ink-soft); }
@@ -1542,6 +1543,36 @@
       }).catch(function () { return { at: '', days: {} }; });
   }
   function jtext(code) { return JT[code] ? JT[code].split('|') : null; }
+  // 강수량·적설량: 기상청 공개 예보에 없어서 예측 모델 4개(일본·유럽·독일·미국)의 최소~최대로 보여 줌 (Open-Meteo)
+  var MODELS = ['jma_seamless', 'ecmwf_ifs025', 'icon_seamless', 'gfs_seamless'];
+  function fetchAmt(key) {
+    var l = LOC[key];
+    return fetch('https://api.open-meteo.com/v1/forecast?latitude=' + l.lat + '&longitude=' + l.lon +
+      '&hourly=precipitation,snowfall&timezone=Asia%2FTokyo&forecast_days=8&models=' + MODELS.join(','))
+      .then(function (r) { if (!r.ok) throw new Error(r.status); return r.json(); })
+      .then(function (j) { return j.hourly; }).catch(function () { return null; });
+  }
+  // from ≤ 시각 < to 사이 합계를 모델마다 구해 [최소, 최대]. 값이 빠진 모델은 제외
+  function amtRange(H, name, from, to) {
+    if (!H) return null;
+    var sums = MODELS.map(function (m) {
+      var v = H[name + '_' + m], sum = 0, n = 0; if (!v) return null;
+      for (var i = 0; i < H.time.length; i++) if (H.time[i] >= from && H.time[i] < to) { if (v[i] == null) return null; sum += v[i]; n++; }
+      return n ? sum : null;
+    }).filter(function (x) { return x != null; });
+    return sums.length ? [Math.min.apply(null, sums), Math.max.apply(null, sums)] : null;
+  }
+  function rangeText(r, unit) {
+    if (r[1] < 0.05) return '0' + unit;
+    if (r[1] < 1) return '1' + unit + ' 미만';
+    var a = Math.round(r[0]), b = Math.round(r[1]);
+    return (a === b ? a : a + '~' + b) + unit;
+  }
+  function amtText(H, from, to, snowLabel) {
+    var p = amtRange(H, 'precipitation', from, to), s = amtRange(H, 'snowfall', from, to);
+    return p && s ? '☔ ' + rangeText(p, 'mm') + ' · ❄️ ' + (snowLabel || '눈') + ' ' + rangeText(s, 'cm') : '';
+  }
+  var AMT_P = { tokyo: fetchAmt('tokyo'), kawaguchiko: fetchAmt('kawaguchiko') };
   var JMA_P = { tokyo: fetchJma('tokyo'), kawaguchiko: fetchJma('kawaguchiko') };
   function fetchLoc(key) {
     var l = LOC[key];
@@ -1558,8 +1589,8 @@
         return m;
       }).catch(function () { return {}; });
   }
-  Promise.all([fetchLoc('tokyo'), fetchLoc('kawaguchiko'), JMA_P.tokyo, JMA_P.kawaguchiko]).then(function (res) {
-    var data = { tokyo: res[0], kawaguchiko: res[1] }, jma = { tokyo: res[2], kawaguchiko: res[3] };
+  Promise.all([fetchLoc('tokyo'), fetchLoc('kawaguchiko'), JMA_P.tokyo, JMA_P.kawaguchiko, AMT_P.tokyo, AMT_P.kawaguchiko]).then(function (res) {
+    var data = { tokyo: res[0], kawaguchiko: res[1] }, jma = { tokyo: res[2], kawaguchiko: res[3] }, amt = { tokyo: res[4], kawaguchiko: res[5] };
     var grid = document.getElementById('wxgrid');
     var got = 0;
     grid.innerHTML = '';
@@ -1577,10 +1608,11 @@
       if (w && w.hi != null && w.lo != null) {
         got++;
         var ic = jt || wmo(w.code);
-        var snow = w.snow > 0 && (!jt || jt[1].indexOf('눈') >= 0);
+        var am = amtText(amt[p.loc], p.date + 'T00:00', p.date + 'T24:00');
         html += '<div class="ic" title="' + ic[1] + '">' + ic[0] + '</div>' +
           '<p class="t"><span class="hi">' + Math.round(w.hi) + '°</span> / <span class="lo">' + Math.round(w.lo) + '°</span></p>' +
-          '<p class="p">' + ic[1] + (w.pop != null ? ' · 비/눈 ' + w.pop + '%' : '') + (snow ? ' · 적설 ' + w.snow + 'cm' : '') + '</p>' +
+          '<p class="p">' + ic[1] + (w.pop != null ? ' · 비/눈 ' + w.pop + '%' : '') + '</p>' +
+          (am ? '<p class="p amt">' + am + '</p>' : '') +
           '<span class="src">' + (jt ? '일본 기상청' + (j.rel ? ' · 신뢰도 ' + j.rel : '') : 'Open-Meteo') + '</span>';
         chip = ic[0] + ' ' + Math.round(w.hi) + '°/' + Math.round(w.lo) + '°';
       } else {
@@ -1597,7 +1629,7 @@
     var at = jma.kawaguchiko.at || jma.tokyo.at;
     document.getElementById('wxnote').innerHTML = got
       ? (at ? '<a href="https://www.jma.go.jp/bosai/forecast/" target="_blank" rel="noopener">일본 기상청</a> ' + (+at.slice(5, 7)) + '/' + (+at.slice(8, 10)) + ' ' + at.slice(11, 16) + ' 발표 (하루 3번: 05·11·17시) · 신뢰도 A가 가장 확실하고 C는 바뀌기 쉬움 · 가와구치코 기온은 기상청이 전날부터만 알려 줘서 그전엔 Open-Meteo 값'
-            : '일본 기상청 예보를 못 불러와서 Open-Meteo 예보로 보여줘요') + ' · 12/27 아침은 가와구치코라 도쿄보다 훨씬 추움.'
+            : '일본 기상청 예보를 못 불러와서 Open-Meteo 예보로 보여줘요') + (amt.tokyo || amt.kawaguchiko ? ' · <b>☔ 강수량과 ❄️ 새로 쌓이는 눈은 예측 모델 4개(일본·유럽·독일·미국)의 최소~최대</b>, 폭이 넓으면 아직 불확실하다는 뜻' : '') + ' · 12/27 아침은 가와구치코라 도쿄보다 훨씬 추움.'
       : '예보를 못 불러와서 평년값을 보여줘요 · 아래 tenki.jp 링크로 확인해 주세요.';
   });
 
@@ -1624,8 +1656,8 @@
       OK: ['🙂 눈 예보 없음 → 그대로', '#1F7A4D', '#plan-e']
     };
     var GUST = 15;
-    Promise.all([fetch(url).then(function (r) { if (!r.ok) throw new Error(r.status); return r.json(); }), JMA_P.kawaguchiko]).then(function (both) {
-      var H = both[0].hourly, JD = both[1].days;
+    Promise.all([fetch(url).then(function (r) { if (!r.ok) throw new Error(r.status); return r.json(); }), JMA_P.kawaguchiko, AMT_P.kawaguchiko]).then(function (both) {
+      var H = both[0].hourly, JD = both[1].days, AH = both[2];
       var res = SLOT.map(function (s) {
         var c = [], pop = 0, snow = 0, gust = 0;
         for (var i = 0; i < H.time.length; i++) {
@@ -1648,6 +1680,11 @@
         else code = 'A';
         return { code: code, cloud: cloud, pop: pop, snow: snow, gust: gust };
       });
+      function hh(n) { return (n < 10 ? '0' : '') + n + ':00'; }
+      function aline(s) { // 아침 칸은 전날 낮 12시부터 쌓인 눈이 중요
+        var t = s.am ? amtText(AH, '2026-12-26T12:00', s.d + 'T' + hh(s.h[1]), '전날 낮부터 쌓인 눈') : amtText(AH, s.d + 'T' + hh(s.h[0]), s.d + 'T' + hh(s.h[1] + 1));
+        return t ? '<p class="m">' + t + '</p>' : '';
+      }
       function jline(d) {
         var x = JD[d], t = x && jtext(x.code);
         return t ? '<p class="m">기상청 하루 예보: ' + t[0] + ' ' + t[1] + (x.pop != null ? ' · ' + x.pop + '%' : '') + '</p>' : '';
@@ -1657,8 +1694,8 @@
         if (!r) return '<div class="wa"><p class="k">' + s.k + '</p><p class="r">예보 아직 없음</p><p class="m">출발 2주 전쯤부터 채워져요</p></div>';
         var p = PL[r.code], windy = !s.am && r.gust >= GUST;
         return '<div class="wa" style="--c:' + p[1] + '"><p class="k">' + s.k + '</p><p class="r">' + p[0] + '</p>' +
-          '<p class="m">구름 ' + r.cloud + '% · 비/눈 ' + r.pop + '%' + (r.snow > 0 ? ' · 눈 ' + r.snow.toFixed(1) + 'cm' : '') +
-          (windy ? ' · 💨 돌풍 ' + Math.round(r.gust) + 'm/s' : '') + '</p>' + jline(s.d) +
+          '<p class="m">구름 ' + r.cloud + '% · 비/눈 ' + r.pop + '%' +
+          (windy ? ' · 💨 돌풍 ' + Math.round(r.gust) + 'm/s' : '') + '</p>' + aline(s) + jline(s.d) +
           '<a href="' + p[2] + '">변경안 보기</a>' + (windy ? ' · <a href="#plan-d">로프웨이 운휴 대비</a>' : '') + '</div>';
       }).join('');
       if (res[0] && res[1] && res[0].code === 'A' && /^(B|C|S)$/.test(res[1].code)) {
