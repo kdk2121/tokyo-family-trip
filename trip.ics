@@ -294,6 +294,28 @@ TRIGGER:-PT15M
 END:VALARM
 END:VEVENT
 BEGIN:VEVENT
+UID:tokyo2026-miya-ask@kdk2121.github.io
+DTSTAMP:20261215T120000Z
+DTSTART:20261225T030000Z
+DTEND:20261225T031000Z
+SUMMARY:💬 기차에서 MIYA HOUSE에 일찍 들어갈 수 있는지 묻
+ 기 (에어비앤비 메시지)
+DESCRIPTION:16시 전 입실은 약속 못 하지만 당일 낮 12시쯤 
+ 물어보면 준비 상황을 알려 주겠다고 함 (호스트 답변 12
+ /22).\n보낼 말: 本日宿泊予定の者です。13時半頃に河口
+ 湖駅に到着し、早ければ14時半頃にお宿に着けそうです
+ 。お部屋の準備状況はいかがでしょうか。早めに入室
+ できそうでしたら、お時間を教えていただけますと幸
+ いです。\n\n일정표: https://kdk2121.github.io/tokyo-family-trip/
+URL:https://kdk2121.github.io/tokyo-family-trip/
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:💬 기차에서 MIYA HOUSE에 일찍 들어갈 수 있는지 
+ 묻기 (에어비앤비 메시지)
+TRIGGER:PT0S
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
 UID:tokyo2026-car-pick@kdk2121.github.io
 DTSTAMP:20261215T120000Z
 DTSTART:20261225T044500Z
