@@ -281,6 +281,7 @@
   .wxday .p { font-size: 11.5px; color: var(--ink-soft); margin: 2px 0 0; }
   .wxday .src { display: inline-block; font-size: 10.5px; font-weight: 700; margin-top: 6px; padding: 1px 7px; border-radius: 9px; background: var(--card-tint); color: var(--blue-deep); }
   .wxday .src.norm { background: transparent; border: 1px dashed var(--line-tint); color: var(--ink-faint); }
+  .wxday .tk { display: block; font-size: 11.5px; margin-top: 6px; padding: 4px 0; }
   .wxnote { font-size: 12.5px; color: var(--ink-faint); margin: 10px 0 0; }
   .wx { display: inline-block; margin-left: 6px; font-weight: 700; color: var(--ink-soft); }
   @media (max-width: 560px) { .wxgrid { grid-template-columns: repeat(2, 1fr); } .wxday:last-child { grid-column: span 2; } }
@@ -553,7 +554,7 @@
     <small><b>아이폰</b> "한 번에 가져오기" → <b>모두 추가</b> · <b>구글 캘린더</b> PC에서 파일 받아 <b>설정 → 가져오기</b> · "구독하기"는 일정표가 바뀌면 캘린더도 따라 바뀌지만 알림은 빠질 수 있음</small></div>
 
   <h2 class="section-title" id="wx" style="margin-top:0">🌤️ 날씨</h2>
-  <p class="section-sub">구글처럼 매번 새로 불러와요 · 예보가 아직 없는 날은 12월 말 평년값</p>
+  <p class="section-sub">일본 기상청 공식 예보를 볼 때마다 새로 불러와요 · 날짜마다 tenki.jp 바로가기</p>
   <div class="wxgrid" id="wxgrid"></div>
   <p class="wxnote" id="wxnote">날씨를 불러오는 중…</p>
 
@@ -1443,7 +1444,7 @@
     <a href="https://www.eki-net.com/">えきねっと(에키넷)</a> ·
     <a href="https://www.fuji-yurari.jp/">유라리 공식</a> ·
     <a href="https://tokyo.hiltonjapan.co.jp/access/">힐튼 도쿄 교통·셔틀</a> ·
-    <a href="https://open-meteo.com/">날씨: Open-Meteo</a> ·
+    <a href="https://www.jma.go.jp/bosai/forecast/">날씨: 일본 기상청(気象庁) 홈페이지 예보를 가공</a> · <a href="https://open-meteo.com/">Open-Meteo</a> ·
     <a href="https://www.narita-airport.jp/ja/service/child/baby/">나리타 베이비룸</a> ·
     <a href="https://www.jreast.co.jp/baby/shisetsu/">JR 베이비 휴게실</a> ·
     <a href="https://www.marunouchi.com/information/baby/">마루노우치 베이비룸</a> ·
@@ -1477,17 +1478,18 @@
     document.body.appendChild(box);
   })();
 
-  // ---- Weather (Open-Meteo, 키 없이 무료) ----
+  // ---- Weather: 날씨·강수확률 = 일본 기상청, 기상청에 없는 값(가와구치코 기온 등) = Open-Meteo ----
+  // tenki.jp 는 약관상 자동 수집·전재 금지라 링크만 건다
   var LOC = {
     tokyo: { name: '도쿄', lat: 35.6812, lon: 139.7671, norm: [10, 2] },
     kawaguchiko: { name: '가와구치코', lat: 35.4986, lon: 138.7686, norm: [7, -4] }
   };
   var PLAN = [
-    { date: '2026-12-24', label: '12/24 목', loc: 'tokyo' },
-    { date: '2026-12-25', label: '12/25 금', loc: 'kawaguchiko' },
-    { date: '2026-12-26', label: '12/26 토', loc: 'kawaguchiko' },
-    { date: '2026-12-27', label: '12/27 일', loc: 'tokyo' },
-    { date: '2026-12-28', label: '12/28 월', loc: 'tokyo' }
+    { date: '2026-12-24', label: '12/24 목', loc: 'tokyo', tk: '3/16/4410/13104' },
+    { date: '2026-12-25', label: '12/25 금', loc: 'kawaguchiko', tk: '3/22/4920/19430' },
+    { date: '2026-12-26', label: '12/26 토', loc: 'kawaguchiko', tk: '3/22/4920/19430' },
+    { date: '2026-12-27', label: '12/27 일', loc: 'tokyo', tk: '3/16/4410/13101' },
+    { date: '2026-12-28', label: '12/28 월', loc: 'tokyo', tk: '3/16/4410/13101' }
   ];
   function wmo(c) {
     if (c === 0) return ['☀️', '맑음'];
@@ -1500,6 +1502,47 @@
     if (c >= 95) return ['⛈️', '뇌우'];
     return ['🌡️', ''];
   }
+  // 일본 기상청 날씨 코드 → 아이콘|한국어
+  var JT = { 100: '☀️|맑음', 101: '🌤️|맑음 가끔 흐림', 102: '🌦️|맑음 한때 비', 103: '🌦️|맑음 가끔 비', 104: '🌨️|맑음 한때 눈', 105: '🌨️|맑음 가끔 눈', 106: '🌨️|맑음 한때 비 또는 눈', 107: '🌨️|맑음 가끔 비 또는 눈', 108: '⛈️|맑음 한때 비 또는 천둥비', 110: '🌤️|맑음 뒤 가끔 흐림', 111: '🌤️|맑음 뒤 흐림', 112: '🌦️|맑음 뒤 한때 비', 113: '🌦️|맑음 뒤 가끔 비', 114: '🌦️|맑음 뒤 비', 115: '🌨️|맑음 뒤 한때 눈', 116: '🌨️|맑음 뒤 가끔 눈', 117: '🌨️|맑음 뒤 눈', 118: '🌨️|맑음 뒤 비 또는 눈', 119: '⛈️|맑음 뒤 비 또는 천둥비', 120: '🌦️|맑음 아침저녁 한때 비', 121: '🌦️|맑음 아침에 한때 비', 122: '🌦️|맑음 저녁 한때 비', 123: '⛈️|맑음 산간 천둥비', 124: '🌨️|맑음 산간 눈', 125: '⛈️|맑음 오후엔 천둥비', 126: '🌦️|맑음 낮부터 비', 127: '🌦️|맑음 저녁부터 비', 128: '🌦️|맑음 밤엔 비', 130: '⛅|아침에 안개 뒤 맑음', 131: '☀️|맑음 새벽 안개', 132: '🌤️|맑음 아침저녁 흐림', 140: '⛈️|맑음 가끔 비 (천둥)', 160: '🌨️|맑음 한때 눈 또는 비', 170: '🌨️|맑음 가끔 눈 또는 비', 181: '🌨️|맑음 뒤 눈 또는 비', 200: '☁️|흐림', 201: '⛅|흐림 가끔 맑음', 202: '🌧️|흐림 한때 비', 203: '🌧️|흐림 가끔 비', 204: '🌨️|흐림 한때 눈', 205: '🌨️|흐림 가끔 눈', 206: '🌨️|흐림 한때 비 또는 눈', 207: '🌨️|흐림 가끔 비 또는 눈', 208: '⛈️|흐림 한때 비 또는 천둥비', 209: '🌫️|안개', 210: '⛅|흐림 뒤 가끔 맑음', 211: '⛅|흐림 뒤 맑음', 212: '🌧️|흐림 뒤 한때 비', 213: '🌧️|흐림 뒤 가끔 비', 214: '🌧️|흐림 뒤 비', 215: '🌨️|흐림 뒤 한때 눈', 216: '🌨️|흐림 뒤 가끔 눈', 217: '🌨️|흐림 뒤 눈', 218: '🌨️|흐림 뒤 비 또는 눈', 219: '⛈️|흐림 뒤 비 또는 천둥비', 220: '🌧️|흐림 아침저녁 한때 비', 221: '🌧️|흐림 아침에 한때 비', 222: '🌧️|흐림 저녁 한때 비', 223: '⛅|흐림 낮에 가끔 맑음', 224: '🌧️|흐림 낮부터 비', 225: '🌧️|흐림 저녁부터 비', 226: '🌧️|흐림 밤엔 비', 228: '🌨️|흐림 낮부터 눈', 229: '🌨️|흐림 저녁부터 눈', 230: '🌨️|흐림 밤엔 눈', 231: '🌧️|흐림 바닷가 안개 또는 이슬비', 240: '⛈️|흐림 가끔 비 (천둥)', 250: '⛈️|흐림 가끔 눈 (천둥)', 260: '🌨️|흐림 한때 눈 또는 비', 270: '🌨️|흐림 가끔 눈 또는 비', 281: '🌨️|흐림 뒤 눈 또는 비', 300: '🌧️|비', 301: '🌧️|비 가끔 맑음', 302: '🌧️|비 오다 그치다 함', 303: '🌨️|비 가끔 눈', 304: '🌨️|비 또는 눈', 306: '🌧️|큰비', 308: '🌧️|비 (강풍)', 309: '🌨️|비 한때 눈', 311: '🌧️|비 뒤 맑음', 313: '🌧️|비 뒤 흐림', 314: '🌨️|비 뒤 가끔 눈', 315: '🌨️|비 뒤 눈', 316: '🌨️|비 또는 눈 뒤 맑음', 317: '🌨️|비 또는 눈 뒤 흐림', 320: '🌧️|아침에 비 뒤 맑음', 321: '🌧️|아침에 비 뒤 흐림', 322: '🌨️|비 아침저녁 한때 눈', 323: '🌧️|비 낮부터 맑음', 324: '🌧️|비 저녁부터 맑음', 325: '🌧️|비 밤엔 맑음', 326: '🌨️|비 저녁부터 눈', 327: '🌨️|비 밤엔 눈', 328: '🌧️|비 한때 강하게', 329: '🌨️|비 한때 진눈깨비', 340: '🌨️|눈 또는 비', 350: '⛈️|비 (천둥)', 361: '🌨️|눈 또는 비 뒤 맑음', 371: '🌨️|눈 또는 비 뒤 흐림', 400: '🌨️|눈', 401: '🌨️|눈 가끔 맑음', 402: '🌨️|눈 오다 그치다 함', 403: '🌨️|눈 가끔 비', 405: '🌨️|큰눈', 406: '🌨️|눈보라', 407: '🌨️|강한 눈보라', 409: '🌨️|눈 한때 비', 411: '🌨️|눈 뒤 맑음', 413: '🌨️|눈 뒤 흐림', 414: '🌨️|눈 뒤 비', 420: '🌨️|아침에 눈 뒤 맑음', 421: '🌨️|아침에 눈 뒤 흐림', 422: '🌨️|눈 낮부터 비', 423: '🌨️|눈 저녁부터 비', 425: '🌨️|눈 한때 강하게', 426: '🌨️|눈 뒤 진눈깨비', 427: '🌨️|눈 한때 진눈깨비', 450: '⛈️|눈 (천둥)' };
+  // area = 오늘~모레 예보 구역, week = 주간 예보 구역, temp = 오늘·내일 기온 지점, wtemp = 주간 기온 지점
+  // 야마나시 주간 기온은 고후(甲府) 기준이라 가와구치코보다 훨씬 따뜻함 → 쓰지 않음
+  var JMA = {
+    tokyo: { pref: '130000', area: '130010', week: '130010', temp: '44132', wtemp: '44132' },
+    kawaguchiko: { pref: '190000', area: '190020', week: '190000', temp: '49251', wtemp: null }
+  };
+  function fetchJma(key) {
+    var c = JMA[key];
+    return fetch('https://www.jma.go.jp/bosai/forecast/data/forecast/' + c.pref + '.json', { cache: 'no-cache' })
+      .then(function (r) { if (!r.ok) throw new Error(r.status); return r.json(); })
+      .then(function (d) {
+        var days = {}, at = d[0].reportDatetime;
+        function day(t) { var k = t.slice(0, 10); return days[k] || (days[k] = {}); }
+        function pick(ts, code) { return code && ts ? (ts.areas || []).filter(function (a) { return a.area.code === code; })[0] : null; }
+        function num(v) { return v === '' || v == null || isNaN(+v) ? null : +v; }
+        var wk = d[1] && d[1].timeSeries, a;
+        if (wk && (a = pick(wk[0], c.week))) wk[0].timeDefines.forEach(function (t, i) {
+          var o = day(t); o.code = a.weatherCodes[i]; o.pop = num(a.pops[i]); o.rel = (a.reliabilities || [])[i] || '';
+        });
+        if (wk && (a = pick(wk[1], c.wtemp))) wk[1].timeDefines.forEach(function (t, i) {
+          var o = day(t); o.lo = num(a.tempsMin[i]); o.hi = num(a.tempsMax[i]);
+        });
+        var st = d[0].timeSeries;
+        if ((a = pick(st[0], c.area))) st[0].timeDefines.forEach(function (t, i) { var o = day(t); o.code = a.weatherCodes[i]; o.rel = ''; });
+        if ((a = pick(st[1], c.area))) {
+          var mx = {};
+          st[1].timeDefines.forEach(function (t, i) { var k = t.slice(0, 10), v = num(a.pops[i]); if (v != null) mx[k] = Math.max(mx[k] == null ? 0 : mx[k], v); });
+          Object.keys(mx).forEach(function (k) { day(k).pop = mx[k]; });
+        }
+        if ((a = pick(st[2], c.temp))) st[2].timeDefines.forEach(function (t, i) {
+          var o = day(t), v = num(a.temps[i]); if (v == null) return;
+          if (t.slice(11, 13) === '09') o.hi = v;
+          else if (t.slice(0, 10) !== at.slice(0, 10)) o.lo = v; // 발표 당일 00시 값은 최저가 아니라 최고기온이 한 번 더 적힌 것
+        });
+        return { at: at, days: days };
+      }).catch(function () { return { at: '', days: {} }; });
+  }
+  function jtext(code) { return JT[code] ? JT[code].split('|') : null; }
+  var JMA_P = { tokyo: fetchJma('tokyo'), kawaguchiko: fetchJma('kawaguchiko') };
   function fetchLoc(key) {
     var l = LOC[key];
     var url = 'https://api.open-meteo.com/v1/forecast?latitude=' + l.lat + '&longitude=' + l.lon +
@@ -1515,39 +1558,47 @@
         return m;
       }).catch(function () { return {}; });
   }
-  Promise.all([fetchLoc('tokyo'), fetchLoc('kawaguchiko')]).then(function (res) {
-    var data = { tokyo: res[0], kawaguchiko: res[1] };
+  Promise.all([fetchLoc('tokyo'), fetchLoc('kawaguchiko'), JMA_P.tokyo, JMA_P.kawaguchiko]).then(function (res) {
+    var data = { tokyo: res[0], kawaguchiko: res[1] }, jma = { tokyo: res[2], kawaguchiko: res[3] };
     var grid = document.getElementById('wxgrid');
     var got = 0;
     grid.innerHTML = '';
     PLAN.forEach(function (p) {
-      var l = LOC[p.loc], w = data[p.loc][p.date];
+      var l = LOC[p.loc], w = data[p.loc][p.date], j = jma[p.loc].days[p.date];
+      var jt = j && jtext(j.code);
+      if (j) {
+        w = w || {};
+        w = { code: w.code, snow: w.snow, hi: j.hi != null ? j.hi : w.hi, lo: j.lo != null ? j.lo : w.lo, pop: j.pop != null ? j.pop : w.pop };
+      }
       var el = document.createElement('div');
       el.className = 'wxday';
       var html = '<p class="d">' + p.label + '</p><p class="loc">' + l.name + '</p>';
       var chip;
-      if (w && w.hi != null) {
+      if (w && w.hi != null && w.lo != null) {
         got++;
-        var ic = wmo(w.code);
+        var ic = jt || wmo(w.code);
+        var snow = w.snow > 0 && (!jt || jt[1].indexOf('눈') >= 0);
         html += '<div class="ic" title="' + ic[1] + '">' + ic[0] + '</div>' +
           '<p class="t"><span class="hi">' + Math.round(w.hi) + '°</span> / <span class="lo">' + Math.round(w.lo) + '°</span></p>' +
-          '<p class="p">' + ic[1] + (w.pop != null ? ' · 비/눈 ' + w.pop + '%' : '') + (w.snow > 0 ? ' · 적설 ' + w.snow + 'cm' : '') + '</p>' +
-          '<span class="src">예보</span>';
+          '<p class="p">' + ic[1] + (w.pop != null ? ' · 비/눈 ' + w.pop + '%' : '') + (snow ? ' · 적설 ' + w.snow + 'cm' : '') + '</p>' +
+          '<span class="src">' + (jt ? '일본 기상청' + (j.rel ? ' · 신뢰도 ' + j.rel : '') : 'Open-Meteo') + '</span>';
         chip = ic[0] + ' ' + Math.round(w.hi) + '°/' + Math.round(w.lo) + '°';
       } else {
         html += '<div class="ic">🧣</div><p class="t"><span class="hi">' + l.norm[0] + '°</span> / <span class="lo">' + l.norm[1] + '°</span></p>' +
           '<p class="p">12월 말 평년 (대략)</p><span class="src norm">평년값</span>';
         chip = '평년 ' + l.norm[0] + '°/' + l.norm[1] + '°';
       }
+      html += '<a class="tk" href="https://tenki.jp/forecast/' + p.tk + '/10days.html" target="_blank" rel="noopener">tenki.jp ↗</a>';
       el.innerHTML = html;
       grid.appendChild(el);
       var c = document.querySelector('.wx[data-date="' + p.date + '"]');
       if (c) c.textContent = ' · ' + chip;
     });
-    var now = new Date();
-    document.getElementById('wxnote').textContent = got
-      ? '예보 ' + got + '일치 · ' + now.toLocaleString('ko-KR', { month: 'numeric', day: 'numeric', hour: '2-digit', minute: '2-digit' }) + ' 기준 (Open-Meteo) · 1주일 넘게 남은 예보는 자주 바뀌니 출발 2~3일 전에 다시 보기. 12/27 아침은 가와구치코라 도쿄보다 훨씬 추움.'
-      : '아직 예보가 없어 평년값을 보여줘요 · 출발 약 2주 전부터 예보가 자동으로 채워집니다.';
+    var at = jma.kawaguchiko.at || jma.tokyo.at;
+    document.getElementById('wxnote').innerHTML = got
+      ? (at ? '<a href="https://www.jma.go.jp/bosai/forecast/" target="_blank" rel="noopener">일본 기상청</a> ' + (+at.slice(5, 7)) + '/' + (+at.slice(8, 10)) + ' ' + at.slice(11, 16) + ' 발표 (하루 3번: 05·11·17시) · 신뢰도 A가 가장 확실하고 C는 바뀌기 쉬움 · 가와구치코 기온은 기상청이 전날부터만 알려 줘서 그전엔 Open-Meteo 값'
+            : '일본 기상청 예보를 못 불러와서 Open-Meteo 예보로 보여줘요') + ' · 12/27 아침은 가와구치코라 도쿄보다 훨씬 추움.'
+      : '예보를 못 불러와서 평년값을 보여줘요 · 아래 tenki.jp 링크로 확인해 주세요.';
   });
 
   // ---- 날씨별 변경안: 시간별 예보로 추천 고르기 ----
@@ -1573,8 +1624,8 @@
       OK: ['🙂 눈 예보 없음 → 그대로', '#1F7A4D', '#plan-e']
     };
     var GUST = 15;
-    fetch(url).then(function (r) { if (!r.ok) throw new Error(r.status); return r.json(); }).then(function (j) {
-      var H = j.hourly;
+    Promise.all([fetch(url).then(function (r) { if (!r.ok) throw new Error(r.status); return r.json(); }), JMA_P.kawaguchiko]).then(function (both) {
+      var H = both[0].hourly, JD = both[1].days;
       var res = SLOT.map(function (s) {
         var c = [], pop = 0, snow = 0, gust = 0;
         for (var i = 0; i < H.time.length; i++) {
@@ -1597,20 +1648,24 @@
         else code = 'A';
         return { code: code, cloud: cloud, pop: pop, snow: snow, gust: gust };
       });
+      function jline(d) {
+        var x = JD[d], t = x && jtext(x.code);
+        return t ? '<p class="m">기상청 하루 예보: ' + t[0] + ' ' + t[1] + (x.pop != null ? ' · ' + x.pop + '%' : '') + '</p>' : '';
+      }
       box.innerHTML = SLOT.map(function (s, i) {
         var r = res[i];
         if (!r) return '<div class="wa"><p class="k">' + s.k + '</p><p class="r">예보 아직 없음</p><p class="m">출발 2주 전쯤부터 채워져요</p></div>';
         var p = PL[r.code], windy = !s.am && r.gust >= GUST;
         return '<div class="wa" style="--c:' + p[1] + '"><p class="k">' + s.k + '</p><p class="r">' + p[0] + '</p>' +
           '<p class="m">구름 ' + r.cloud + '% · 비/눈 ' + r.pop + '%' + (r.snow > 0 ? ' · 눈 ' + r.snow.toFixed(1) + 'cm' : '') +
-          (windy ? ' · 💨 돌풍 ' + Math.round(r.gust) + 'm/s' : '') + '</p>' +
+          (windy ? ' · 💨 돌풍 ' + Math.round(r.gust) + 'm/s' : '') + '</p>' + jline(s.d) +
           '<a href="' + p[2] + '">변경안 보기</a>' + (windy ? ' · <a href="#plan-d">로프웨이 운휴 대비</a>' : '') + '</div>';
       }).join('');
       if (res[0] && res[1] && res[0].code === 'A' && /^(B|C|S)$/.test(res[1].code)) {
         document.getElementById('wxswap').innerHTML = '<div class="swap">👉 <b>12/25 오후가 12/26 오전보다 맑아요</b> → 로프웨이를 12/25 오후로 당기기 (역에서 3분 · 마지막 상행 16:20) · <a href="#plan-b">B안</a></div>';
       }
       var now = new Date();
-      document.getElementById('wxautonote').textContent = '가와구치코 시간별 예보(Open-Meteo)로 자동 판단 · ' +
+      document.getElementById('wxautonote').innerHTML = '추천은 시간별 구름 예보가 있는 Open-Meteo로 계산 · 두 예보가 다르면 <a href="https://tenki.jp/forecast/3/22/4920/19430/1hour.html" target="_blank" rel="noopener">tenki.jp 가와구치코 1시간 예보 ↗</a>로 확인 · ' +
         now.toLocaleString('ko-KR', { month: 'numeric', day: 'numeric', hour: '2-digit', minute: '2-digit' }) + ' 기준 · ' +
         '낮·중간 구름 40% 미만 맑음, 70% 이상 흐림, 비·눈 확률 60% 이상 비 — 대략적인 기준이라 참고만 · ' +
         '돌풍 ' + GUST + 'm/s 표시는 로프웨이 공식 운휴 기준이 아님 · 1주일 넘게 남은 예보는 자주 바뀌니 전날 밤에 다시 보기';
