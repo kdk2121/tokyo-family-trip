@@ -168,11 +168,12 @@ DTSTART:20261223T110000Z
 DTEND:20261223T111500Z
 SUMMARY:🧳 [도쿄여행] 출발 전날 챙기기
 DESCRIPTION:여권 4개 · 국제운전면허증 · Visit Japan Web QR 캡
- 처.\n내일 12:40 출발 → 인천 T2(에어서울)에 10:40까지.\n분
- 유 · 보온병 · 기저귀 · 아기 상비약 · 아기 우비·유모
- 차 레인커버.\n일정표 '날씨별 변경안'에서 12/25 오후·12/
- 26 추천 확인 (12/26 흐림이면 로프웨이를 12/25로).\n\n일정
- 표: https://kdk2121.github.io/tokyo-family-trip/
+ 처.\n돼지코(일본 A타입) 2~3개 · 엔화 현금(1인 2~3만 엔) 
+ · eSIM 설치.\n내일 12:40 출발 → 인천 T2(에어서울)에 10:40
+ 까지.\n분유 · 보온병 · 기저귀 · 아기 상비약 · 아기 
+ 우비·유모차 레인커버.\n일정표 '날씨별 변경안'에서 12/
+ 25 오후·12/26 추천 확인 (12/26 흐림이면 로프웨이를 12/25
+ 로).\n\n일정표: https://kdk2121.github.io/tokyo-family-trip/
 URL:https://kdk2121.github.io/tokyo-family-trip/
 BEGIN:VALARM
 ACTION:DISPLAY
